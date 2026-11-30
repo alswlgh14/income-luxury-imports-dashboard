@@ -1,10 +1,12 @@
+from itertools import combinations
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
 st.set_page_config(page_title="통학시간과 대학생활", layout="wide")
 
-# Shin & Kim (2018), Tables 1, 2 and 5. These values are published summaries.
+# Shin & Kim (2018), Tables 2 and 5. These values are published summaries.
 COMMUTE = {
     "거주 형태": [("본가", 2322, 2.40), ("기숙사", 728, 1.48), ("자취·하숙", 442, 1.38)],
     "대학 소재지": [("수도권 대학", 1265, 2.29), ("지방 대학", 2324, 1.96)],
@@ -104,33 +106,39 @@ else:
         st.plotly_chart(commute, width="stretch", config=CONFIG)
 
 st.divider()
-st.subheader("학생들이 답한 대학생활 점수")
-averages = {
-    "대학 몰입": (3.38, 5, "학교에 대한 소속감·적응·만족도 등 8문항", TEAL),
-    "학업중단 의사": (1.92, 4, "자퇴·휴학(군입대 제외)·학교 변경 의향 3문항", "#8A9AAC"),
+st.subheader("두 집단의 평균 통학 점수는 얼마나 차이 날까?")
+pairs = {
+    f"{first[0]} / {second[0]}": (first, second)
+    for groups in COMMUTE.values()
+    for first, second in combinations(groups, 2)
 }
-indicator = st.radio("볼 지표", list(averages), horizontal=True)
-score, maximum, description, color = averages[indicator]
-st.markdown(f"**평균 {score:.2f}점 / {maximum}점**")
-st.caption(f"{description} · 논문 전체 조사 평균")
+comparison = st.selectbox("비교할 두 집단", list(pairs), key="commute_pair")
+higher, lower = sorted(pairs[comparison], key=lambda group: group[2], reverse=True)
+high_name, high_count, high_score = higher
+low_name, low_count, low_score = lower
+gap = high_score - low_score
 
-overview = go.Figure()
-overview.add_scatter(
-    x=[1, maximum], y=[0, 0], mode="lines",
+st.write(f"**{high_name}**의 평균 통학 점수가 **{low_name}**보다 **{gap:.2f}점** 높아요.")
+gap_plot = go.Figure()
+gap_plot.add_scatter(
+    x=[low_score, high_score], y=[0, 0], mode="lines",
     line=dict(color="#8794A3", width=4), hoverinfo="skip",
 )
-overview.add_scatter(
-    x=[score], y=[0], mode="markers", name=indicator,
-    marker=dict(size=15, color=color),
-    hovertemplate=f"{indicator}<br>평균 %{{x:.2f}}점 / {maximum}점<extra></extra>",
-)
-overview.update_xaxes(
-    range=[.88, maximum + .12], tickvals=list(range(1, maximum + 1)),
+for (name, count, score), position in zip((higher, lower), ("top center", "bottom center")):
+    gap_plot.add_scatter(
+        x=[score], y=[0], mode="markers+text", name=name,
+        marker=dict(size=16, color=GROUP_COLORS[name], line=dict(color="#AEB8C4", width=1)),
+        text=[f"{name} {score:.2f}점"], textposition=position,
+        hovertemplate=f"{name}<br>평균 %{{x:.2f}}점<br>{count:,}명<extra></extra>",
+    )
+gap_plot.update_xaxes(
+    title="평균 통학 점수", range=[.75, 4.25], tickvals=[1, 2, 3, 4],
     ticksuffix="점", showgrid=False, fixedrange=True,
 )
-overview.update_yaxes(visible=False, range=[-.4, .4], fixedrange=True)
-overview.update_layout(height=110, showlegend=False, margin=dict(l=8, r=18, t=8, b=8))
-st.plotly_chart(overview, width="stretch", config=CONFIG)
+gap_plot.update_yaxes(visible=False, range=[-.65, .65], fixedrange=True)
+gap_plot.update_layout(height=165, showlegend=False, margin=dict(l=12, r=20, t=12, b=8))
+st.plotly_chart(gap_plot, width="stretch", config=CONFIG)
+st.caption("논문 표 2의 집단 평균을 뺐어요. 이 차이는 편도 통학시간을 1~4점으로 기록한 점수 차이예요.")
 
 st.divider()
 st.subheader("학교에 대한 소속감과 만족도는 어떤 역할을 했을까?")
@@ -156,6 +164,6 @@ with st.expander("용어와 데이터 출처"):
         "**학업중단 의사**는 자퇴, 휴학(군입대 제외), 학교를 옮길 의향을 묻는 지표예요."
     )
     st.markdown(
-        "신혜숙·김미현(2018), 표 1·2·5 · 한국교육종단연구2005, 2011년 7차 자료  \n"
+        "신혜숙·김미현(2018), 표 2·5 · 한국교육종단연구2005, 2011년 7차 자료  \n"
         "[논문 보기](https://doi.org/10.22327/kei.2018.36.1.025)"
     )
