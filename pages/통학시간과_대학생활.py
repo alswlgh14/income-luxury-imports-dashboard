@@ -1,27 +1,19 @@
 import pandas as pd
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 import streamlit as st
 
 st.set_page_config(page_title="통학시간과 대학생활", layout="wide")
 
-# Shin & Kim (2018), Tables 2–5. These values are published summaries.
+# Shin & Kim (2018), Tables 1, 2 and 5. These values are published summaries.
 COMMUTE = {
     "거주 형태": [("본가", 2322, 2.40), ("기숙사", 728, 1.48), ("자취·하숙", 442, 1.38)],
     "대학 소재지": [("수도권 대학", 1265, 2.29), ("지방 대학", 2324, 1.96)],
     "성별": [("남학생", 1712, 2.02), ("여학생", 1877, 2.13)],
 }
-VARIABLES = ["통학시간", "가구소득", "대학 몰입", "학업중단 의사"]
-CORRELATIONS = pd.DataFrame(
-    [[1.000, -.057, -.092, .089],
-     [-.057, 1.000, .035, .026],
-     [-.092, .035, 1.000, -.464],
-     [.089, .026, -.464, 1.000]],
-    columns=VARIABLES, index=VARIABLES,
-)
 
 CONFIG = {"displayModeBar": False}
 TEAL = "#58A99E"
-AMBER = "#D89B62"
 GROUP_COLORS = {
     "본가": "#24675F",
     "기숙사": "#4A5694",
@@ -113,32 +105,38 @@ else:
         st.plotly_chart(commute, width="stretch", config=CONFIG)
 
 st.divider()
-st.subheader("긴 통학은 대학생활과 어떤 관계가 있었을까?")
-st.caption("논문 전체 표본의 상관관계 · 위에서 고른 집단과 관계없이 전체 학생을 기준으로 보여줘요.")
-focal = st.selectbox("어떤 항목을 기준으로 볼까요?", VARIABLES)
-corr = CORRELATIONS[focal].drop(focal)
-if focal == "통학시간":
-    st.write("통학시간이 길수록 **대학 몰입이 낮고**, **학업중단 의사가 높은** 경향이 있었어요. 두 관계 모두 약했어요.")
-else:
-    strongest = corr.abs().idxmax()
-    r = corr[strongest]
-    st.write(
-        f"비교한 항목 중 **{strongest}**과의 상관계수 절댓값이 가장 커요 "
-        f"({r:+.3f}). 두 항목은 {'같은' if r > 0 else '반대'} 방향으로 움직이는 경향이 있었어요."
-    )
+st.subheader("학생들이 답한 대학생활 점수")
+st.caption("논문 전체 조사 결과 · 위의 집단 선택과 관계없이 전체 응답자의 평균을 보여줘요.")
 
-bars = go.Figure(go.Bar(
-    x=corr.tolist(), y=corr.index.tolist(), orientation="h",
-    marker_color=[TEAL if value >= 0 else AMBER for value in corr],
-    text=[f"{value:+.3f}" for value in corr], textposition="outside", cliponaxis=False,
-    hovertemplate="%{y}<br>상관계수 %{x:.3f}<extra></extra>",
-))
-bars.update_xaxes(title="상관계수", range=[-.60, .60], zeroline=False, fixedrange=True)
-bars.add_vline(x=0, line_color="#8794A3", line_width=1)
-bars.update_yaxes(autorange="reversed", fixedrange=True, automargin=True)
-bars.update_layout(height=220, margin=dict(l=0, r=20, t=6, b=0))
-st.plotly_chart(bars, width="stretch", config=CONFIG)
-st.caption("0에 가까울수록 관계가 약해요. 왼쪽 막대는 두 항목이 반대 방향, 오른쪽은 같은 방향으로 움직이는 경향을 뜻해요.")
+averages = [
+    ("대학 몰입", 3.38, 5, "학교에 대한 소속감·적응·만족도 등 8문항", TEAL),
+    ("학업중단 의사", 1.92, 4, "자퇴·휴학·학교 변경 의향 3문항", "#8A9AAC"),
+]
+overview = make_subplots(
+    rows=2, cols=1, vertical_spacing=.30,
+    subplot_titles=[f"{label} · 평균 {score:.2f}점 / {maximum}점"
+                    for label, score, maximum, _, _ in averages],
+)
+for row, (label, score, maximum, description, color) in enumerate(averages, start=1):
+    overview.add_scatter(
+        x=[1, maximum], y=[0, 0], mode="lines",
+        line=dict(color="#8794A3", width=4), hoverinfo="skip", row=row, col=1,
+    )
+    overview.add_scatter(
+        x=[score], y=[0], mode="markers", name=label,
+        marker=dict(size=15, color=color),
+        hovertemplate=f"{description}<br>평균 %{{x:.2f}}점 / {maximum}점<extra></extra>",
+        row=row, col=1,
+    )
+    overview.update_xaxes(
+        range=[.88, maximum + .12], tickvals=list(range(1, maximum + 1)),
+        ticksuffix="점", showgrid=False, fixedrange=True, row=row, col=1,
+    )
+    overview.update_yaxes(visible=False, range=[-.4, .4], fixedrange=True, row=row, col=1)
+overview.update_annotations(x=0, xanchor="left", font_size=15)
+overview.update_layout(height=220, showlegend=False, margin=dict(l=8, r=18, t=35, b=15))
+st.plotly_chart(overview, width="stretch", config=CONFIG)
+st.caption("대학 몰입은 소속감·적응·만족도 등 8문항, 학업중단 의사는 자퇴·휴학·학교 변경 의향 3문항의 평균이에요.")
 
 st.divider()
 st.subheader("학교에 대한 소속감과 만족도는 어떤 역할을 했을까?")
@@ -164,6 +162,6 @@ with st.expander("용어와 데이터 출처"):
         "**학업중단 의사**는 자퇴, 휴학(군입대 제외), 학교를 옮길 의향을 묻는 지표예요."
     )
     st.markdown(
-        "신혜숙·김미현(2018), 표 2·3·5 · 한국교육종단연구2005, 2011년 7차 자료  \n"
+        "신혜숙·김미현(2018), 표 1·2·5 · 한국교육종단연구2005, 2011년 7차 자료  \n"
         "[논문 보기](https://doi.org/10.22327/kei.2018.36.1.025)"
     )
