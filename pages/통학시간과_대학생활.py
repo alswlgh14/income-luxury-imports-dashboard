@@ -1,4 +1,6 @@
 from itertools import combinations
+from math import sqrt
+from statistics import NormalDist
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -8,9 +10,9 @@ st.set_page_config(page_title="통학시간과 대학생활", layout="wide")
 
 # Shin & Kim (2018), Tables 2 and 5. These values are published summaries.
 COMMUTE = {
-    "거주 형태": [("본가", 2322, 2.40), ("기숙사", 728, 1.48), ("자취·하숙", 442, 1.38)],
-    "대학 소재지": [("수도권 대학", 1265, 2.29), ("지방 대학", 2324, 1.96)],
-    "성별": [("남학생", 1712, 2.02), ("여학생", 1877, 2.13)],
+    "거주 형태": [("본가", 2322, 2.40, .878), ("기숙사", 728, 1.48, .967), ("자취·하숙", 442, 1.38, .753)],
+    "대학 소재지": [("수도권 대학", 1265, 2.29, .940), ("지방 대학", 2324, 1.96, 1.001)],
+    "성별": [("남학생", 1712, 2.02, 1.024), ("여학생", 1877, 2.13, .959)],
 }
 
 CONFIG = {"displayModeBar": False}
@@ -35,11 +37,11 @@ st.caption("2011년 국내 대학생 조사 · 신혜숙·김미현(2018)의 논
 st.subheader("어떤 학생이 더 오래 통학했을까?")
 criteria, groups = st.columns(2)
 group_by = criteria.selectbox("집단을 나누는 기준", list(COMMUTE))
-options = [group for group, _, _ in COMMUTE[group_by]]
+options = [group for group, _, _, _ in COMMUTE[group_by]]
 selected = groups.multiselect(
     "비교할 집단", options, default=options, key=f"groups_{group_by}",
 )
-data = pd.DataFrame(COMMUTE[group_by], columns=["집단", "응답자 수", "통학 점수"])
+data = pd.DataFrame(COMMUTE[group_by], columns=["집단", "응답자 수", "통학 점수", "표준편차"])
 data = data[data["집단"].isin(selected)].sort_values("통학 점수", ascending=False)
 st.caption(
     "편도 통학시간을 1~4점으로 바꿔 평균을 냈어요. 점수가 높을수록 통학이 긴 편이에요."
@@ -106,39 +108,57 @@ else:
         st.plotly_chart(commute, width="stretch", config=CONFIG)
 
 st.divider()
-st.subheader("두 집단의 평균 통학 점수는 얼마나 차이 날까?")
-pairs = {
-    f"{first[0]} / {second[0]}": (first, second)
-    for groups in COMMUTE.values()
-    for first, second in combinations(groups, 2)
-}
-comparison = st.selectbox("비교할 두 집단", list(pairs), key="commute_pair")
-higher, lower = sorted(pairs[comparison], key=lambda group: group[2], reverse=True)
-high_name, high_count, high_score = higher
-low_name, low_count, low_score = lower
-gap = high_score - low_score
+st.subheader("어떤 집단 사이에서 통학 격차가 가장 컸을까?")
+criterion_options = ["전체", *COMMUTE]
+criterion = st.radio("비교 기준", criterion_options, horizontal=True, key="commute_gap_criterion")
+all_pairs = [(group, first, second)
+             for group, entries in COMMUTE.items()
+             for first, second in combinations(entries, 2)]
+# Bonferroni-adjusted normal approximation across all five comparisons.
+critical = NormalDist().inv_cdf(1 - .05 / (2 * len(all_pairs)))
+comparisons = []
+for group, first, second in all_pairs:
+    if criterion != "전체" and group != criterion:
+        continue
+    higher, lower = sorted((first, second), key=lambda entry: entry[2], reverse=True)
+    high_name, high_count, high_score, high_sd = higher
+    low_name, low_count, low_score, low_sd = lower
+    gap = high_score - low_score
+    margin = critical * sqrt(high_sd**2 / high_count + low_sd**2 / low_count)
+    comparisons.append((f"{high_name} − {low_name}", gap, margin))
 
-st.write(f"**{high_name}**의 평균 통학 점수가 **{low_name}**보다 **{gap:.2f}점** 높아요.")
-gap_plot = go.Figure()
-gap_plot.add_scatter(
-    x=[low_score, high_score], y=[0, 0], mode="lines",
-    line=dict(color="#8794A3", width=4), hoverinfo="skip",
+comparisons.sort(key=lambda entry: entry[1], reverse=True)
+labels, gaps, margins = map(list, zip(*comparisons))
+outside_zero = sum(gap - margin > 0 for gap, margin in zip(gaps, margins))
+summary = f"가장 큰 격차는 **{labels[0]}**의 **{gaps[0]:.2f}점**이에요."
+if outside_zero < len(gaps):
+    summary += " 일부 조합은 추정 범위에 0이 포함돼 차이가 있다고 단정하기 어려워요."
+st.write(summary)
+
+intervals = go.Figure(go.Scatter(
+    x=gaps, y=labels, mode="markers+text",
+    text=[f"{gap:.2f}점" for gap in gaps], textposition="top center", cliponaxis=False,
+    marker=dict(size=11, color=TEAL),
+    error_x=dict(type="data", array=margins, color="#8895A5", thickness=2, width=4),
+    customdata=[[gap - margin, gap + margin] for gap, margin in zip(gaps, margins)],
+    hovertemplate="%{y}<br>차이 %{x:.2f}점<br>추정 범위 %{customdata[0]:.2f}~%{customdata[1]:.2f}점<extra></extra>",
+))
+intervals.add_vline(x=0, line_dash="dot", line_color="#8895A5", layer="below")
+intervals.update_xaxes(
+    title="평균 통학 점수 차이", range=[-.18, 1.28], ticksuffix="점", fixedrange=True,
 )
-for (name, count, score), position in zip((higher, lower), ("top center", "bottom center")):
-    gap_plot.add_scatter(
-        x=[score], y=[0], mode="markers+text", name=name,
-        marker=dict(size=16, color=GROUP_COLORS[name], line=dict(color="#AEB8C4", width=1)),
-        text=[f"{name} {score:.2f}점"], textposition=position,
-        hovertemplate=f"{name}<br>평균 %{{x:.2f}}점<br>{count:,}명<extra></extra>",
+intervals.update_yaxes(
+    autorange="reversed", automargin=True, fixedrange=True, showgrid=False,
+)
+intervals.update_layout(height=max(185, 48 * len(labels) + 85), margin=dict(l=8, r=18, t=18, b=8))
+st.plotly_chart(intervals, width="stretch", config=CONFIG)
+st.caption("점은 평균 차이, 가로선은 그 차이의 추정 범위예요. 0은 두 집단의 평균 차이가 없다는 뜻이에요.")
+with st.expander("추정 범위는 어떻게 계산했나요?"):
+    st.write(
+        "논문 표 2의 평균, 표준편차, 응답자 수로 평균 차이의 근사 신뢰구간을 계산했어요. "
+        "다섯 조합을 동시에 비교하는 점을 반영했어요(전체 95% 기준, 본페로니 보정). "
+        "집단 내 관측의 독립을 가정한 계산이라 조사 설계나 통제변수는 반영하지 않았어요."
     )
-gap_plot.update_xaxes(
-    title="평균 통학 점수", range=[.75, 4.25], tickvals=[1, 2, 3, 4],
-    ticksuffix="점", showgrid=False, fixedrange=True,
-)
-gap_plot.update_yaxes(visible=False, range=[-.65, .65], fixedrange=True)
-gap_plot.update_layout(height=165, showlegend=False, margin=dict(l=12, r=20, t=12, b=8))
-st.plotly_chart(gap_plot, width="stretch", config=CONFIG)
-st.caption("논문 표 2의 집단 평균을 뺐어요. 이 차이는 편도 통학시간을 1~4점으로 기록한 점수 차이예요.")
 
 st.divider()
 st.subheader("학교에 대한 소속감과 만족도는 어떤 역할을 했을까?")
