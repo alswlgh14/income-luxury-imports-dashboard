@@ -22,6 +22,15 @@ CORRELATIONS = pd.DataFrame(
 CONFIG = {"displayModeBar": False}
 TEAL = "#58A99E"
 AMBER = "#D89B62"
+GROUP_COLORS = {
+    "본가": "#24675F",
+    "기숙사": "#4A5694",
+    "자취·하숙": "#884829",
+    "수도권 대학": "#5B95D6",
+    "지방 대학": "#D99D51",
+    "남학생": "#55B3A3",
+    "여학생": "#AB87D4",
+}
 
 st.title("통학이 길면 대학생활은 어떻게 달랐을까?")
 st.write(
@@ -60,34 +69,26 @@ else:
             f"선택한 집단 중 **{first['집단']}**의 통학 점수가 가장 높고 "
             f"**{last['집단']}**이 가장 낮아요."
         )
-    plot_data = dict(
+    group_colors = [GROUP_COLORS[group] for group in data["집단"]]
+    commute = go.Figure(go.Bar(
         x=data["통학 점수"].tolist(),
         y=[f"{group} · {count:,}명" for group, count in zip(data["집단"], data["응답자 수"])],
+        orientation="h",
+        marker_color=group_colors,
         text=[f"{value:.2f}점" for value in data["통학 점수"]],
+        textposition="outside",
+        textangle=0,
         cliponaxis=False,
         hovertemplate="%{y}<br>평균 통학 점수 %{x:.2f}점<extra></extra>",
-    )
-    by_residence = group_by == "거주 형태"
-    if by_residence:
-        colors = {"본가": "#24675F", "기숙사": "#4A5694", "자취·하숙": "#884829"}
-        residence_colors = [colors[group] for group in data["집단"]]
-        commute = go.Figure(go.Bar(
-            **plot_data, orientation="h", marker_color=residence_colors,
-            textposition="outside", textangle=0,
-        ))
-    else:
-        commute = go.Figure(go.Scatter(
-            **plot_data, mode="markers+text", textposition="middle right",
-            marker=dict(size=13, color=TEAL),
-        ))
+    ))
     commute.update_xaxes(
-        range=[0 if by_residence else 0.75, 4.55],
-        tickvals=[0, 1, 2, 3, 4] if by_residence else [1, 2, 3, 4],
+        range=[0, 4.55],
+        tickvals=[0, 1, 2, 3, 4],
         ticksuffix="점", fixedrange=True,
     )
     commute.update_yaxes(autorange="reversed", fixedrange=True, automargin=True, showgrid=False)
     commute.update_layout(height=100 + 44 * len(data), margin=dict(l=0, r=16, t=10, b=10))
-    if by_residence:
+    if group_by == "거주 형태":
         scores, composition = st.columns([1.2, 1])
         scores.markdown("**거주 형태별 평균 통학 점수**")
         scores.plotly_chart(commute, width="stretch", config=CONFIG)
@@ -97,7 +98,7 @@ else:
             values=data["응답자 수"].tolist(),
             hole=.48,
             sort=False,
-            marker=dict(colors=residence_colors),
+            marker=dict(colors=group_colors),
             textinfo="label+percent",
             textposition="inside",
             insidetextorientation="horizontal",
