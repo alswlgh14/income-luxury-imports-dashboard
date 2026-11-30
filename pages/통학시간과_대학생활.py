@@ -1,6 +1,5 @@
 import pandas as pd
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 import streamlit as st
 
 st.set_page_config(page_title="통학시간과 대학생활", layout="wide")
@@ -106,37 +105,32 @@ else:
 
 st.divider()
 st.subheader("학생들이 답한 대학생활 점수")
-st.caption("논문 전체 조사 결과 · 위의 집단 선택과 관계없이 전체 응답자의 평균을 보여줘요.")
+averages = {
+    "대학 몰입": (3.38, 5, "학교에 대한 소속감·적응·만족도 등 8문항", TEAL),
+    "학업중단 의사": (1.92, 4, "자퇴·휴학(군입대 제외)·학교 변경 의향 3문항", "#8A9AAC"),
+}
+indicator = st.radio("볼 지표", list(averages), horizontal=True)
+score, maximum, description, color = averages[indicator]
+st.markdown(f"**평균 {score:.2f}점 / {maximum}점**")
+st.caption(f"{description} · 논문 전체 조사 평균")
 
-averages = [
-    ("대학 몰입", 3.38, 5, "학교에 대한 소속감·적응·만족도 등 8문항", TEAL),
-    ("학업중단 의사", 1.92, 4, "자퇴·휴학·학교 변경 의향 3문항", "#8A9AAC"),
-]
-overview = make_subplots(
-    rows=2, cols=1, vertical_spacing=.30,
-    subplot_titles=[f"{label} · 평균 {score:.2f}점 / {maximum}점"
-                    for label, score, maximum, _, _ in averages],
+overview = go.Figure()
+overview.add_scatter(
+    x=[1, maximum], y=[0, 0], mode="lines",
+    line=dict(color="#8794A3", width=4), hoverinfo="skip",
 )
-for row, (label, score, maximum, description, color) in enumerate(averages, start=1):
-    overview.add_scatter(
-        x=[1, maximum], y=[0, 0], mode="lines",
-        line=dict(color="#8794A3", width=4), hoverinfo="skip", row=row, col=1,
-    )
-    overview.add_scatter(
-        x=[score], y=[0], mode="markers", name=label,
-        marker=dict(size=15, color=color),
-        hovertemplate=f"{description}<br>평균 %{{x:.2f}}점 / {maximum}점<extra></extra>",
-        row=row, col=1,
-    )
-    overview.update_xaxes(
-        range=[.88, maximum + .12], tickvals=list(range(1, maximum + 1)),
-        ticksuffix="점", showgrid=False, fixedrange=True, row=row, col=1,
-    )
-    overview.update_yaxes(visible=False, range=[-.4, .4], fixedrange=True, row=row, col=1)
-overview.update_annotations(x=0, xanchor="left", font_size=15)
-overview.update_layout(height=220, showlegend=False, margin=dict(l=8, r=18, t=35, b=15))
+overview.add_scatter(
+    x=[score], y=[0], mode="markers", name=indicator,
+    marker=dict(size=15, color=color),
+    hovertemplate=f"{indicator}<br>평균 %{{x:.2f}}점 / {maximum}점<extra></extra>",
+)
+overview.update_xaxes(
+    range=[.88, maximum + .12], tickvals=list(range(1, maximum + 1)),
+    ticksuffix="점", showgrid=False, fixedrange=True,
+)
+overview.update_yaxes(visible=False, range=[-.4, .4], fixedrange=True)
+overview.update_layout(height=110, showlegend=False, margin=dict(l=8, r=18, t=8, b=8))
 st.plotly_chart(overview, width="stretch", config=CONFIG)
-st.caption("대학 몰입은 소속감·적응·만족도 등 8문항, 학업중단 의사는 자퇴·휴학·학교 변경 의향 3문항의 평균이에요.")
 
 st.divider()
 st.subheader("학교에 대한 소속감과 만족도는 어떤 역할을 했을까?")
