@@ -74,7 +74,30 @@ else:
                          ticksuffix="점", fixedrange=True)
     commute.update_yaxes(autorange="reversed", fixedrange=True, automargin=True, showgrid=False)
     commute.update_layout(height=100 + 44 * len(data), margin=dict(l=0, r=16, t=10, b=10))
-    st.plotly_chart(commute, width="stretch", config=CONFIG)
+    if group_by == "거주 형태":
+        scores, composition = st.columns([1.2, 1])
+        scores.markdown("**거주 형태별 평균 통학 점수**")
+        scores.plotly_chart(commute, width="stretch", config=CONFIG)
+
+        colors = {"본가": "#24675F", "기숙사": "#4A5694", "자취·하숙": "#884829"}
+        residence = go.Figure(go.Pie(
+            labels=data["집단"].tolist(),
+            values=data["응답자 수"].tolist(),
+            hole=.48,
+            sort=False,
+            marker=dict(colors=[colors[group] for group in data["집단"]]),
+            textinfo="label+percent",
+            textposition="inside",
+            insidetextorientation="horizontal",
+            insidetextfont=dict(color="white"),
+            hovertemplate="%{label}<br>%{value:,}명 (%{percent:.1%})<extra></extra>",
+        ))
+        residence.update_layout(height=235, showlegend=False, margin=dict(l=0, r=0, t=6, b=6))
+        composition.markdown("**거주 형태별 응답자 비율**")
+        composition.plotly_chart(residence, width="stretch", config=CONFIG)
+        composition.caption(f"선택한 거주 형태의 응답자 {data['응답자 수'].sum():,}명 기준")
+    else:
+        st.plotly_chart(commute, width="stretch", config=CONFIG)
 
 st.divider()
 st.subheader("긴 통학은 대학생활과 어떤 관계가 있었을까?")
