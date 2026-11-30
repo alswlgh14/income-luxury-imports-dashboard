@@ -60,32 +60,44 @@ else:
             f"선택한 집단 중 **{first['집단']}**의 통학 점수가 가장 높고 "
             f"**{last['집단']}**이 가장 낮아요."
         )
-    commute = go.Figure(go.Scatter(
+    plot_data = dict(
         x=data["통학 점수"].tolist(),
         y=[f"{group} · {count:,}명" for group, count in zip(data["집단"], data["응답자 수"])],
-        mode="markers+text",
         text=[f"{value:.2f}점" for value in data["통학 점수"]],
-        textposition="middle right",
         cliponaxis=False,
-        marker=dict(size=13, color=TEAL),
         hovertemplate="%{y}<br>평균 통학 점수 %{x:.2f}점<extra></extra>",
-    ))
-    commute.update_xaxes(range=[0.75, 4.55], tickvals=[1, 2, 3, 4],
-                         ticksuffix="점", fixedrange=True)
+    )
+    by_residence = group_by == "거주 형태"
+    if by_residence:
+        colors = {"본가": "#24675F", "기숙사": "#4A5694", "자취·하숙": "#884829"}
+        residence_colors = [colors[group] for group in data["집단"]]
+        commute = go.Figure(go.Bar(
+            **plot_data, orientation="h", marker_color=residence_colors,
+            textposition="outside", textangle=0,
+        ))
+    else:
+        commute = go.Figure(go.Scatter(
+            **plot_data, mode="markers+text", textposition="middle right",
+            marker=dict(size=13, color=TEAL),
+        ))
+    commute.update_xaxes(
+        range=[0 if by_residence else 0.75, 4.55],
+        tickvals=[0, 1, 2, 3, 4] if by_residence else [1, 2, 3, 4],
+        ticksuffix="점", fixedrange=True,
+    )
     commute.update_yaxes(autorange="reversed", fixedrange=True, automargin=True, showgrid=False)
     commute.update_layout(height=100 + 44 * len(data), margin=dict(l=0, r=16, t=10, b=10))
-    if group_by == "거주 형태":
+    if by_residence:
         scores, composition = st.columns([1.2, 1])
         scores.markdown("**거주 형태별 평균 통학 점수**")
         scores.plotly_chart(commute, width="stretch", config=CONFIG)
 
-        colors = {"본가": "#24675F", "기숙사": "#4A5694", "자취·하숙": "#884829"}
         residence = go.Figure(go.Pie(
             labels=data["집단"].tolist(),
             values=data["응답자 수"].tolist(),
             hole=.48,
             sort=False,
-            marker=dict(colors=[colors[group] for group in data["집단"]]),
+            marker=dict(colors=residence_colors),
             textinfo="label+percent",
             textposition="inside",
             insidetextorientation="horizontal",
