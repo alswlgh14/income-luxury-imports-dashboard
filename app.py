@@ -427,11 +427,11 @@ def show_brand_trends(filtered, groups, picked):
     compare_label = f"필터에서 고른 브랜드 ({len(picked)}개)"
     modes = [group for group in GROUP_COLORS if group in groups and filtered["세그먼트"].eq(group).any()]
     if picked:
-        # 맨 위 필터에서 브랜드를 고르면 그 브랜드끼리의 비교를 맨 앞(기본)으로 보여 줘요.
+        # 왼쪽 필터에서 브랜드를 고르면 그 브랜드끼리의 비교를 맨 앞(기본)으로 보여 줘요.
         modes.insert(0, compare_label)
     mode_col, log_col = st.columns([4, 1], vertical_alignment="bottom")
     mode = mode_col.radio("보기", modes, horizontal=True, key="trend_mode",
-                          help="다른 세그먼트 브랜드끼리 비교하려면 맨 위 필터의 ‘브랜드 좁히기’에서 고르세요.")
+                          help="다른 세그먼트 브랜드끼리 비교하려면 왼쪽 필터의 ‘브랜드 좁히기’에서 고르세요.")
     log_scale = log_col.toggle("로그 축", help="수만 대와 수백 대 브랜드의 변화율을 같은 기울기로 비교할 때 켜세요.")
 
     if mode == compare_label:
@@ -465,7 +465,7 @@ def show_brand_explorer(groups, brand_filter, picked):
     data = load_brand_data()
     filtered = data[data["세그먼트"].isin(groups) & data["브랜드"].isin(brand_filter)]
     if filtered.empty:
-        st.info("위 필터에서 고른 브랜드 중 2023–2025년 비교 대상이 없어요.")
+        st.info("왼쪽 필터에서 고른 브랜드 중 2023–2025년 비교 대상이 없어요.")
         return
 
     ranking_tab, share_tab, trend_tab = st.tabs(["순위·연도 비교", "세그먼트 비중", "브랜드별 추이"])
@@ -496,7 +496,7 @@ def show_brand_explorer(groups, brand_filter, picked):
             show(ranking_chart(shown, order, compare, float(data["신규등록대수"].max())), "imports_brands")
 
     with share_tab:
-        basis("2023–2025년 · 위 필터의 브랜드 중 확인된 등록대수 합계 · 20% 미만 조각은 막대 오른쪽에 수치로 표시")
+        basis("2023–2025년 · 왼쪽 필터의 브랜드 중 확인된 등록대수 합계 · 20% 미만 조각은 막대 오른쪽에 수치로 표시")
         show(share_chart(filtered), "imports_share")
 
     with trend_tab:
@@ -505,25 +505,55 @@ def show_brand_explorer(groups, brand_filter, picked):
 
 # 화면 ──────────────────────────────────────────────────────────────
 
+def sidebar_filters():
+    """왼쪽 사이드바의 필터. 위젯 key로 값을 세션에 두어, 사이드바를 닫았다 열어도 선택이 유지돼요."""
+    with st.sidebar:
+        # 좁은 사이드바에서 슬라이더 양 끝의 연도 라벨이 잘리지 않도록 좌우 여백을 줘요.
+        st.html("<style>[data-testid='stSidebar'] [data-testid='stSlider'] [data-baseweb='slider']"
+                "{padding:0 18px;}</style>")
+        st.header("필터")
+        st.caption("선택 즉시 적용돼요. 기간은 차트 ①②③에, 세그먼트·브랜드는 상단 지표와 차트 ①–④에 적용돼요.")
+        start, end = st.select_slider("비교 기간 (①②③)", options=YEARS, value=(2022, 2025),
+                                      format_func=lambda year: f"{year}년", key="filter_period")
+        groups = st.multiselect("세그먼트 (①–④)", list(GROUPS), default=list(GROUPS), key="filter_groups")
+        options = [brand for group in groups for brand in GROUPS[group]]
+        # 세그먼트를 바꿔 목록에서 빠진 브랜드만 지우고, 여전히 고를 수 있는 브랜드는 그대로 둬요.
+        # 값을 바꿀 필요가 있을 때만 써야, 막 고른 선택을 서버 값이 덮어쓰지 않아요.
+        current = st.session_state.get("filter_brands", [])
+        kept = [brand for brand in current if brand in options]
+        if kept != current:
+            st.session_state["filter_brands"] = kept
+        picked = st.multiselect("브랜드 좁히기 (①–④)", options, key="filter_brands",
+                                placeholder="비워 두면 선택한 세그먼트의 모든 브랜드")
+    return start, end, groups, options, picked
+
+
+def filter_summary(start, end, groups, picked):
+    period = f"{start}–{end}년" if start != end else f"{start}년"
+    segments = "전체 세그먼트" if len(groups) == len(GROUPS) else (", ".join(groups) or "세그먼트 없음")
+    if not picked:
+        brands = "전체 브랜드"
+    elif len(picked) <= 3:
+        brands = ", ".join(picked)
+    else:
+        brands = f"{', '.join(picked[:3])} 외 {len(picked) - 3}개"
+    return f"{period} · {segments} · {brands}"
+
+
 def main():
-    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide")
+    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
+                       initial_sidebar_state="collapsed")
+    start, end, groups, options, picked = sidebar_filters()
+
     st.title("국민소득이 늘어난 해, 고급 수입차도 더 많이 등록됐을까?")
     st.caption("1인당 실질 국민총소득(GNI)과 16개 고급 수입 브랜드의 연간 신규등록 · 분석 기간 2022–2025년(4개 연도) · "
                "출처 KAIDA, 국가지표체계, 국토교통부")
+    st.markdown(f"**현재 필터** · {filter_summary(start, end, groups, picked)} "
+                "<span style='color:#6B7280;font-size:0.85em'>(왼쪽 위 » 버튼으로 변경)</span>",
+                unsafe_allow_html=True)
     kpi_area = st.container()
-
-    with st.container(border=True):
-        st.markdown("**필터** — 기간은 ①②③에, 세그먼트·브랜드는 ①–④ 모든 차트와 위 지표에 적용돼요.")
-        period_col, group_col, brand_col = st.columns([1.1, 1.4, 2])
-        start, end = period_col.select_slider("비교 기간 (①②③)", options=YEARS, value=(2022, 2025),
-                                              format_func=lambda year: f"{year}년")
-        groups = group_col.multiselect("세그먼트 (①–④)", list(GROUPS), default=list(GROUPS))
-        options = [brand for group in groups for brand in GROUPS[group]]
-        picked = brand_col.multiselect(
-            "브랜드 좁히기 (①–④)", options, placeholder="비워 두면 선택한 세그먼트의 모든 브랜드",
-        )
     if not groups:
-        st.info("필터에서 비교할 세그먼트를 하나 이상 선택해 주세요.")
+        st.info("왼쪽 필터에서 비교할 세그먼트를 하나 이상 선택해 주세요.")
         return
 
     brands = picked or options
