@@ -38,12 +38,14 @@ GNI_GROWTH = pd.Series([-0.3, 1.6, 4.3, 2.2], index=YEARS)
 MARKET = pd.Series([1692145, 1759561, 1645998, 1695353], index=YEARS)
 
 # 세그먼트와 무관한 세 지표: 무채색 계열 + 청록, 모양(마커·패턴)으로도 구분해요.
-GNI_NAME, GNI_COLOR, GNI_SYMBOL = "1인당 실질 GNI", "#1F2937", "square"
-MARKET_NAME, MARKET_COLOR, MARKET_SYMBOL = "전국 신규등록(전 차종)", "#9CA3AF", "diamond"
+GNI_NAME, GNI_COLOR, GNI_SYMBOL = "1인당 실질 GNI", "#192638", "square"
+MARKET_NAME, MARKET_COLOR, MARKET_SYMBOL = "전국 신규등록(전 차종)", "#98A4B3", "diamond"
 SELECTED_NAME, SELECTED_COLOR, SELECTED_SYMBOL = "고급 수입 브랜드 합계", "#0F8A7E", "circle"
 
 FONT = "Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif"
-INK, MUTED, GRID = "#1F2937", "#6B7280", "#E5E7EB"
+# 리포트 테마(.streamlit/config.toml)와 같은 값: 짙은 남색 글자, 회청색 보조 글자, 옅은 격자선.
+INK, MUTED, GRID, LINE = "#192638", "#5B6B80", "#E8EDF3", "#D9E1EB"
+UP_COLOR, DOWN_COLOR = "#1F7A4D", "#B4392F"
 CONFIG = {"displayModeBar": False}
 
 SOURCES = {
@@ -57,16 +59,20 @@ SOURCES = {
 
 
 def style(fig, height, legend=True):
-    """이 페이지의 모든 차트를 밝은 배경으로 고정해요. 앱 전체 테마는 건드리지 않아요."""
+    """모든 차트를 리포트 테마(흰 카드, 남색 글자, 옅은 격자선, 흰 툴팁)로 맞춰요."""
     fig.update_layout(
         template="plotly_white", paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
         font=dict(family=FONT, color=INK, size=13), height=height,
         margin=dict(l=8, r=24, t=40 if legend else 12, b=12), showlegend=legend,
-        legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom", title=None, font=dict(size=12)),
-        hoverlabel=dict(namelength=-1, font=dict(family=FONT), bgcolor="#FFFFFF"),
+        legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom", title=None,
+                    font=dict(size=12, color=INK)),
+        hoverlabel=dict(namelength=-1, bgcolor="#FFFFFF", bordercolor=LINE,
+                        font=dict(family=FONT, color=INK, size=12)),
     )
-    fig.update_xaxes(gridcolor=GRID, linecolor=GRID, zerolinecolor="#9CA3AF", title_font_color=MUTED)
-    fig.update_yaxes(gridcolor=GRID, linecolor=GRID, zerolinecolor="#9CA3AF", title_font_color=MUTED)
+    axis = dict(gridcolor=GRID, linecolor=LINE, zerolinecolor="#A9B4C2", title_font_color=MUTED,
+                tickfont=dict(color=MUTED))
+    fig.update_xaxes(**axis)
+    fig.update_yaxes(**axis)
     return fig
 
 
@@ -76,7 +82,7 @@ def show(fig, key):
 
 def basis(text):
     """차트 바로 위에 그 차트의 기간·집계 대상을 적어요."""
-    st.caption(f"📐 **기준** · {text}")
+    st.caption(f"**읽는 기준** · {text}")
 
 
 def pct(value):
@@ -147,23 +153,30 @@ def yoy_chart(points, totals):
     return style(fig, 360)
 
 
-def yoy_summary(points, totals):
-    """화면의 막대 수치만으로 발표할 수 있게 한 문장으로 요약해요."""
-    if totals is None:
-        return None
+def yoy_result(points, totals):
+    """결과 문장에 쓰는 계산. 소득이 늘어난 해와, 그중 고급 수입 브랜드 합계도 늘어난 해를 골라요."""
     brand_growth = 100 * totals.pct_change()
     income_up = [year for year in points if GNI_GROWTH.at[year] > 0]
     both_up = [year for year in income_up if brand_growth.at[year] > 0]
     against = [year for year in income_up if brand_growth.at[year] <= 0]
+    return brand_growth, income_up, both_up, against
+
+
+def yoy_summary(points, totals):
+    """제목 아래 결과 문장: (한 줄 결론, 근거 문장)을 돌려줘요. 화면의 막대 수치만으로 설명할 수 있어요."""
+    if totals is None or not points:
+        return None, None
+    brand_growth, income_up, both_up, against = yoy_result(points, totals)
     if not income_up:
-        return "선택 기간에는 1인당 실질 GNI가 늘어난 해가 없어요."
-    text = (f"소득이 늘어난 {len(income_up)}개 해 중 **{len(both_up)}개 해**"
-            + (f"({', '.join(f'{y}년' for y in both_up)})" if both_up else "")
-            + "에 고급 수입 브랜드 등록도 늘었어요.")
+        return "선택 기간에는 1인당 실질 GNI가 늘어난 해가 없어요.", None
+    headline = f"소득이 늘어난 {len(income_up)}개 해 중 {len(both_up)}개 해에 고급 수입차 등록도 늘었어요."
+    details = []
+    if both_up:
+        details.append(f"함께 늘어난 해: {', '.join(f'{y}년' for y in both_up)}.")
     for year in against:
-        text += (f" **{year}년**은 소득이 {pct(GNI_GROWTH.at[year])} 늘었지만 등록은 "
-                 f"{pct(brand_growth.at[year])}로 줄었고, 전국 신규등록도 {pct(100 * MARKET.pct_change().at[year])}였어요.")
-    return text
+        details.append(f"{year}년은 소득이 {pct(GNI_GROWTH.at[year])} 늘었지만 고급 수입차 등록은 "
+                       f"{pct(brand_growth.at[year])}, 전국 신규등록은 {pct(100 * MARKET.pct_change().at[year])}였어요.")
+    return headline, " ".join(details) or None
 
 
 # ③ 세그먼트별 변화 ─────────────────────────────────────────────────
@@ -508,9 +521,6 @@ def show_brand_explorer(groups, brand_filter, picked):
 def sidebar_filters():
     """왼쪽 사이드바의 필터. 위젯 key로 값을 세션에 두어, 사이드바를 닫았다 열어도 선택이 유지돼요."""
     with st.sidebar:
-        # 좁은 사이드바에서 슬라이더 양 끝의 연도 라벨이 잘리지 않도록 좌우 여백을 줘요.
-        st.html("<style>[data-testid='stSidebar'] [data-testid='stSlider'] [data-baseweb='slider']"
-                "{padding:0 18px;}</style>")
         st.header("필터")
         st.caption("선택 즉시 적용돼요. 기간은 차트 ①②③에, 세그먼트·브랜드는 상단 지표와 차트 ①–④에 적용돼요.")
         start, end = st.select_slider("비교 기간 (①②③)", options=YEARS, value=(2022, 2025),
@@ -540,18 +550,86 @@ def filter_summary(start, end, groups, picked):
     return f"{period} · {segments} · {brands}"
 
 
+PAGE_CSS = f"""<style>
+/* 상단 여백을 줄여 첫 그래프가 노트북·강의실 화면에서 더 일찍 보이게 해요. */
+[data-testid="stHeader"] {{ background: transparent; }}
+[data-testid="stMainBlockContainer"] {{ padding-top: 2.6rem; padding-bottom: 3rem; max-width: 1240px; }}
+h1 {{ font-size: 2.1rem !important; font-weight: 800 !important; padding: 0 0 .15rem !important; color: {INK}; }}
+h3 {{ font-size: 1.3rem !important; font-weight: 700 !important; color: {INK}; padding-bottom: .1rem !important; }}
+hr {{ margin: 1.6rem 0 1rem !important; border-color: {LINE} !important; }}
+[data-testid="stCaptionContainer"] {{ color: {MUTED}; }}
+/* 차트는 흰 카드 위에 놓아요. */
+[data-testid="stPlotlyChart"] {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 10px; padding: 10px 8px 4px; }}
+/* 좁은 사이드바에서 슬라이더 양 끝의 연도 라벨이 잘리지 않도록 좌우 여백을 줘요. */
+[data-testid="stSidebar"] [data-testid="stSlider"] [data-baseweb="slider"] {{ padding: 0 18px; }}
+.subtitle {{ font-size: 1.15rem; font-weight: 600; color: {INK}; margin: 0 0 .55rem; }}
+.filter-line {{ display: flex; flex-wrap: wrap; gap: .35rem .6rem; align-items: center; margin-bottom: .8rem; font-size: .9rem; }}
+.filter-chip {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 999px; padding: .15rem .7rem; color: {INK}; font-weight: 600; }}
+.filter-hint {{ color: {MUTED}; font-size: .82rem; }}
+.result {{ background: #FFFFFF; border: 1px solid {LINE}; border-left: 4px solid #3B6EA8; border-radius: 10px;
+          padding: .7rem 1rem; margin-bottom: .9rem; }}
+.result strong {{ display: block; font-size: 1.08rem; color: {INK}; }}
+.result span {{ display: block; margin-top: .2rem; color: {MUTED}; font-size: .9rem; }}
+.kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin-bottom: .2rem; }}
+.kpi {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 10px; padding: .75rem 1rem;
+       display: flex; flex-direction: column; gap: .15rem; }}
+.kpi-label {{ font-size: .88rem; font-weight: 600; color: {INK}; }}
+.kpi-scope {{ font-size: .78rem; color: {MUTED}; }}
+.kpi-value {{ font-size: 1.85rem; font-weight: 700; color: {INK}; line-height: 1.2; margin-top: .15rem; white-space: nowrap; }}
+.kpi-value small {{ font-size: 1rem; font-weight: 600; margin-left: .15rem; }}
+.kpi-delta {{ font-size: .86rem; color: {MUTED}; margin-top: auto; }}
+.kpi-delta b {{ font-weight: 700; }}
+.kpi-delta .up {{ color: {UP_COLOR}; }}
+.kpi-delta .down {{ color: {DOWN_COLOR}; }}
+.footnote {{ color: {MUTED}; font-size: .8rem; margin: .35rem 0 0; }}
+/* 한글이 단어 중간에서 줄바꿈되지 않게 해요. */
+h1, h3, .subtitle, .result, .kpi-label, .kpi-scope, .filter-chip {{ word-break: keep-all; }}
+/* 좁은 화면: 상단 버튼 줄과 겹치지 않게 여백을 두고, 제목과 카드를 조금 줄여요. */
+@media (max-width: 640px) {{
+  [data-testid="stMainBlockContainer"] {{ padding-top: 3.4rem; }}
+  h1 {{ font-size: 1.65rem !important; }}
+  .subtitle {{ font-size: 1rem; }}
+  .kpi {{ padding: .6rem .85rem; }}
+  .kpi-value {{ font-size: 1.6rem; }}
+}}
+</style>"""
+
+
+def kpi_card(label, scope, value, unit, series_or_none, start, end):
+    """지표 카드: 큰 숫자 아래에 비교 기준 연도와 증감률(색 + ▲▼ + +/− 기호)을 함께 적어요."""
+    if series_or_none is None or start == end:
+        delta = "<div class='kpi-delta'>비교 연도를 2개 이상 고르면 증감률이 보여요</div>"
+    else:
+        change = 100 * (series_or_none.at[end] / series_or_none.at[start] - 1)
+        direction, arrow = ("up", "▲") if change >= 0 else ("down", "▼")
+        delta = (f"<div class='kpi-delta'><b class='{direction}'>{arrow} {pct(change)}</b> "
+                 f"· {start}년 대비</div>")
+    return (f"<div class='kpi'><div class='kpi-label'>{label}</div><div class='kpi-scope'>{scope}</div>"
+            f"<div class='kpi-value'>{value}<small>{unit}</small></div>{delta}</div>")
+
+
+def section(title, guide=None):
+    """구역 사이에 얇은 구분선을 두고, 짧은 제목 아래에 '읽는 기준'을 한 줄로 적어요."""
+    st.divider()
+    st.subheader(title)
+    if guide:
+        st.caption(f"**읽는 기준** · {guide}")
+
+
+def footnote(text):
+    st.markdown(f"<p class='footnote'>주: {text}</p>", unsafe_allow_html=True)
+
+
 def main():
     st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
                        initial_sidebar_state="collapsed")
+    st.html(PAGE_CSS)
     start, end, groups, options, picked = sidebar_filters()
 
-    st.title("국민소득이 늘어난 해, 고급 수입차도 더 많이 등록됐을까?")
-    st.caption("1인당 실질 국민총소득(GNI)과 16개 고급 수입 브랜드의 연간 신규등록 · 분석 기간 2022–2025년(4개 연도) · "
-               "출처 KAIDA, 국가지표체계, 국토교통부")
-    st.markdown(f"**현재 필터** · {filter_summary(start, end, groups, picked)} "
-                "<span style='color:#6B7280;font-size:0.85em'>(왼쪽 위 » 버튼으로 변경)</span>",
-                unsafe_allow_html=True)
-    kpi_area = st.container()
+    st.title("국민소득과 고급 수입차")
+    st.markdown("<p class='subtitle'>소득이 늘어난 해, 고급 수입차 등록도 늘었을까?</p>"
+                f"<div class='filter-line'><span class='filter-chip'>{filter_summary(start, end, groups, picked)}</span>"
+                "<span class='filter-hint'>왼쪽 위 » 버튼에서 필터 변경</span></div>", unsafe_allow_html=True)
     if not groups:
         st.info("왼쪽 필터에서 비교할 세그먼트를 하나 이상 선택해 주세요.")
         return
@@ -565,52 +643,55 @@ def main():
     totals = selected[comparable].sum(axis=1).astype(float) if comparable else None
     brand_scope = f"4년치가 모두 확인된 {len(comparable)}개 브랜드 합계" + (f"(제외: {', '.join(excluded)})" if excluded else "")
 
-    with kpi_area:
-        # 가로 컨테이너는 폭이 좁으면 카드를 다음 줄로 넘겨서 숫자가 잘리지 않아요.
-        row = st.container(horizontal=True, gap="medium")
-        cards = [row.container(width=230) for _ in range(4)]
-        # st.metric은 맨 앞의 ASCII "-"로 감소 화살표를 정하므로 여기서는 pct()를 쓰지 않아요.
-        change = lambda series: f"{100 * (series.at[end] / series.at[start] - 1):+.1f}% ({start}년 대비)"
-        cards[0].metric(f"{end}년 1인당 실질 GNI", f"{GNI.at[end]:,}만 원",
-                        change(GNI) if start != end else None)
-        cards[1].metric(f"{end}년 전국 신규등록", f"{MARKET.at[end]:,}대",
-                        change(MARKET) if start != end else None)
-        if totals is not None:
-            cards[2].metric(f"{end}년 고급 수입 브랜드 {len(comparable)}개", f"{int(totals.at[end]):,}대",
-                            change(totals) if start != end else None, help=brand_scope)
-            income_up = [year for year in points if GNI_GROWTH.at[year] > 0]
-            both = [year for year in income_up if totals.pct_change().at[year] > 0]
-            cards[3].metric("소득↑ 해 중 고급 수입차도 ↑", f"{len(both)} / {len(income_up)}개 해" if income_up else "–",
-                            help="전년 대비 1인당 실질 GNI가 늘어난 해 가운데, 고급 수입 브랜드 합계도 늘어난 해의 수예요. ②에서 연도별로 확인할 수 있어요.")
-        else:
-            cards[2].metric("고급 수입 브랜드", "미확인", help="선택한 브랜드 중 4년치가 모두 확인된 브랜드가 없어요.")
+    # 결과 문장: 기존 계산(yoy_result)을 그대로 써서 필터에 맞춰 바뀌어요.
+    headline, details = yoy_summary(points, totals)
+    if headline:
+        st.markdown(f"<div class='result'><strong>{headline}</strong>"
+                    + (f"<span>{details}</span>" if details else "") + "</div>", unsafe_allow_html=True)
 
-    st.subheader("① 소득과 등록대수는 같은 방향으로 움직였을까?")
-    basis(f"{start}–{end}년 · 첫해를 100으로 맞춘 지수 · 선 끝 숫자는 {end}년 지수 · "
-          f"고급 수입: {brand_scope} · 전국: 승용·승합·화물·특수차 전체")
+    # 같은 높이의 지표 3개. 고급 수입차는 집계 대상(브랜드 수)을 카드 안에 바로 적어요.
+    cards = [
+        kpi_card("1인당 실질 GNI", f"{end}년", f"{GNI.at[end]:,}", "만 원", GNI, start, end),
+        kpi_card("전국 신규등록", f"{end}년 · 전 차종", f"{MARKET.at[end]:,}", "대", MARKET, start, end),
+    ]
+    if totals is not None:
+        scope = f"{end}년 · {len(comparable)}개 브랜드 합계" + (f" (제외 {len(excluded)}개)" if excluded else "")
+        cards.append(kpi_card("고급 수입차 등록", scope, f"{int(totals.at[end]):,}", "대", totals, start, end))
+    else:
+        cards.append("<div class='kpi'><div class='kpi-label'>고급 수입차 등록</div>"
+                     "<div class='kpi-scope'>4년치가 모두 확인된 브랜드 없음</div><div class='kpi-value'>미확인</div></div>")
+    st.markdown(f"<div class='kpi-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
+
+    section("① 소득과 신규등록 추이", f"선택 기간의 첫해({start}년) = 100 · 선 끝 숫자는 {end}년 지수")
     show(trend_chart(years, totals), "imports_trend")
+    footnote(f"전국 = 승용·승합·화물·특수차 전체 신규등록 · 고급 수입 = {brand_scope}")
 
-    st.subheader("② 소득이 늘어난 해, 고급 수입차 등록도 늘었을까?")
+    section("② 연도별 전년 대비 변화",
+            f"{points[0]}–{end}년 각 해의 전년 대비 변화율(%) · 비교 연도 {len(points)}개" if points else None)
     if not points:
         st.info("비교 기간을 2개 연도 이상으로 넓히면 전년 대비 변화를 볼 수 있어요.")
     else:
-        basis(f"{points[0]}–{end}년 각 해의 전년 대비 변화율 · 비교 연도 {len(points)}개 · 고급 수입: {brand_scope}")
         show(yoy_chart(points, totals), "imports_yoy")
-        summary = yoy_summary(points, totals)
-        if summary:
-            st.markdown(summary)
+        footnote(f"고급 수입 = {brand_scope}")
 
-    st.subheader(f"③ {start}년에서 {end}년 사이, 어느 세그먼트가 늘고 줄었을까?")
+    section(f"③ 세그먼트별 등록 변화 ({start}→{end}년)",
+            f"{start}년 대비 {end}년 변화율, 괄호는 대수 · 빗금 막대는 세그먼트 전체")
     if start == end or not comparable:
         st.info("두 연도와 4년치가 확인된 브랜드를 선택하면 세그먼트별 변화가 표시돼요.")
     else:
-        basis(f"{start}년 → {end}년 변화율(괄호는 대수) · {brand_scope} · 빗금 막대는 세그먼트 전체")
         show(segment_change_chart(comparable, start, end), "imports_segments")
+        footnote(f"{brand_scope}")
 
-    st.subheader("④ 브랜드별로 보면: 누가 많이 등록됐고, 어떻게 변했을까?")
+    section("④ 브랜드별 등록")
     show_brand_explorer(groups, brands, picked)
 
-    with st.expander("연도별 데이터 · 참고 통계 · 출처"):
+    # 하단: 출처는 항상 보이게, 상세 데이터와 참고 통계는 펼쳐서 확인해요.
+    section("출처와 집계 기준")
+    st.caption("브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요. "
+               "세그먼트 분류는 이 프로젝트의 기준이고, 2025년 국민총소득은 잠정치예요. "
+               "고급 수입차 합계와 ①–③은 2022–2025년 4년치가 모두 확인된 브랜드만 집계해요.")
+    st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
+    with st.expander("연도별 데이터 · 참고 통계"):
         table = selected.loc[years].T
         table.columns = [f"{year}년" for year in years]
         table.insert(0, "세그먼트", [BRAND_GROUP[brand] for brand in table.index])
@@ -623,9 +704,6 @@ def main():
                 f"참고 · 소득 증가율과 등록 증감률의 피어슨 상관계수: 고급 수입 r = {income.corr(brand_growth):+.2f}, "
                 f"전국 r = {income.corr(market_growth):+.2f}. 관측 연도가 {len(points)}개뿐이라 결론으로 쓰기 어려워요."
             )
-        st.caption("세그먼트 분류는 이 프로젝트의 기준이에요. 2025년 국민총소득은 잠정치예요. "
-                   "브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요.")
-        st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
 
 
 main()

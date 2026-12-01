@@ -1,0 +1,19 @@
+# 발표용 리포트 테마: 옅은 회청색 본문, 흰 사이드바·카드, 짙은 남색 글자, 차분한 파랑 강조색.
+# 이 저장소는 대시보드 한 페이지만 담고 있어 앱 전체 테마로 둬도 다른 페이지에 영향이 없어요.
+[theme]
+base = "light"
+primaryColor = "#3B6EA8"
+backgroundColor = "#F3F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#192638"
+linkColor = "#2F5F96"
+borderColor = "#D9E1EB"
+showWidgetBorder = true
+baseRadius = "8px"
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor = "#192638"
+borderColor = "#D9E1EB"
