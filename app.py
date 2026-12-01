@@ -1,3 +1,4 @@
+import hashlib
 import math
 
 import pandas as pd
@@ -77,7 +78,14 @@ def style(fig, height, legend=True):
 
 
 def show(fig, key):
-    st.plotly_chart(fig, theme=None, config=CONFIG, key=key, width="stretch")
+    # 그림 내용이 바뀔 때만 키가 바뀌어 차트를 새로 그려요. 그래서 처음 열 때와 필터로
+    # 데이터가 바뀔 때 등장 애니메이션(PAGE_CSS)이 다시 재생되고, 그대로인 차트는 가만히 있어요.
+    signature = hashlib.md5(fig.to_json().encode("utf-8")).hexdigest()[:10]
+    # 새로 그리는 짧은 순간에 차트 자리가 접혀 화면이 튀지 않도록, 고정 이름의 상자에 높이를 잡아 둬요.
+    # (16px = 차트 카드의 위아래 여백과 테두리)
+    st.html(f"<style>.st-key-chartbox_{key} {{ min-height: {(fig.layout.height or 450) + 16}px; }}</style>")
+    with st.container(key=f"chartbox_{key}"):
+        st.plotly_chart(fig, theme=None, config=CONFIG, key=f"{key}-{signature}", width="stretch")
 
 
 def basis(text):
@@ -582,6 +590,26 @@ hr {{ margin: 1.6rem 0 1rem !important; border-color: {LINE} !important; }}
 .kpi-delta .up {{ color: {UP_COLOR}; }}
 .kpi-delta .down {{ color: {DOWN_COLOR}; }}
 .footnote {{ color: {MUTED}; font-size: .8rem; margin: .35rem 0 0; }}
+/* 차트 등장 애니메이션: 선은 왼쪽에서 오른쪽으로 그려지고, 막대는 차례로 떠오르고,
+   선 끝 숫자·라벨은 그다음에 나타나요. 차트가 새로 그려질 때(처음 열 때, 필터로 데이터가 바뀔 때) 재생돼요. */
+@keyframes chart-wipe {{ from {{ clip-path: inset(-30px 100% -30px -30px); }} to {{ clip-path: inset(-30px -30px -30px -30px); }} }}
+@keyframes chart-rise {{ from {{ opacity: 0; transform: translateY(10px); }} to {{ opacity: 1; transform: none; }} }}
+@keyframes chart-fade {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+[data-testid="stPlotlyChart"] .scatterlayer {{ animation: chart-wipe 1.1s cubic-bezier(.33, 0, .2, 1) both; }}
+[data-testid="stPlotlyChart"] .barlayer .point {{ animation: chart-rise .55s cubic-bezier(.2, .7, .3, 1) both; }}
+[data-testid="stPlotlyChart"] .barlayer .point:nth-child(2) {{ animation-delay: .07s; }}
+[data-testid="stPlotlyChart"] .barlayer .point:nth-child(3) {{ animation-delay: .14s; }}
+[data-testid="stPlotlyChart"] .barlayer .point:nth-child(4) {{ animation-delay: .21s; }}
+[data-testid="stPlotlyChart"] .barlayer .point:nth-child(5) {{ animation-delay: .28s; }}
+[data-testid="stPlotlyChart"] .barlayer .point:nth-child(6) {{ animation-delay: .35s; }}
+[data-testid="stPlotlyChart"] .barlayer .point:nth-child(n+7) {{ animation-delay: .42s; }}
+[data-testid="stPlotlyChart"] .infolayer .annotation {{ animation: chart-fade .45s ease-out .75s both; }}
+/* 움직임 줄이기를 켠 사용자에게는 애니메이션 없이 바로 보여 줘요. */
+@media (prefers-reduced-motion: reduce) {{
+  [data-testid="stPlotlyChart"] .scatterlayer,
+  [data-testid="stPlotlyChart"] .barlayer .point,
+  [data-testid="stPlotlyChart"] .infolayer .annotation {{ animation: none !important; }}
+}}
 /* 한글이 단어 중간에서 줄바꿈되지 않게 해요. */
 h1, h3, .subtitle, .result, .kpi-label, .kpi-scope, .filter-chip {{ word-break: keep-all; }}
 /* 좁은 화면: 상단 버튼 줄과 겹치지 않게 여백을 두고, 제목과 카드를 조금 줄여요. */
