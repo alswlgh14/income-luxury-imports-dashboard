@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import plotly.express as px
 import plotly.graph_objects as go
@@ -9,11 +10,11 @@ ITEMS = ["쓰레기와 지저분함", "어둡고 후미진 곳", "방치된 차�
 FEAR = ["전혀 그렇지 않다", "그렇지 않은 편", "보통", "그런 편", "매우 그렇다"]
 COLORS = ["#627f90", "#a3b8be", "#e6dfd2", "#e2ad79", "#b65740"]
 raw = pd.read_csv(Path(__file__).with_name("counts.csv"))
-st.caption("동네의 모습과 밤의 두려움  /  2016 개인 설문과 2024 지역 통계")
+st.caption("동네의 모습과 밤의 두려움  /  2016 개인 설문과 서울 자치구 범죄 통계")
 st.title("동네가 지저분하다고 느끼면 밤길이 더 두려울까?")
 st.write("동네 환경을 어떻게 느끼는지에 따라 혼자 있을 때의 두려움이 달라지는지 살펴봅니다.")
 st.header("1. 동네 환경과 밤길 두려움 · 2016년")
-st.caption("아래는 개인의 설문 응답을 분석한 결과입니다. 2024년 지역 통계와 직접 연결하지 않습니다.")
+st.caption("아래는 개인의 설문 응답을 분석한 결과입니다. 아래 지도에는 서울 자치구별 범죄 발생 건수를 표시합니다.")
 a,b = st.columns(2)
 item = a.selectbox("동네 환경", ITEMS)
 fear = b.radio("두려움을 느끼는 상황", ["밤에 혼자 골목길을 걸을 때", "밤에 혼자 집에 있을 때"], horizontal=True)
@@ -83,48 +84,52 @@ st.markdown("[자료 출처: 한국형사·법무정책연구원, 전국범죄�
 
 
 st.divider()
-st.header("2. 지역의 범죄율과 밤길 안전 인식 · 2024년")
-st.write("같은 해의 시도별 범죄율과 밤길 안전 응답률을 한 행에서 비교해요.")
-st.caption("범죄율: 인구 10만 명당 발생건수 · 밤길 안전: 매우 안전 또는 비교적 안전하다고 응답한 비율")
-regions = pd.read_csv(Path(__file__).with_name("regional_2024.csv"))
-chosen = st.multiselect("비교할 시도", regions["지역"].tolist(), default=regions["지역"].tolist())
-subset = regions[regions["지역"].isin(chosen)]
-if subset.empty:
-    st.info("시도를 하나 이상 선택하면 지역별 결과가 표시됩니다.")
-else:
-    x,y,z=st.columns(3)
-    x.metric("선택한 시도", f"{len(subset)}곳")
-    y.metric("선택 시도 평균 범죄율", f"{subset['범죄율_10만명당'].mean():,.1f}건")
-    z.metric("선택 시도 평균 야간 안전도", f"{subset['야간안전_퍼센트'].mean():.1f}%")
-    st.caption("선택 시도 평균은 각 시도를 동일한 비중으로 계산한 평균이며, 인구 가중 전국 평균이 아닙니다.")
-    order_options = {
-        "범죄율 높은 순": "범죄율_10만명당",
-        "밤길 안전 응답률 낮은 순": "야간안전_퍼센트",
-    }
-    order = st.selectbox("시도 정렬", list(order_options), key="regional_heatmap_order")
-    ranked = subset.sort_values(order_options[order], ascending=order != "범죄율 높은 순")
-    st.caption("주황색이 뚜렷할수록 범죄율이 높고, 청록색이 뚜렷할수록 밤길이 안전하다는 응답이 많아요. 각 열의 색 범위는 전체 17개 시도 기준으로 고정돼요.")
+st.header("2. 서울 25개 자치구의 5대 범죄 발생 건수")
+st.caption("색이 진할수록 발생 건수가 많아요. 연도를 바꿔도 범례의 색 범위는 같아요.")
+seoul = json.loads(Path(__file__).with_name("seoul_crime.geojson").read_text(encoding="utf-8"))
+crime = pd.DataFrame({
+    feature["properties"]["name"]: feature["properties"]["counts"]
+    for feature in seoul["features"]
+}).rename_axis("연도")
+crime.index = crime.index.astype(int)
+crime = crime.sort_index()
 
-    regional_heatmap = go.Figure()
-    for column, label, color, number_format, unit in [
-        ("범죄율_10만명당", "범죄율<br>인구 10만 명당", "#9E4C31", ",.1f", "건"),
-        ("야간안전_퍼센트", "밤길 안전<br>응답 비율", "#187169", ".1f", "%"),
-    ]:
-        regional_heatmap.add_trace(go.Heatmap(
-            x=[label], y=ranked["지역"].tolist(),
-            z=[[value] for value in ranked[column]],
-            zmin=regions[column].min(), zmax=regions[column].max(),
-            colorscale=[[0, "#293643"], [1, color]], showscale=False,
-            texttemplate="%{z:" + number_format + "}" + unit,
-            textfont=dict(color="white"), xgap=4, ygap=3,
-            hovertemplate="%{y}<br>%{x}: %{z:" + number_format + "}" + unit + "<extra></extra>",
-        ))
-    regional_heatmap.update_xaxes(side="top", type="category", automargin=True)
-    regional_heatmap.update_yaxes(autorange="reversed", type="category", automargin=True)
-    regional_heatmap.update_layout(height=max(180, 27 * len(ranked) + 80),
-                                   margin=dict(l=12, r=12, t=12, b=10))
-    st.plotly_chart(regional_heatmap, width="stretch")
-    with st.expander("선택 지역의 수치 보기"):
-        st.dataframe(subset, hide_index=True, width="stretch")
-st.caption("시도별 범죄율은 공소청 범죄분석통계, 추계인구를 바탕으로 한 전체 범죄 발생건수입니다. 야간 안전도는 13세 이상 응답자의 설문 추정치입니다. 범죄 유형·발생 장소가 밤길과 일치하지 않으며, 주민 인식과 사건 발생 지역의 인구가 반드시 같지 않습니다. 지역 간 상관관계는 개인에 대한 인과관계를 뜻하지 않습니다.")
-st.markdown("[시도별 범죄율 출처](https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?freq=Y&idx_cd=F0226&period=N&stts_cd=F022601) · [야간보행 안전도 원 통계표](https://gsis.kwdi.re.kr/statHtml/statHtml.do?conn_path=I2&orgId=338&tblId=DT_1LIA022) · [야간보행 안전도 재인용 자료](https://www.ii.re.kr/storage/report/BB0000040231.pdf)")
+year_control, district_control = st.columns(2)
+year = year_control.select_slider("범죄 통계 연도", options=crime.index.tolist(), value=2023)
+district = district_control.selectbox("상세 추이를 볼 자치구", sorted(crime.columns))
+current = crime.loc[year]
+map_panel, detail_panel = st.columns([2.3, 1])
+with map_panel:
+    crime_map = go.Figure(go.Choroplethmap(
+        geojson=seoul, featureidkey="properties.name",
+        locations=current.index.tolist(), z=current.tolist(), zmin=0, zmax=crime.max().max(),
+        colorscale=[[0, "#FFF1CF"], [.35, "#EFBF68"], [.7, "#D8784C"], [1, "#922B37"]],
+        marker=dict(line=dict(color="#5A433D", width=1)),
+        colorbar=dict(title="건", thickness=12, len=.67),
+        hovertemplate="%{location}<br>5대 범죄 %{z:,}건<extra></extra>",
+    ))
+    crime_map.update_layout(
+        map=dict(style="white-bg", center=dict(lat=37.552, lon=126.989), zoom=9.35),
+        height=490, margin=dict(l=0, r=0, t=0, b=0),
+    )
+    st.plotly_chart(crime_map, width="stretch", config={"displayModeBar": False})
+with detail_panel:
+    st.metric(f"{year}년 {district} 5대 범죄", f"{current[district]:,}건")
+    st.metric(f"{year}년 서울 25개 구 합계", f"{current.sum():,}건")
+    st.markdown(f"**{district} 연도별 발생 건수**")
+    trend = go.Figure(go.Scatter(
+        x=crime.index.tolist(), y=crime[district].tolist(),
+        mode="lines+markers", line=dict(color="#B65740"),
+        hovertemplate="%{x}년 · %{y:,}건<extra></extra>",
+    ))
+    trend.add_vline(x=year, line_dash="dot", line_color="#828A90")
+    trend.update_xaxes(tickformat="d")
+    trend.update_yaxes(rangemode="tozero", tickformat=",d")
+    trend.update_layout(height=230, margin=dict(l=8, r=8, t=8, b=8))
+    st.plotly_chart(trend, width="stretch", config={"displayModeBar": False})
+st.caption("지도는 인구를 보정하지 않은 발생 건수예요. 위의 전국 설문 집계에는 자치구 정보가 없어, 지도의 각 구에 두려움 응답을 연결할 수 없어요.")
+st.markdown(
+    "[서울시 5대 범죄 발생현황](https://data.seoul.go.kr/dataList/OA-759/S/1/datasetView.do)"
+    " · [2014~2023년 집계 수록 표 3](https://www.kres.or.kr/updata/ndata/aanna12025093008443340.pdf#page=237)"
+    " · [자치구 경계: 통계청 2013, seoul-maps](https://github.com/southkorea/seoul-maps)"
+)
