@@ -8,7 +8,8 @@ GROUPS = {
     "럭셔리": ["포르쉐", "랜드로버", "재규어", "마세라티"],
     "플래그십·슈퍼카": ["롤스로이스", "벤틀리", "페라리", "람보르기니"],
 }
-GROUP_COLORS = {"프리미엄": "#75AAD7", "럭셔리": "#E4A569", "플래그십·슈퍼카": "#B59ADD"}
+# 세그먼트 색은 이 세 가지로만 쓰고, 세그먼트가 아닌 지표에는 쓰지 않아요.
+GROUP_COLORS = {"프리미엄": "#2F6DB5", "럭셔리": "#E07B28", "플래그십·슈퍼카": "#7B52C1"}
 BRAND_GROUP = {brand: group for group, brands in GROUPS.items() for brand in brands}
 # KAIDA annual releases. None means that the release did not report a value.
 REGISTRATIONS = {
@@ -33,9 +34,15 @@ COUNTS = pd.DataFrame(REGISTRATIONS, index=YEARS, dtype="Int64")
 GNI = pd.Series([4151, 4219, 4399, 4496], index=YEARS)
 GNI_GROWTH = pd.Series([-0.3, 1.6, 4.3, 2.2], index=YEARS)
 MARKET = pd.Series([1692145, 1759561, 1645998, 1695353], index=YEARS)
-MARKET_NAME = "전국 자동차 신규등록"
-GNI_NAME = "1인당 실질 국민총소득"
-SELECTED_NAME = "선택 브랜드 신규등록"
+
+# 세그먼트와 무관한 세 지표: 무채색 계열 + 청록, 모양(마커·패턴)으로도 구분해요.
+GNI_NAME, GNI_COLOR, GNI_SYMBOL = "1인당 실질 GNI", "#1F2937", "square"
+MARKET_NAME, MARKET_COLOR, MARKET_SYMBOL = "전국 신규등록(전 차종)", "#9CA3AF", "diamond"
+SELECTED_NAME, SELECTED_COLOR, SELECTED_SYMBOL = "고급 수입 브랜드 합계", "#0F8A7E", "circle"
+
+FONT = "Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif"
+INK, MUTED, GRID = "#1F2937", "#6B7280", "#E5E7EB"
+CONFIG = {"displayModeBar": False}
 
 SOURCES = {
     "KAIDA 2022년": "https://www.kaida.co.kr/ko/kaida/bbsView.do?articleNo=221&articleSeq=55280&bbsType=kaida&boardSeq=15&pageIndex=1&searchCondition=0&searchKeyword=",
@@ -47,90 +54,158 @@ SOURCES = {
 }
 
 
-def layout(fig, height=330):
+def style(fig, height, legend=True):
+    """이 페이지의 모든 차트를 밝은 배경으로 고정해요. 앱 전체 테마는 건드리지 않아요."""
     fig.update_layout(
-        height=height,
-        margin=dict(l=8, r=22, t=45, b=12),
-        legend=dict(orientation="h", y=1.03, yanchor="bottom"),
-        hoverlabel=dict(namelength=-1),
+        template="plotly_white", paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF",
+        font=dict(family=FONT, color=INK, size=13), height=height,
+        margin=dict(l=8, r=24, t=40 if legend else 12, b=12), showlegend=legend,
+        legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom", title=None, font=dict(size=12)),
+        hoverlabel=dict(namelength=-1, font=dict(family=FONT), bgcolor="#FFFFFF"),
     )
+    fig.update_xaxes(gridcolor=GRID, linecolor=GRID, zerolinecolor="#9CA3AF", title_font_color=MUTED)
+    fig.update_yaxes(gridcolor=GRID, linecolor=GRID, zerolinecolor="#9CA3AF", title_font_color=MUTED)
     return fig
 
+
+def show(fig, key):
+    st.plotly_chart(fig, theme=None, config=CONFIG, key=key, width="stretch")
+
+
+def basis(text):
+    """차트 바로 위에 그 차트의 기간·집계 대상을 적어요."""
+    st.caption(f"📐 **기준** · {text}")
+
+
+def pct(value):
+    # 작은 글씨에서도 보이도록 하이픈 대신 마이너스 기호(−)를 써요.
+    return f"{value:+.1f}%".replace("-", "−")
+
+
+def signed_count(value):
+    return f"{value:+,}대".replace("-", "−")
+
+
+# ① 흐름 ─────────────────────────────────────────────────────────────
 
 def trend_chart(years, totals):
     fig = go.Figure()
     series = [
-        (GNI_NAME, GNI, "만 원", "#E4A569"),
-        (MARKET_NAME, MARKET, "대", "#A8ADB8"),
+        (GNI_NAME, GNI, "만 원", GNI_COLOR, GNI_SYMBOL, "solid"),
+        (MARKET_NAME, MARKET, "대", MARKET_COLOR, MARKET_SYMBOL, "dash"),
     ]
     if totals is not None:
-        series.append((SELECTED_NAME, totals, "대", "#75AAD7"))
+        series.append((SELECTED_NAME, totals, "대", SELECTED_COLOR, SELECTED_SYMBOL, "solid"))
 
-    for name, values, unit, color in series:
-        visible = values.loc[years]
+    for name, values, unit, color, symbol, dash in series:
+        visible = values.loc[years].astype(float)
+        index = (100 * visible / visible.iloc[0]).round(1)
         fig.add_scatter(
-            x=years, y=(100 * visible / visible.iloc[0]).tolist(), name=name,
-            customdata=visible.tolist(), mode="lines+markers",
-            line=dict(color=color, width=3), marker=dict(size=8),
+            x=years, y=index.tolist(), name=name, customdata=visible.tolist(),
+            mode="lines+markers+text", cliponaxis=False,
+            text=[""] * (len(years) - 1) + [f"{index.iloc[-1]:.0f}"],
+            textposition="middle right", textfont=dict(color=color, size=13),
+            line=dict(color=color, width=3, dash=dash), marker=dict(size=9, symbol=symbol),
             hovertemplate="%{x}년 · %{customdata:,.0f}" + unit + "<br>지수 %{y:.1f}<extra>%{fullData.name}</extra>",
         )
 
-    fig.add_hline(y=100, line_dash="dot", line_color="#858C97", opacity=0.55)
-    fig.update_xaxes(tickvals=years, ticksuffix="년")
-    fig.update_yaxes(title=f"{years[0]}년 = 100")
-    return layout(fig)
+    fig.add_hline(y=100, line_dash="dot", line_color="#9CA3AF")
+    fig.update_xaxes(tickvals=years, ticktext=[f"{year}년" for year in years],
+                     range=[years[0] - 0.2, years[-1] + 0.35], showgrid=False)
+    fig.update_yaxes(title=f"지수 ({years[0]}년 = 100)")
+    return style(fig, 340)
 
 
-def growth_comparison_chart(points, totals):
+# ② 같은 해의 전년 대비 변화 ─────────────────────────────────────────
+
+def yoy_chart(points, totals):
     fig = go.Figure()
-    series = [(MARKET_NAME, MARKET, "#A8ADB8", "diamond")]
+    series = [
+        (f"{GNI_NAME} 증가율", GNI_GROWTH.loc[points], GNI_COLOR, ""),
+        (f"{MARKET_NAME} 증감률", (100 * MARKET.pct_change()).loc[points], MARKET_COLOR, "/"),
+    ]
     if totals is not None:
-        series.append((SELECTED_NAME, totals, "#75AAD7", "circle"))
+        series.append((f"{SELECTED_NAME} 증감률", (100 * totals.pct_change()).loc[points], SELECTED_COLOR, ""))
 
-    income = GNI_GROWTH.loc[points]
-    growth = [(name, (100 * values.pct_change()).loc[points], color, symbol)
-              for name, values, color, symbol in series]
-    if totals is not None:
-        for year in points:
-            fig.add_shape(
-                type="line", x0=growth[0][1].at[year], x1=growth[1][1].at[year],
-                y0=year, y1=year, line=dict(color="#747D8B", width=3), layer="below",
-            )
-
-    correlations = []
-    for name, changes, color, symbol in growth:
-        fig.add_scatter(
-            x=changes.tolist(), y=points, name=name, mode="markers+text",
-            customdata=income.tolist(), text=[f"{value:+.1f}%" for value in changes],
-            textposition="top center" if symbol == "diamond" else "bottom center",
-            cliponaxis=False,
-            marker=dict(size=11, symbol=symbol, color=color),
-            hovertemplate="%{y}년<br>실질 GNI %{customdata:+.1f}%<br>등록 %{x:+.1f}%<extra>%{fullData.name}</extra>",
+    values = [0.0]
+    for name, changes, color, pattern in series:
+        values.extend(changes.tolist())
+        fig.add_bar(
+            x=[f"{year}년" for year in points], y=changes.round(1).tolist(), name=name,
+            marker=dict(color=color, pattern=dict(shape=pattern, fgcolor="#FFFFFF", solidity=0.3)),
+            text=[pct(value) for value in changes], textposition="outside", cliponaxis=False,
+            textfont=dict(size=12, color=INK),
+            hovertemplate="%{x} · %{y:+.1f}%<extra>%{fullData.name}</extra>",
         )
-        if len(points) >= 3 and changes.nunique() >= 2:
-            correlations.append(f"{name} r = {income.corr(changes):+.2f}")
+    span = max(values) - min(values)
+    fig.update_layout(barmode="group", bargap=0.28, bargroupgap=0.06)
+    fig.update_yaxes(title="전년 대비 변화율", ticksuffix="%", zeroline=True, zerolinewidth=2,
+                     range=[min(values) - 0.18 * span, max(values) + 0.18 * span])
+    fig.update_xaxes(showgrid=False)
+    return style(fig, 360)
 
-    if not points:
-        fig.add_annotation(x=0.5, y=0.5, xref="paper", yref="paper", showarrow=False,
-                           text="표시 기간에 전년 대비 비교가 가능한 연도가 없어요.")
-        fig.update_xaxes(visible=False)
-        fig.update_yaxes(visible=False)
-    else:
-        values = [0, *(value for _, changes, _, _ in growth for value in changes)]
-        padding = max(1.0, 0.15 * (max(values) - min(values)))
-        fig.add_vline(x=0, line_dash="dot", line_color="#9098A4", layer="below")
-        fig.update_xaxes(title="전년 대비 신규등록 증감률", ticksuffix="%",
-                         zeroline=False, range=[min(values) - padding, max(values) + padding])
-        fig.update_yaxes(
-            tickvals=points, ticktext=[f"{year}년<br>실질 GNI {income.at[year]:+.1f}%" for year in points],
-            range=[points[-1] + 0.55, points[0] - 0.55], showgrid=False, automargin=True,
+
+def yoy_summary(points, totals):
+    """화면의 막대 수치만으로 발표할 수 있게 한 문장으로 요약해요."""
+    if totals is None:
+        return None
+    brand_growth = 100 * totals.pct_change()
+    income_up = [year for year in points if GNI_GROWTH.at[year] > 0]
+    both_up = [year for year in income_up if brand_growth.at[year] > 0]
+    against = [year for year in income_up if brand_growth.at[year] <= 0]
+    if not income_up:
+        return "선택 기간에는 1인당 실질 GNI가 늘어난 해가 없어요."
+    text = (f"소득이 늘어난 {len(income_up)}개 해 중 **{len(both_up)}개 해**"
+            + (f"({', '.join(f'{y}년' for y in both_up)})" if both_up else "")
+            + "에 고급 수입 브랜드 등록도 늘었어요.")
+    for year in against:
+        text += (f" **{year}년**은 소득이 {pct(GNI_GROWTH.at[year])} 늘었지만 등록은 "
+                 f"{pct(brand_growth.at[year])}로 줄었고, 전국 신규등록도 {pct(100 * MARKET.pct_change().at[year])}였어요.")
+    return text
+
+
+# ③ 세그먼트별 변화 ─────────────────────────────────────────────────
+
+def segment_change_chart(comparable, start, end):
+    rows = []
+    for group in GROUPS:
+        brands = [brand for brand in comparable if BRAND_GROUP[brand] == group]
+        if brands:
+            before, after = int(COUNTS.loc[start, brands].sum()), int(COUNTS.loc[end, brands].sum())
+            rows.append((group, before, after, GROUP_COLORS[group]))
+    before = sum(row[1] for row in rows)
+    after = sum(row[2] for row in rows)
+    if len(rows) > 1:
+        rows.append(("전체", before, after, "#6B7280"))
+
+    labels = [row[0] for row in rows]
+    changes = [100 * (row[2] / row[1] - 1) for row in rows]
+    fig = go.Figure(go.Bar(
+        orientation="h", y=labels, x=changes,
+        marker=dict(color=[row[3] for row in rows],
+                    pattern=dict(shape=[""] * (len(rows) - 1) + ["/"], fgcolor="#FFFFFF", solidity=0.3)),
+        customdata=[[row[1], row[2]] for row in rows],
+        hovertemplate=f"%{{y}}<br>{start}년 %{{customdata[0]:,}}대 → {end}년 %{{customdata[1]:,}}대"
+                      "<br>%{x:+.1f}%<extra></extra>",
+    ))
+    # 수치는 0 기준선의 반대편에 적어 세그먼트 이름·화면 가장자리와 겹치지 않게 해요(좁은 화면 대응).
+    for label, change, row in zip(labels, changes, rows):
+        fig.add_annotation(
+            x=0, y=label, xshift=-6 if change >= 0 else 6, xanchor="right" if change >= 0 else "left",
+            text=f"<b>{pct(change)}</b><br>{signed_count(row[2] - row[1])}", showarrow=False,
+            align="right" if change >= 0 else "left", font=dict(size=12, color=INK),
         )
-    return layout(fig), correlations
+    reach = max(abs(change) for change in changes)
+    fig.update_xaxes(title=f"{start}년 대비 {end}년 신규등록 변화율", ticksuffix="%",
+                     range=[-reach * 1.15, reach * 1.15], zeroline=True, zerolinewidth=2)
+    fig.update_yaxes(autorange="reversed", automargin=True, showgrid=False)
+    return style(fig, 70 + 52 * len(rows), legend=False)
 
+
+# ④ 브랜드 ──────────────────────────────────────────────────────────
 
 BRAND_YEARS = [2023, 2024, 2025]
 BRAND_PATTERNS = {2023: "/", 2024: ".", 2025: ""}
-BRAND_FONT = "Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif"
 BRAND_HOVER = (
     "<b>%{customdata[0]}</b><br>%{customdata[1]}년 · %{customdata[2]:,d}대"
     "<br>%{customdata[3]}<br>전년 대비 %{customdata[4]}<extra></extra>"
@@ -140,7 +215,7 @@ BRAND_HOVER_COLUMNS = ["브랜드", "연도", "신규등록대수", "세그먼�
 
 @st.cache_data
 def load_brand_data():
-    # 2025년 막대그래프에 포함된 15개 브랜드를 비교 대상으로 사용합니다.
+    # 2025년 발표에 등록대수가 있는 15개 브랜드를 2023–2025년으로 비교해요.
     counts = COUNTS.loc[BRAND_YEARS, COUNTS.loc[2025].notna()]
     data = (
         counts.rename_axis("연도").reset_index()
@@ -150,223 +225,261 @@ def load_brand_data():
     data["세그먼트"] = data["브랜드"].map(BRAND_GROUP)
     previous = data.groupby("브랜드")["신규등록대수"].shift()
     growth = 100 * (data["신규등록대수"] / previous.where(previous.gt(0)) - 1)
-    data["증감률"] = growth.map(lambda value: f"{value:+.1f}%" if pd.notna(value) else "-")
+    data["증감률"] = growth.map(lambda value: pct(value) if pd.notna(value) else "-")
     return data
 
 
-def brand_bar(rows, name, colors, pattern=""):
-    return go.Bar(
-        name=name, orientation="h", x=rows["신규등록대수"].astype(int).tolist(),
-        y=rows["브랜드"].tolist(),
-        marker=dict(color=colors, pattern=dict(shape=pattern)),
-        texttemplate="%{x:,d}대", textposition="outside", cliponaxis=False,
-        customdata=rows[BRAND_HOVER_COLUMNS].to_numpy(), hovertemplate=BRAND_HOVER,
-    )
+def legend_swatch(fig, name, color, pattern="", group=None):
+    fig.add_bar(x=[None], y=[None], name=name, legendgroup=group,
+                marker=dict(color=color, pattern=dict(shape=pattern, fgcolor="#FFFFFF", solidity=0.35)),
+                hoverinfo="skip", showlegend=True)
 
 
-def brand_style(fig, height):
-    fig.update_layout(template="plotly_dark", font=dict(family=BRAND_FONT))
-    return layout(fig, height)
+def ranking_chart(shown, order, compare, x_max):
+    fig = go.Figure()
+    if compare:
+        for year in BRAND_YEARS:
+            rows = shown[shown["연도"].eq(year)].dropna(subset=["신규등록대수"])
+            if rows.empty:
+                continue
+            fig.add_bar(
+                orientation="h", name=f"{year}년", showlegend=False,
+                x=rows["신규등록대수"].astype(int).tolist(), y=rows["브랜드"].tolist(),
+                marker=dict(color=rows["세그먼트"].map(GROUP_COLORS).tolist(),
+                            opacity={2023: 0.55, 2024: 0.75, 2025: 1.0}[year],
+                            pattern=dict(shape=BRAND_PATTERNS[year], fgcolor="#FFFFFF", solidity=0.35)),
+                text=[f"’{year % 100} {value:,}대" for value in rows["신규등록대수"].astype(int)],
+                textposition="outside", cliponaxis=False, textfont=dict(size=11, color=INK),
+                customdata=rows[BRAND_HOVER_COLUMNS].to_numpy(), hovertemplate=BRAND_HOVER,
+            )
+        missing = shown[shown["신규등록대수"].isna()]
+        for brand, year in missing[["브랜드", "연도"]].itertuples(index=False, name=None):
+            fig.add_annotation(x=0, y=brand, text=f"’{year % 100} 미확인", showarrow=False,
+                               xanchor="left", font=dict(size=11, color=MUTED), yshift={2023: 14, 2024: 0, 2025: -14}[year])
+        for year in BRAND_YEARS:
+            legend_swatch(fig, f"{year}년", "#6B7280", BRAND_PATTERNS[year])
+        for group in shown["세그먼트"].unique():
+            legend_swatch(fig, group, GROUP_COLORS[group])
+        fig.update_layout(barmode="group", bargap=0.22, bargroupgap=0.04)
+        height = len(order) * 66 + 110
+    else:
+        for group, color in GROUP_COLORS.items():
+            rows = shown[shown["세그먼트"].eq(group)]
+            if not rows.empty:
+                fig.add_bar(
+                    orientation="h", name=group, x=rows["신규등록대수"].astype(int).tolist(),
+                    y=rows["브랜드"].tolist(), marker=dict(color=color),
+                    text=[f"{value:,}대" for value in rows["신규등록대수"].astype(int)],
+                    textposition="outside", cliponaxis=False, textfont=dict(size=12, color=INK),
+                    customdata=rows[BRAND_HOVER_COLUMNS].to_numpy(), hovertemplate=BRAND_HOVER,
+                )
+        fig.update_layout(barmode="overlay", bargap=0.3)
+        height = max(320, len(order) * 34 + 100)
+    fig.update_yaxes(categoryorder="array", categoryarray=order, autorange="reversed",
+                     automargin=True, showgrid=False, tickfont=dict(size=13))
+    fig.update_xaxes(title="신규등록대수(대)", range=[0, x_max * (1.38 if compare else 1.22)],
+                     fixedrange=True, tickformat="~s", nticks=5, tickangle=0)
+    return style(fig, height)
 
 
-def show_brand_explorer(config):
-    st.subheader("브랜드별 신규등록대수")
-    st.caption("이 섹션의 필터는 순위·도넛·추이 차트에 적용돼요.")
+def share_chart(filtered):
+    """세그먼트 비중: 프리미엄이 90% 이상이라 도넛에서는 작은 조각이 안 보여 100% 누적 막대로 바꿨어요."""
+    totals = (filtered.dropna(subset=["신규등록대수"])
+              .groupby(["연도", "세그먼트"])["신규등록대수"].sum().unstack()
+              .reindex(index=BRAND_YEARS, columns=list(GROUP_COLORS)).fillna(0).astype(float))
+    totals = totals.loc[:, totals.sum().gt(0)]
+    shares = 100 * totals.div(totals.sum(axis=1), axis=0)
+    years = [f"{year}년" for year in shares.index]
+    fig = go.Figure()
+    for group in shares.columns:
+        values = shares[group]
+        fig.add_bar(
+            orientation="h", name=group, y=years, x=values.round(2).tolist(),
+            marker=dict(color=GROUP_COLORS[group]),
+            text=[f"{value:.1f}%" if value >= 20 else "" for value in values],
+            textposition="inside", insidetextanchor="middle", textfont=dict(color="#FFFFFF", size=12),
+            customdata=totals[group].astype(int).tolist(),
+            hovertemplate="%{y} · " + group + "<br>%{x:.1f}% · %{customdata:,}대<extra></extra>",
+        )
+    # 작은 조각은 막대 오른쪽에 수치로 적어 줘요.
+    for year_label, (_, row) in zip(years, shares.iterrows()):
+        small = [f"{group} {value:.1f}%" for group, value in row.items() if 0 < value < 20]
+        total = int(totals.loc[int(year_label[:4])].sum())
+        fig.add_annotation(x=1.01, xref="paper", y=year_label, xanchor="left", showarrow=False, align="left",
+                           text=("<br>".join(small) + "<br>" if small else "") + f"<span style='color:{MUTED}'>합계 {total:,}대</span>",
+                           font=dict(size=12, color=INK))
+    fig.update_layout(barmode="stack", bargap=0.35)
+    fig.update_xaxes(range=[0, 100], ticksuffix="%", title="세그먼트 비중", fixedrange=True)
+    fig.update_yaxes(autorange="reversed", showgrid=False)
+    fig = style(fig, 340)
+    fig.update_layout(margin=dict(r=150), legend=dict(traceorder="normal"))
+    return fig
+
+
+def brand_trend_chart(filtered, log_scale):
+    fig = go.Figure()
+    dashes = ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"]
+    symbols = ["circle", "square", "diamond", "triangle-up", "x", "star"]
+    for group in GROUP_COLORS:
+        brands = filtered[filtered["세그먼트"].eq(group)]
+        for index, (brand, rows) in enumerate(brands.groupby("브랜드", sort=False)):
+            values = rows["신규등록대수"]
+            fig.add_scatter(
+                name=brand, x=rows["연도"].tolist(),
+                y=[int(value) if pd.notna(value) and (not log_scale or value > 0) else None for value in values],
+                mode="lines+markers", connectgaps=False,
+                legendgroup=group, legendgrouptitle=dict(text=group, font=dict(color=GROUP_COLORS[group])),
+                line=dict(color=GROUP_COLORS[group], dash=dashes[index % len(dashes)], width=2.5),
+                marker=dict(symbol=symbols[index % len(symbols)], size=8),
+                customdata=[tuple(None if pd.isna(value) else value for value in row)
+                            for row in rows[BRAND_HOVER_COLUMNS].itertuples(index=False, name=None)],
+                hovertemplate=BRAND_HOVER,
+            )
+    fig.update_xaxes(tickvals=BRAND_YEARS, ticktext=[f"{year}년" for year in BRAND_YEARS], showgrid=False)
+    fig.update_yaxes(title="신규등록대수" + (" (로그 축)" if log_scale else ""),
+                     type="log" if log_scale else "linear", tickformat=",d")
+    fig = style(fig, 520)
+    fig.update_layout(hovermode="closest",
+                      legend=dict(orientation="v", x=1.02, y=1, yanchor="top", itemdoubleclick="toggleothers",
+                                  groupclick="toggleitem"),
+                      margin=dict(t=12, r=8))
+    return fig
+
+
+def show_brand_explorer(groups, brand_filter):
     data = load_brand_data()
-    segment_col, brand_col = st.columns([1, 2])
-    groups = segment_col.multiselect("세그먼트", list(GROUPS), default=list(GROUPS))
-    options = sorted(data["브랜드"].unique())
-    brands = brand_col.multiselect("브랜드", options, default=options)
-    filtered = data[data["세그먼트"].isin(groups) & data["브랜드"].isin(brands)]
+    filtered = data[data["세그먼트"].isin(groups) & data["브랜드"].isin(brand_filter)]
     if filtered.empty:
-        st.info("비교할 세그먼트와 브랜드를 선택해 주세요.")
+        st.info("위 필터에서 고른 브랜드 중 2023–2025년 비교 대상이 없어요.")
         return
 
-    ranking_tab, trend_tab = st.tabs(["순위·연도 비교", "브랜드별 추이"])
+    ranking_tab, share_tab, trend_tab = st.tabs(["순위·연도 비교", "세그먼트 비중", "브랜드별 추이"])
     with ranking_tab:
-        year_col, toggle_col = st.columns([3, 1])
-        compare_label = "3개년 한눈에 보기"
+        year_col, toggle_col = st.columns([3, 1], vertical_alignment="bottom")
+        compare_label = "3개년 비교"
         year = year_col.radio(
-            "등록 연도", [*BRAND_YEARS, compare_label], index=2, horizontal=True,
+            "등록 연도 · 이 순위 차트에만 적용", [*BRAND_YEARS, compare_label], index=2, horizontal=True,
             format_func=lambda value: f"{value}년" if isinstance(value, int) else value,
         )
-        show_all = toggle_col.toggle("전체 브랜드 보기")
+        show_all = toggle_col.toggle("전체 브랜드 보기", help="끄면 상위 10개만 보여 줘요.")
         compare = year == compare_label
         period = filtered if compare else filtered[filtered["연도"].eq(year)]
-        missing = period.loc[period["신규등록대수"].isna(), ["브랜드", "연도"]]
-        if not missing.empty:
-            labels = [f"{brand} {missing_year}년" for brand, missing_year in missing.itertuples(index=False, name=None)]
-            st.caption("등록대수 미확인 · " + ", ".join(labels))
         available = period.dropna(subset=["신규등록대수"])
         if available.empty:
             st.info("선택한 조건에서 확인된 등록대수가 없어요.")
         else:
             ranking = available.groupby("브랜드")["신규등록대수"].sum().sort_values(ascending=False, kind="stable")
             order = (ranking if show_all else ranking.head(10)).index.tolist()
-            shown = available[available["브랜드"].isin(order)]
-            bar_col, donut_col = st.columns([2.4, 1], gap="large")
-            with bar_col:
-                fig = go.Figure()
-                if compare:
-                    st.caption("3개년 확인분 합계 순 · 파랑 프리미엄 / 주황 럭셔리 / 보라 플래그십·슈퍼카")
-                    for plot_year in BRAND_YEARS:
-                        rows = shown[shown["연도"].eq(plot_year)]
-                        if not rows.empty:
-                            fig.add_trace(brand_bar(rows, f"{plot_year}년", rows["세그먼트"].map(GROUP_COLORS).tolist(), BRAND_PATTERNS[plot_year]))
-                else:
-                    for group, color in GROUP_COLORS.items():
-                        rows = shown[shown["세그먼트"].eq(group)]
-                        if not rows.empty:
-                            fig.add_trace(brand_bar(rows, group, color))
-                fig.update_layout(barmode="group" if compare else "overlay")
-                fig.update_yaxes(categoryorder="array", categoryarray=order, autorange="reversed", automargin=True)
-                fig.update_xaxes(
-                    title="신규등록대수", range=[0, float(data["신규등록대수"].max()) * 1.22],
-                    fixedrange=True, tickformat=",d", ticksuffix="대",
-                )
-                st.plotly_chart(brand_style(fig, max(360, len(order) * (69 if compare else 32) + 100)),
-                                theme=None, config=config, key="imports_brands")
-            with donut_col:
-                st.markdown("**세그먼트별 등록 비중**")
-                st.caption("왼쪽에 표시된 브랜드 기준" + (" · 3개년 확인분 합계" if compare else ""))
-                totals = shown.groupby("세그먼트")["신규등록대수"].sum()
-                totals = totals.reindex(GROUP_COLORS).dropna()
-                totals = totals[totals.gt(0)]
-                if totals.empty:
-                    st.info("비중을 계산할 등록대수가 없어요.")
-                else:
-                    donut = go.Figure(go.Pie(
-                        labels=totals.index.tolist(), values=totals.astype(int).tolist(),
-                        marker=dict(colors=[GROUP_COLORS[group] for group in totals.index]),
-                        hole=0.64, sort=False, textinfo="percent",
-                        hovertemplate="%{label}<br>%{value:,d}대 · %{percent}<extra></extra>",
-                    ))
-                    donut.add_annotation(x=0.5, y=0.5, xref="paper", yref="paper",
-                                         text=f"{int(totals.sum()):,}대", showarrow=False)
-                    brand_style(donut, 320)
-                    donut.update_layout(legend=dict(y=-0.07, yanchor="top"))
-                    st.plotly_chart(donut, theme=None, config=config, key="imports_donut")
+            shown = period[period["브랜드"].isin(order)]
+            scope = "상위 10개" if not show_all and len(ranking) > 10 else f"{len(order)}개 전체"
+            basis(("2023–2025년 · 3개년 확인분 합계 순으로 정렬 · 연한 빗금 ’23 → 점 ’24 → 진한 ’25"
+                   if compare else f"{year}년") + f" · 브랜드 {scope} · KAIDA 수입 승용차")
+            missing = shown.loc[shown["신규등록대수"].isna(), ["브랜드", "연도"]]
+            if not missing.empty:
+                st.caption("등록대수 미확인(빈 칸) · " + ", ".join(
+                    f"{brand} {missing_year}년" for brand, missing_year in missing.itertuples(index=False, name=None)))
+            show(ranking_chart(shown, order, compare, float(data["신규등록대수"].max())), "imports_brands")
+
+    with share_tab:
+        basis("2023–2025년 · 위 필터의 브랜드 중 확인된 등록대수 합계 · 20% 미만 조각은 막대 오른쪽에 수치로 표시")
+        show(share_chart(filtered), "imports_share")
 
     with trend_tab:
-        log_scale = st.toggle("로그 스케일")
-        st.caption("범례를 더블클릭하면 해당 브랜드만 볼 수 있어요. 미확인 수치는 빈 구간으로 표시해요.")
-        if log_scale:
-            st.caption("로그 축에서는 0대인 지점이 표시되지 않아요.")
-        fig = go.Figure()
-        dashes = ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"]
-        for index, (brand, rows) in enumerate(filtered.groupby("브랜드")):
-            values = rows["신규등록대수"]
-            fig.add_scatter(
-                name=brand, x=rows["연도"].tolist(),
-                y=[int(value) if pd.notna(value) and (not log_scale or value > 0) else None for value in values],
-                mode="lines+markers", connectgaps=False,
-                line=dict(color=GROUP_COLORS[BRAND_GROUP[brand]], dash=dashes[index % len(dashes)]),
-                customdata=[tuple(None if pd.isna(value) else value for value in row)
-                            for row in rows[BRAND_HOVER_COLUMNS].itertuples(index=False, name=None)], hovertemplate=BRAND_HOVER,
-            )
-        fig.update_xaxes(tickvals=BRAND_YEARS, ticksuffix="년")
-        fig.update_yaxes(title="신규등록대수", type="log" if log_scale else "linear", tickformat=",d")
-        brand_style(fig, 530)
-        fig.update_layout(hovermode="closest", legend=dict(itemdoubleclick="toggleothers"))
-        st.plotly_chart(fig, theme=None, config=config, key="imports_brand_trends")
+        log_scale = st.toggle("로그 축", help="수만 대인 브랜드와 수백 대인 브랜드의 변화를 같은 비율로 비교할 때 켜세요.")
+        basis("2023–2025년 · 색은 세그먼트, 선 모양·마커는 브랜드 · 미확인 값은 끊어진 구간 · 범례를 더블클릭하면 그 브랜드만 보여요")
+        show(brand_trend_chart(filtered, log_scale), "imports_brand_trends")
 
 
-def group_change_chart(comparable, start, end):
-    fig = go.Figure()
-    groups = [group for group, brands in GROUPS.items() if any(brand in comparable for brand in brands)]
-    if not groups or start == end:
-        fig.add_annotation(
-            x=0.5, y=0.5, xref="paper", yref="paper", showarrow=False,
-            text="두 연도와 비교 가능한 브랜드를 선택하면 그룹별 변화가 표시돼요.",
-        )
-        fig.update_xaxes(visible=False)
-        fig.update_yaxes(visible=False)
-        return layout(fig, 235)
-
-    changes = COUNTS.loc[end, comparable] - COUNTS.loc[start, comparable]
-    changes = [sum(changes[brand] for brand in comparable if BRAND_GROUP[brand] == group)
-               for group in groups]
-    fig.add_waterfall(
-        x=[*groups, "전체 변화"], y=[*changes, sum(changes)],
-        measure=["relative"] * len(groups) + ["total"],
-        text=[f"{change:+,}대" for change in [*changes, sum(changes)]],
-        textposition="outside", cliponaxis=False,
-        connector=dict(line=dict(color="#818895", dash="dot")),
-        increasing=dict(marker=dict(color="#78B5A4")),
-        decreasing=dict(marker=dict(color="#E4A569")),
-        totals=dict(marker=dict(color="#75AAD7")),
-        hovertemplate="%{x}<br>%{text}<extra></extra>",
-    )
-    fig.update_yaxes(title="신규등록대수 변화", tickformat=",d", zeroline=True)
-    return layout(fig, 300)
-
+# 화면 ──────────────────────────────────────────────────────────────
 
 def main():
     st.set_page_config(page_title="소득과 고급 수입차", layout="wide")
     st.title("국민소득이 늘어난 해, 고급 수입차도 더 많이 등록됐을까?")
-    st.caption("2022–2025년 전국 자동차 신규등록과 1인당 실질 국민총소득")
+    st.caption("1인당 실질 국민총소득(GNI)과 16개 고급 수입 브랜드의 연간 신규등록 · 분석 기간 2022–2025년(4개 연도) · "
+               "출처 KAIDA, 국가지표체계, 국토교통부")
+    kpi_area = st.container()
 
-    start, end = st.sidebar.select_slider("비교 기간", options=YEARS, value=(2022, 2025),
-                                          format_func=lambda year: f"{year}년")
-    groups = st.sidebar.multiselect("브랜드 그룹", list(GROUPS), default=list(GROUPS))
-    options = [brand for group in groups for brand in GROUPS[group]]
-    brands = st.sidebar.multiselect(
-        "브랜드 좁히기", options, placeholder="선택한 그룹의 모든 브랜드",
-        help="비워 두면 선택한 그룹의 모든 브랜드를 표시해요.",
-    )
+    with st.container(border=True):
+        st.markdown("**필터** — 기간은 ①②③에, 세그먼트·브랜드는 ①–④ 모든 차트와 위 지표에 적용돼요.")
+        period_col, group_col, brand_col = st.columns([1.1, 1.4, 2])
+        start, end = period_col.select_slider("비교 기간 (①②③)", options=YEARS, value=(2022, 2025),
+                                              format_func=lambda year: f"{year}년")
+        groups = group_col.multiselect("세그먼트 (①–④)", list(GROUPS), default=list(GROUPS))
+        options = [brand for group in groups for brand in GROUPS[group]]
+        picked = brand_col.multiselect(
+            "브랜드 좁히기 (①–④)", options, placeholder="비워 두면 선택한 세그먼트의 모든 브랜드",
+        )
     if not groups:
-        st.info("사이드바에서 비교할 그룹을 선택해 주세요.")
+        st.info("필터에서 비교할 세그먼트를 하나 이상 선택해 주세요.")
         return
 
-    brands = brands or options
+    brands = picked or options
     years = list(range(start, end + 1))
+    points = years[1:]
     selected = COUNTS[brands]
     comparable = selected.columns[selected.notna().all()].tolist()
-    totals = selected[comparable].sum(axis=1).astype(float) if comparable else None
-    latest = selected.loc[end]
-    reported = latest.dropna()
-    missing = latest[latest.isna()].index.tolist()
-
-    income_card, market_card, brand_card = st.columns(3)
-    income_card.metric(f"{end}년 1인당 실질 GNI", f"{GNI.at[end]:,}만 원", f"{GNI_GROWTH.at[end]:+.1f}% 전년 대비")
-    market_card.metric(f"{end}년 전국 신규등록", f"{MARKET.at[end]:,}대")
-    brand_card.metric(
-        f"{end}년 선택 브랜드 · {len(reported)}/{len(brands)}개 확인",
-        f"{int(reported.sum()):,}대" if len(reported) else "미확인",
-    )
     excluded = [brand for brand in brands if brand not in comparable]
-    if excluded:
-        st.caption(
-            "추세와 상관관계에는 4년치가 모두 확인된 브랜드만 집계했어요. "
-            f"선택한 {len(brands)}개 중 {len(comparable)}개가 해당해요. "
-            f"{', '.join(excluded)}의 확인된 수치는 브랜드별 차트와 데이터 표에서 볼 수 있어요."
-        )
+    totals = selected[comparable].sum(axis=1).astype(float) if comparable else None
+    brand_scope = f"4년치가 모두 확인된 {len(comparable)}개 브랜드 합계" + (f"(제외: {', '.join(excluded)})" if excluded else "")
 
-    config = {"displayModeBar": False}
-    st.subheader("소득과 등록대수의 움직임")
-    st.plotly_chart(trend_chart(years, totals), config=config, key="imports_trend")
-    st.caption("선택한 첫해를 100으로 맞췄어요. 전국 수치는 승용·승합·화물·특수차를 포함하고, 브랜드별 수치는 수입 승용차 집계예요.")
+    with kpi_area:
+        cards = st.columns(4)
+        # st.metric은 맨 앞의 ASCII "-"로 감소 화살표를 정하므로 여기서는 pct()를 쓰지 않아요.
+        change = lambda series: f"{100 * (series.at[end] / series.at[start] - 1):+.1f}% ({start}년 대비)"
+        cards[0].metric(f"{end}년 1인당 실질 GNI", f"{GNI.at[end]:,}만 원",
+                        change(GNI) if start != end else None)
+        cards[1].metric(f"{end}년 전국 신규등록", f"{MARKET.at[end]:,}대",
+                        change(MARKET) if start != end else None)
+        if totals is not None:
+            cards[2].metric(f"{end}년 고급 수입 브랜드 {len(comparable)}개", f"{int(totals.at[end]):,}대",
+                            change(totals) if start != end else None, help=brand_scope)
+            income_up = [year for year in points if GNI_GROWTH.at[year] > 0]
+            both = [year for year in income_up if totals.pct_change().at[year] > 0]
+            cards[3].metric("소득↑ 해 중 고급 수입차도 ↑", f"{len(both)} / {len(income_up)}개 해" if income_up else "–",
+                            help="전년 대비 1인당 실질 GNI가 늘어난 해 가운데, 고급 수입 브랜드 합계도 늘어난 해의 수예요. ②에서 연도별로 확인할 수 있어요.")
+        else:
+            cards[2].metric("고급 수입 브랜드", "미확인", help="선택한 브랜드 중 4년치가 모두 확인된 브랜드가 없어요.")
 
-    st.subheader("소득이 늘어난 해, 자동차 등록은 얼마나 바뀌었을까?")
-    points = [year for year in years if year > YEARS[0]]
-    comparison, correlations = growth_comparison_chart(points, totals)
-    st.plotly_chart(comparison, config=config, key="imports_growth_comparison")
-    if correlations:
-        st.caption("피어슨 상관계수 · " + " / ".join(correlations) + f" · 비교 연도 {len(points)}개")
-    st.caption("왼쪽의 실질 GNI는 1인당 소득의 전년 대비 증가율이에요. 두 점 사이가 멀수록 그해 전국과 선택 브랜드의 등록 증감률 차이가 커요. 관측 연도가 최대 3개라 상관계수는 참고용이에요.")
+    st.subheader("① 소득과 등록대수는 같은 방향으로 움직였을까?")
+    basis(f"{start}–{end}년 · 첫해를 100으로 맞춘 지수 · 선 끝 숫자는 {end}년 지수 · "
+          f"고급 수입: {brand_scope} · 전국: 승용·승합·화물·특수차 전체")
+    show(trend_chart(years, totals), "imports_trend")
 
-    show_brand_explorer(config)
+    st.subheader("② 소득이 늘어난 해, 고급 수입차 등록도 늘었을까?")
+    if not points:
+        st.info("비교 기간을 2개 연도 이상으로 넓히면 전년 대비 변화를 볼 수 있어요.")
+    else:
+        basis(f"{points[0]}–{end}년 각 해의 전년 대비 변화율 · 비교 연도 {len(points)}개 · 고급 수입: {brand_scope}")
+        show(yoy_chart(points, totals), "imports_yoy")
+        summary = yoy_summary(points, totals)
+        if summary:
+            st.markdown(summary)
 
-    st.subheader(f"{start}년에서 {end}년까지, 어느 그룹이 얼마나 바뀌었을까?")
-    st.plotly_chart(group_change_chart(comparable, start, end), config=config, key="imports_groups")
-    st.caption("4년치가 확인된 선택 브랜드의 감소분과 증가분을 더하면 오른쪽 전체 변화가 돼요.")
+    st.subheader(f"③ {start}년에서 {end}년 사이, 어느 세그먼트가 늘고 줄었을까?")
+    if start == end or not comparable:
+        st.info("두 연도와 4년치가 확인된 브랜드를 선택하면 세그먼트별 변화가 표시돼요.")
+    else:
+        basis(f"{start}년 → {end}년 변화율(괄호는 대수) · {brand_scope} · 빗금 막대는 세그먼트 전체")
+        show(segment_change_chart(comparable, start, end), "imports_segments")
 
-    with st.expander("연도별 데이터와 출처"):
+    st.subheader("④ 브랜드별로 보면: 누가 많이 등록됐고, 어떻게 변했을까?")
+    show_brand_explorer(groups, brands)
+
+    with st.expander("연도별 데이터 · 참고 통계 · 출처"):
         table = selected.loc[years].T
         table.columns = [f"{year}년" for year in years]
-        table.insert(0, "그룹", [BRAND_GROUP[brand] for brand in table.index])
+        table.insert(0, "세그먼트", [BRAND_GROUP[brand] for brand in table.index])
         st.dataframe(table.astype("string").fillna("미확인"))
-        st.caption("그룹 분류는 이 프로젝트의 기준이에요. 2025년 국민총소득은 잠정치예요.")
+        if totals is not None and len(points) >= 3:
+            brand_growth = (100 * totals.pct_change()).loc[points]
+            market_growth = (100 * MARKET.pct_change()).loc[points]
+            income = GNI_GROWTH.loc[points]
+            st.caption(
+                f"참고 · 소득 증가율과 등록 증감률의 피어슨 상관계수: 고급 수입 r = {income.corr(brand_growth):+.2f}, "
+                f"전국 r = {income.corr(market_growth):+.2f}. 관측 연도가 {len(points)}개뿐이라 결론으로 쓰기 어려워요."
+            )
+        st.caption("세그먼트 분류는 이 프로젝트의 기준이에요. 2025년 국민총소득은 잠정치예요. "
+                   "브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요.")
         st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
 
 
