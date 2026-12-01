@@ -1,3 +1,5 @@
+import math
+
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -316,37 +318,150 @@ def share_chart(filtered):
     return fig
 
 
-def brand_trend_chart(filtered, log_scale):
-    fig = go.Figure()
-    dashes = ["solid", "dash", "dot", "dashdot", "longdash", "longdashdot"]
-    symbols = ["circle", "square", "diamond", "triangle-up", "x", "star"]
+# 같은 세그먼트 안에서는 명도(진함→연함)와 마커 모양으로 브랜드를 구분해요. 색상(파랑·주황·보라)은 세그먼트 뜻 그대로예요.
+SEGMENT_SHADES = {
+    # 순위가 붙어 있는 브랜드(3·4위 등)는 명도가 크게 다르도록 진함·중간·연함·아주 진함 순으로 배정해요.
+    "프리미엄": ["#163E73", "#3A78C2", "#7AA7DE", "#0A2342", "#5584C4"],
+    "럭셔리": ["#8A4510", "#E07B28", "#5C2D08", "#F0A766"],
+    "플래그십·슈퍼카": ["#432778", "#8E68D4", "#2A1650", "#B9A1E6"],
+}
+TREND_SYMBOLS = ["circle", "square", "diamond", "triangle-up", "triangle-down", "star", "hexagon", "x"]
+TREND_HEIGHT, TREND_MARGIN = 440, dict(l=8, r=118, t=16, b=36)
+LOG_TICKS = [100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000]
+# 범위가 좁을 때(한 자릿수 배 이내) 쓰는 촘촘한 눈금이에요.
+LOG_TICKS_FINE = [100, 150, 200, 300, 500, 700, 1000, 1500, 2000, 3000, 5000, 7000,
+                  10000, 15000, 20000, 30000, 50000, 70000, 100000]
+
+
+def brand_rank(data):
+    """2025년 등록대수 순위(없으면 마지막 확인값). 색·마커 배정과 기본 상위 4개 선택에 함께 써요."""
+    latest = (data.dropna(subset=["신규등록대수"]).sort_values("연도")
+              .groupby("브랜드")["신규등록대수"].last())
+    in_2025 = data[data["연도"].eq(2025)].set_index("브랜드")["신규등록대수"]
+    return in_2025.fillna(latest).fillna(0).sort_values(ascending=False, kind="stable")
+
+
+def brand_styles(data):
+    rank = brand_rank(data)
+    styles = {}
     for group in GROUP_COLORS:
-        brands = filtered[filtered["세그먼트"].eq(group)]
-        for index, (brand, rows) in enumerate(brands.groupby("브랜드", sort=False)):
-            values = rows["신규등록대수"]
-            fig.add_scatter(
-                name=brand, x=rows["연도"].tolist(),
-                y=[int(value) if pd.notna(value) and (not log_scale or value > 0) else None for value in values],
-                mode="lines+markers", connectgaps=False,
-                legendgroup=group, legendgrouptitle=dict(text=group, font=dict(color=GROUP_COLORS[group])),
-                line=dict(color=GROUP_COLORS[group], dash=dashes[index % len(dashes)], width=2.5),
-                marker=dict(symbol=symbols[index % len(symbols)], size=8),
-                customdata=[tuple(None if pd.isna(value) else value for value in row)
-                            for row in rows[BRAND_HOVER_COLUMNS].itertuples(index=False, name=None)],
-                hovertemplate=BRAND_HOVER,
-            )
-    fig.update_xaxes(tickvals=BRAND_YEARS, ticktext=[f"{year}년" for year in BRAND_YEARS], showgrid=False)
-    fig.update_yaxes(title="신규등록대수" + (" (로그 축)" if log_scale else ""),
-                     type="log" if log_scale else "linear", tickformat=",d")
-    fig = style(fig, 520)
-    fig.update_layout(hovermode="closest",
-                      legend=dict(orientation="v", x=1.02, y=1, yanchor="top", itemdoubleclick="toggleothers",
-                                  groupclick="toggleitem"),
-                      margin=dict(t=12, r=8))
+        members = [brand for brand in rank.index if BRAND_GROUP[brand] == group]
+        for index, brand in enumerate(members):
+            shades = SEGMENT_SHADES[group]
+            styles[brand] = (shades[index % len(shades)], TREND_SYMBOLS[index % len(TREND_SYMBOLS)])
+    return styles
+
+
+def spread_labels(positions, gap):
+    """라벨 y 위치(0–1)를 최소 간격만큼 벌려요. 점 위치는 그대로 두고 라벨만 움직여요."""
+    order = sorted(range(len(positions)), key=lambda i: positions[i])
+    placed = [positions[i] for i in order]
+    for i in range(1, len(placed)):
+        placed[i] = max(placed[i], placed[i - 1] + gap)
+    if placed and placed[-1] > 1:
+        placed[-1] = 1
+        for i in range(len(placed) - 2, -1, -1):
+            placed[i] = min(placed[i], placed[i + 1] - gap)
+    result = [0.0] * len(positions)
+    for slot, i in enumerate(order):
+        result[i] = placed[slot]
+    return result
+
+
+def brand_trend_chart(rows, styles, log_scale):
+    fig = go.Figure()
+    observed = rows.dropna(subset=["신규등록대수"])
+    low, high = float(observed["신규등록대수"].min()), float(observed["신규등록대수"].max())
+    if log_scale:
+        y_range = [math.log10(low * 0.75), math.log10(high * 1.3)]
+        to_fraction = lambda value: (math.log10(value) - y_range[0]) / (y_range[1] - y_range[0])
+    else:
+        y_range = [0, high * 1.1]
+        to_fraction = lambda value: value / y_range[1]
+
+    labels = []
+    for brand, brand_rows in rows.groupby("브랜드", sort=False):
+        brand_rows = brand_rows.sort_values("연도")
+        color, symbol = styles[brand]
+        values = brand_rows["신규등록대수"]
+        fig.add_scatter(
+            name=brand, x=brand_rows["연도"].tolist(),
+            y=[int(value) if pd.notna(value) else None for value in values],
+            mode="lines+markers", connectgaps=False, showlegend=False,
+            line=dict(color=color, width=2.5), marker=dict(symbol=symbol, size=9, color=color,
+                                                          line=dict(color="#FFFFFF", width=1)),
+            customdata=[tuple(None if pd.isna(value) else value for value in row)
+                        for row in brand_rows[BRAND_HOVER_COLUMNS].itertuples(index=False, name=None)],
+            hovertemplate=BRAND_HOVER,
+        )
+        last = brand_rows.dropna(subset=["신규등록대수"]).iloc[-1]
+        labels.append((brand, int(last["연도"]), to_fraction(float(last["신규등록대수"])), color))
+
+    plot_height = TREND_HEIGHT - TREND_MARGIN["t"] - TREND_MARGIN["b"]
+    spread = spread_labels([label[2] for label in labels], gap=17 / plot_height)
+    for (brand, year, _, color), y in zip(labels, spread):
+        fig.add_annotation(x=year, xref="x", y=y, yref="paper", text=f"<b>{brand}</b>", showarrow=False,
+                           xanchor="left", xshift=9, font=dict(color=color, size=12))
+
+    fig.update_xaxes(tickvals=BRAND_YEARS, ticktext=[f"{year}년" for year in BRAND_YEARS],
+                     range=[BRAND_YEARS[0] - 0.12, BRAND_YEARS[-1] + 0.06], showgrid=False, fixedrange=True)
+    if log_scale:
+        in_range = lambda ticks: [tick for tick in ticks if y_range[0] <= math.log10(tick) <= y_range[1]]
+        ticks = in_range(LOG_TICKS_FINE)
+        if len(ticks) > 7:
+            ticks = in_range(LOG_TICKS)
+        fig.update_yaxes(type="log", range=y_range, tickvals=ticks, ticktext=[f"{tick:,}대" for tick in ticks])
+    else:
+        fig.update_yaxes(range=y_range, tickformat=",d", ticksuffix="대", nticks=6)
+    fig.update_yaxes(title=None, gridcolor="#F1F2F4", zeroline=False, fixedrange=True,
+                     tickfont=dict(color=MUTED, size=11))
+    fig = style(fig, TREND_HEIGHT, legend=False)
+    fig.update_layout(hovermode="closest", margin=TREND_MARGIN)
     return fig
 
 
-def show_brand_explorer(groups, brand_filter):
+def show_brand_trends(filtered, groups, picked):
+    data = load_brand_data()
+    styles = brand_styles(data)
+    rank = brand_rank(data)
+    compare_label = f"필터에서 고른 브랜드 ({len(picked)}개)"
+    modes = [group for group in GROUP_COLORS if group in groups and filtered["세그먼트"].eq(group).any()]
+    if picked:
+        # 맨 위 필터에서 브랜드를 고르면 그 브랜드끼리의 비교를 맨 앞(기본)으로 보여 줘요.
+        modes.insert(0, compare_label)
+    mode_col, log_col = st.columns([4, 1], vertical_alignment="bottom")
+    mode = mode_col.radio("보기", modes, horizontal=True, key="trend_mode",
+                          help="다른 세그먼트 브랜드끼리 비교하려면 맨 위 필터의 ‘브랜드 좁히기’에서 고르세요.")
+    log_scale = log_col.toggle("로그 축", help="수만 대와 수백 대 브랜드의 변화율을 같은 기울기로 비교할 때 켜세요.")
+
+    if mode == compare_label:
+        options = [brand for brand in rank.index if brand in picked and brand in set(filtered["브랜드"])]
+        default = options
+    else:
+        options = [brand for brand in rank.index if BRAND_GROUP[brand] == mode and brand in set(filtered["브랜드"])]
+        default = options[:4]
+    chosen = st.multiselect("표시할 브랜드 (추가·제거)", options, default=default, key=f"trend_brands_{mode}",
+                            placeholder="브랜드를 하나 이상 고르세요")
+    if not chosen:
+        st.info("표시할 브랜드를 하나 이상 골라 주세요.")
+        return
+
+    if mode == compare_label:
+        title = f"필터 브랜드 비교 · {', '.join(chosen)}"
+    elif chosen == default:
+        title = f"{mode} · 2025년 등록 상위 {len(chosen)}개 브랜드"
+    else:
+        title = f"{mode} · 선택한 {len(chosen)}개 브랜드"
+    st.markdown(f"**{title}** — 신규등록대수 추이, 2023–2025년" + (" (로그 축)" if log_scale else ""))
+    single = [brand for brand in chosen
+              if filtered[filtered["브랜드"].eq(brand)]["신규등록대수"].notna().sum() == 1]
+    basis("KAIDA 수입 승용차 · 점은 실제 관측값, 끊긴 곳은 미확인" +
+          (f" · {', '.join(single)}는 확인된 해가 하나라 점만 표시" if single else ""))
+    rows = filtered[filtered["브랜드"].isin(chosen)]
+    show(brand_trend_chart(rows, styles, log_scale), "imports_brand_trends")
+
+
+def show_brand_explorer(groups, brand_filter, picked):
     data = load_brand_data()
     filtered = data[data["세그먼트"].isin(groups) & data["브랜드"].isin(brand_filter)]
     if filtered.empty:
@@ -385,9 +500,7 @@ def show_brand_explorer(groups, brand_filter):
         show(share_chart(filtered), "imports_share")
 
     with trend_tab:
-        log_scale = st.toggle("로그 축", help="수만 대인 브랜드와 수백 대인 브랜드의 변화를 같은 비율로 비교할 때 켜세요.")
-        basis("2023–2025년 · 색은 세그먼트, 선 모양·마커는 브랜드 · 미확인 값은 끊어진 구간 · 범례를 더블클릭하면 그 브랜드만 보여요")
-        show(brand_trend_chart(filtered, log_scale), "imports_brand_trends")
+        show_brand_trends(filtered, groups, picked)
 
 
 # 화면 ──────────────────────────────────────────────────────────────
@@ -465,7 +578,7 @@ def main():
         show(segment_change_chart(comparable, start, end), "imports_segments")
 
     st.subheader("④ 브랜드별로 보면: 누가 많이 등록됐고, 어떻게 변했을까?")
-    show_brand_explorer(groups, brands)
+    show_brand_explorer(groups, brands, picked)
 
     with st.expander("연도별 데이터 · 참고 통계 · 출처"):
         table = selected.loc[years].T
