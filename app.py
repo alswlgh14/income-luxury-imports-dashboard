@@ -4,6 +4,7 @@ import math
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1 as components
 
 YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
@@ -638,6 +639,120 @@ h1, h3, .subtitle, .result, .kpi-label, .kpi-scope, .filter-chip {{ word-break: 
 </style>"""
 
 
+# ②~④ 스크롤 진입 애니메이션 ──────────────────────────────────────────
+# ①은 위 PAGE_CSS의 등장 애니메이션을 그대로 쓰고, ②~④는 차트가 화면에 들어올 때 한 번만 재생해요.
+# 같은 그림은 다시 보여도 반복하지 않고, 필터로 그림이 바뀌면(show()가 새 키로 다시 그림) 새 차트로 한 번 재생해요.
+# 숨겨진 탭의 차트는 크기가 0이라 화면에 들어온 것으로 치지 않아요.
+REVEAL_KINDS = {
+    "imports_yoy": "grow-v",          # ② 세로 막대: 0% 기준선에서 위·아래로
+    "imports_segments": "grow-h",     # ③ 가로 막대: 0% 기준선에서 오른쪽·왼쪽으로
+    "imports_brands": "grow-h",       # ④ 순위: 0에서 오른쪽으로
+    "imports_share": "wipe",          # ④ 비중: 누적 막대를 왼쪽에서 오른쪽으로 펼침
+    "imports_brand_trends": "line",   # ④ 추이: 오래된 연도에서 최신 연도로 선을 그림
+}
+_REVEAL_BOXES = [f".st-key-chartbox_{key}" for key in REVEAL_KINDS]
+_REVEAL_LABELS = ":is(.bartext, .textpoint, .infolayer .annotation)"
+REVEAL_CSS = "<style>\n" + "\n".join([
+    # 전역 등장 애니메이션(①용)은 ②~④에서 끄고, 아래 스크립트가 대신 재생해요.
+    f"{box} [data-testid='stPlotlyChart'] :is(.scatterlayer, .barlayer .point, .infolayer .annotation) "
+    "{ animation: none !important; }" for box in _REVEAL_BOXES
+] + [
+    # 스크립트가 준비된 경우(html.rv-armed)에만 재생 전 데이터·값 라벨을 숨겨요. 축·범례는 처음부터 보여요.
+    f"html.rv-armed {box} .js-plotly-plot:not(.rv-play) :is(.barlayer, .scatterlayer) {{ visibility: hidden; }}"
+    for box in _REVEAL_BOXES
+] + [
+    f"html.rv-armed {box} .js-plotly-plot {_REVEAL_LABELS} {{ transition: opacity .25s ease-out; }}\n"
+    # Plotly가 주석에 인라인 opacity를 넣어서 !important로 덮어써요.
+    f"html.rv-armed {box} .js-plotly-plot:not(.rv-done) {_REVEAL_LABELS} {{ opacity: 0 !important; }}"
+    for box in _REVEAL_BOXES
+]) + "\n</style>"
+
+_REVEAL_SCRIPT = """
+(function () {
+  if (window.__rvInstalled) return;
+  window.__rvInstalled = true;
+  // 동작 줄이기를 켠 경우: 숨기지도 재생하지도 않고 결과를 바로 보여요.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var KINDS = __KINDS__;
+  var DUR = 650, EASE = 'cubic-bezier(.2,.7,.3,1)';
+  var played = new WeakSet(), watched = new WeakSet(), inView = new WeakSet();
+  document.documentElement.classList.add('rv-armed');
+
+  function kindOf(plot) {
+    for (var key in KINDS) { if (plot.closest('.st-key-chartbox_' + key)) return KINDS[key]; }
+    return null;
+  }
+  // Plotly 막대 경로는 방향과 상관없이 "M x0,y0 V y1 H x1 ..." 형식이에요.
+  // 세로 막대는 y0, 가로 막대는 x0이 기준선(0%)이라, 그쪽을 축으로 늘려요.
+  function growFrom(path, vertical) {
+    var m = /^M([\\d.e+-]+),([\\d.e+-]+)V([\\d.e+-]+)H([\\d.e+-]+)/.exec(path.getAttribute('d') || '');
+    if (!m) return null;
+    var base = vertical ? +m[2] : +m[1], end = vertical ? +m[3] : +m[4];
+    if (Math.abs(end - base) < 0.5) return null;
+    if (vertical) return { from: 'scaleY(0)', origin: end < base ? '50% 100%' : '50% 0%' };
+    return { from: 'scaleX(0)', origin: end > base ? '0% 50%' : '100% 50%' };
+  }
+  function play(plot) {
+    if (played.has(plot) || !inView.has(plot) || !plot.querySelector('.main-svg')) return;
+    var box = plot.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return;
+    played.add(plot);
+    var kind = kindOf(plot);
+    plot.classList.add('rv-play');
+    if (kind === 'grow-v' || kind === 'grow-h') {
+      plot.querySelectorAll('.barlayer .trace').forEach(function (trace) {
+        trace.querySelectorAll('.point path').forEach(function (path, i) {
+          var g = growFrom(path, kind === 'grow-v');
+          if (!g) return;
+          path.style.transformBox = 'fill-box';
+          path.style.transformOrigin = g.origin;
+          path.animate([{ transform: g.from }, { transform: 'none' }],
+                       { duration: DUR, easing: EASE, delay: Math.min(i, 6) * 30, fill: 'backwards' });
+        });
+      });
+    } else {
+      var layer = kind === 'line' ? '.scatterlayer' : '.barlayer';
+      plot.querySelectorAll(layer).forEach(function (el) {
+        el.animate([{ clipPath: 'inset(-30px 100% -30px -30px)' }, { clipPath: 'inset(-30px -30px -30px -30px)' }],
+                   { duration: kind === 'line' ? DUR + 150 : DUR, easing: EASE });
+      });
+    }
+    setTimeout(function () { plot.classList.add('rv-done'); }, (kind === 'line' ? DUR + 150 : DUR + 180));
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRect.height > 0) { inView.add(e.target); play(e.target); }
+      else inView.delete(e.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+  function scan() {
+    document.querySelectorAll('.js-plotly-plot').forEach(function (plot) {
+      if (!watched.has(plot) && kindOf(plot)) { watched.add(plot); io.observe(plot); }
+      else if (watched.has(plot) && !played.has(plot)) play(plot);  // 화면 안에서 그려지기를 기다리던 차트
+    });
+  }
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  scan();
+})();
+"""
+
+
+def install_reveal():
+    """②~④용 스크롤 진입 스크립트를 앱 문서에 한 번만 넣어요(컴포넌트 iframe은 같은 출처라 접근할 수 있어요)."""
+    import json
+    script = _REVEAL_SCRIPT.replace("__KINDS__", json.dumps(REVEAL_KINDS))
+    # 높이 0 컴포넌트도 요소 사이 간격을 차지해서, 감싼 상자를 레이아웃에서 빼요(스크립트는 그대로 실행돼요).
+    st.html("<style>.st-key-reveal_host, [data-testid='stLayoutWrapper']:has(> .st-key-reveal_host) "
+            "{ display: none; }</style>")
+    with st.container(key="reveal_host"):
+        components.html(
+            "<script>(function(){var d=window.parent.document;"
+            "if(d.getElementById('rv-script'))return;var s=d.createElement('script');s.id='rv-script';"
+            f"s.textContent={json.dumps(script)};d.head.appendChild(s);}})();</script>",
+            height=0,
+        )
+
+
 def kpi_card(label, scope, value, unit, series_or_none, start, end):
     """지표 카드: 큰 숫자 아래에 비교 기준 연도와 증감률(색 + ▲▼ + +/− 기호)을 함께 적어요."""
     if series_or_none is None or start == end:
@@ -667,6 +782,8 @@ def main():
     st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
                        initial_sidebar_state="collapsed")
     st.html(PAGE_CSS)
+    st.html(REVEAL_CSS)
+    install_reveal()
     start, end, groups, options, picked = sidebar_filters()
 
     st.title("국민소득과 고급 수입차")
