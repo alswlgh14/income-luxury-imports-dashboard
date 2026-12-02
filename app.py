@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-YEARS = [2022, 2023, 2024, 2025]
+YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
     "프리미엄": ["메르세데스-벤츠", "BMW", "아우디", "렉서스", "볼보", "캐딜락", "링컨", "폴스타"],
     "럭셔리": ["포르쉐", "랜드로버", "재규어", "마세라티"],
@@ -16,27 +16,27 @@ GROUP_COLORS = {"프리미엄": "#2F6DB5", "럭셔리": "#E07B28", "플래그십
 BRAND_GROUP = {brand: group for group, brands in GROUPS.items() for brand in brands}
 # KAIDA annual releases. None means that the release did not report a value.
 REGISTRATIONS = {
-    "메르세데스-벤츠": [80976, 76697, 66400, 68467],
-    "BMW": [78545, 77395, 73754, 77127],
-    "아우디": [21402, 17868, 9304, 11001],
-    "렉서스": [7592, 13561, 13969, 14891],
-    "볼보": [14431, 17018, 15051, 14903],
-    "캐딜락": [977, 975, 666, 785],
-    "링컨": [2548, 1658, 2189, 1127],
-    "폴스타": [2794, 1654, 800, 2957],
-    "포르쉐": [8963, 11355, 8284, 10746],
-    "랜드로버": [3113, 5019, 4437, 5255],
-    "재규어": [163, 54, None, None],
-    "마세라티": [554, 434, 251, 304],
-    "롤스로이스": [234, 276, 183, 166],
-    "벤틀리": [775, 810, 400, 393],
-    "페라리": [None, None, None, 354],
-    "람보르기니": [403, 431, 487, 478],
+    "메르세데스-벤츠": [76152, 80976, 76697, 66400, 68467],
+    "BMW": [65669, 78545, 77395, 73754, 77127],
+    "아우디": [25615, 21402, 17868, 9304, 11001],
+    "렉서스": [9752, 7592, 13561, 13969, 14891],
+    "볼보": [15053, 14431, 17018, 15051, 14903],
+    "캐딜락": [987, 977, 975, 666, 785],
+    "링컨": [3627, 2548, 1658, 2189, 1127],
+    "포르쉐": [8431, 8963, 11355, 8284, 10746],
+    "랜드로버": [3220, 3113, 5019, 4437, 5255],
+    "재규어": [338, 163, 54, None, None],
+    "마세라티": [842, 554, 434, 251, 304],
+    "롤스로이스": [225, 234, 276, 183, 166],
+    "벤틀리": [506, 775, 810, 400, 393],
+    "페라리": [None, None, None, None, 354],
+    "람보르기니": [353, 403, 431, 487, 478],
+    "폴스타": [None, 2794, 1654, 800, 2957],
 }
 COUNTS = pd.DataFrame(REGISTRATIONS, index=YEARS, dtype="Int64")
-GNI = pd.Series([4151, 4219, 4399, 4496], index=YEARS)
-GNI_GROWTH = pd.Series([-0.3, 1.6, 4.3, 2.2], index=YEARS)
-MARKET = pd.Series([1692145, 1759561, 1645998, 1695353], index=YEARS)
+GNI = pd.Series([4164, 4151, 4219, 4399, 4496], index=YEARS)
+GNI_GROWTH = pd.Series([4.0, -0.3, 1.6, 4.3, 2.2], index=YEARS)
+MARKET = pd.Series([1743212, 1692145, 1759561, 1645998, 1695353], index=YEARS)
 
 # 세그먼트와 무관한 세 지표: 무채색 계열 + 청록, 모양(마커·패턴)으로도 구분해요.
 GNI_NAME, GNI_COLOR, GNI_SYMBOL = "1인당 실질 GNI", "#192638", "square"
@@ -50,6 +50,7 @@ UP_COLOR, DOWN_COLOR = "#1F7A4D", "#B4392F"
 CONFIG = {"displayModeBar": False}
 
 SOURCES = {
+    "KAIDA 2021년": "https://www.kaida.co.kr/en/kaida/bbsView.do?articleNo=138&articleSeq=54346&bbsType=&boardSeq=17&pageIndex=1&searchCondition=0&searchKeyword=",
     "KAIDA 2022년": "https://www.kaida.co.kr/ko/kaida/bbsView.do?articleNo=221&articleSeq=55280&bbsType=kaida&boardSeq=15&pageIndex=1&searchCondition=0&searchKeyword=",
     "KAIDA 2023년 발표 인용": "https://view.mk.co.kr/car-tech/article/47545/",
     "KAIDA 2024년 발표 인용": "https://www.globalepic.co.kr/view.php?ud=20250106120128296648439a4874_29",
@@ -227,8 +228,9 @@ def segment_change_chart(comparable, start, end):
 
 # ④ 브랜드 ──────────────────────────────────────────────────────────
 
-BRAND_YEARS = [2023, 2024, 2025]
-BRAND_PATTERNS = {2023: "/", 2024: ".", 2025: ""}
+BRAND_YEARS = YEARS
+BRAND_PATTERNS = {2021: "x", 2022: "-", 2023: "/", 2024: ".", 2025: ""}
+BRAND_OPACITIES = {2021: 0.45, 2022: 0.50, 2023: 0.55, 2024: 0.75, 2025: 1.0}
 BRAND_HOVER = (
     "<b>%{customdata[0]}</b><br>%{customdata[1]}년 · %{customdata[2]:,d}대"
     "<br>%{customdata[3]}<br>전년 대비 %{customdata[4]}<extra></extra>"
@@ -238,8 +240,8 @@ BRAND_HOVER_COLUMNS = ["브랜드", "연도", "신규등록대수", "세그먼�
 
 @st.cache_data
 def load_brand_data():
-    # 2025년 발표에 등록대수가 있는 15개 브랜드를 2023–2025년으로 비교해요.
-    counts = COUNTS.loc[BRAND_YEARS, COUNTS.loc[2025].notna()]
+    # 연도별 순위와 추이는 확인된 값만 표시해요.
+    counts = COUNTS.loc[BRAND_YEARS]
     data = (
         counts.rename_axis("연도").reset_index()
         .melt(id_vars="연도", var_name="브랜드", value_name="신규등록대수")
@@ -248,7 +250,7 @@ def load_brand_data():
     data["세그먼트"] = data["브랜드"].map(BRAND_GROUP)
     previous = data.groupby("브랜드")["신규등록대수"].shift()
     growth = 100 * (data["신규등록대수"] / previous.where(previous.gt(0)) - 1)
-    data["증감률"] = growth.map(lambda value: pct(value) if pd.notna(value) else "-")
+    data["증감률"] = growth.map(lambda value: pct(value) if pd.notna(value) else "–")
     return data
 
 
@@ -269,7 +271,7 @@ def ranking_chart(shown, order, compare, x_max):
                 orientation="h", name=f"{year}년", showlegend=False,
                 x=rows["신규등록대수"].astype(int).tolist(), y=rows["브랜드"].tolist(),
                 marker=dict(color=rows["세그먼트"].map(GROUP_COLORS).tolist(),
-                            opacity={2023: 0.55, 2024: 0.75, 2025: 1.0}[year],
+                            opacity=BRAND_OPACITIES[year],
                             pattern=dict(shape=BRAND_PATTERNS[year], fgcolor="#FFFFFF", solidity=0.35)),
                 text=[f"’{year % 100} {value:,}대" for value in rows["신규등록대수"].astype(int)],
                 textposition="outside", cliponaxis=False, textfont=dict(size=11, color=INK),
@@ -277,14 +279,15 @@ def ranking_chart(shown, order, compare, x_max):
             )
         missing = shown[shown["신규등록대수"].isna()]
         for brand, year in missing[["브랜드", "연도"]].itertuples(index=False, name=None):
-            fig.add_annotation(x=0, y=brand, text=f"’{year % 100} 미확인", showarrow=False,
-                               xanchor="left", font=dict(size=11, color=MUTED), yshift={2023: 14, 2024: 0, 2025: -14}[year])
+            status = "미출시" if (brand, year) == ("폴스타", 2021) else "미확인"
+            fig.add_annotation(x=0, y=brand, text=f"’{year % 100} {status}", showarrow=False,
+                               xanchor="left", font=dict(size=11, color=MUTED), yshift=(len(BRAND_YEARS) // 2 - BRAND_YEARS.index(year)) * 14)
         for year in BRAND_YEARS:
             legend_swatch(fig, f"{year}년", "#6B7280", BRAND_PATTERNS[year])
         for group in shown["세그먼트"].unique():
             legend_swatch(fig, group, GROUP_COLORS[group])
         fig.update_layout(barmode="group", bargap=0.22, bargroupgap=0.04)
-        height = len(order) * 66 + 110
+        height = len(order) * (22 * len(BRAND_YEARS)) + 110
     else:
         for group, color in GROUP_COLORS.items():
             rows = shown[shown["세그먼트"].eq(group)]
@@ -309,27 +312,29 @@ def share_chart(filtered):
     """세그먼트 비중: 프리미엄이 90% 이상이라 도넛에서는 작은 조각이 안 보여 100% 누적 막대로 바꿨어요."""
     totals = (filtered.dropna(subset=["신규등록대수"])
               .groupby(["연도", "세그먼트"])["신규등록대수"].sum().unstack()
-              .reindex(index=BRAND_YEARS, columns=list(GROUP_COLORS)).fillna(0).astype(float))
+              .reindex(index=BRAND_YEARS, columns=list(GROUP_COLORS)).astype(float))
     totals = totals.loc[:, totals.sum().gt(0)]
-    shares = 100 * totals.div(totals.sum(axis=1), axis=0)
+    annual_totals = totals.sum(axis=1, min_count=1)
+    shares = 100 * totals.div(annual_totals, axis=0)
     years = [f"{year}년" for year in shares.index]
     fig = go.Figure()
     for group in shares.columns:
         values = shares[group]
         fig.add_bar(
-            orientation="h", name=group, y=years, x=values.round(2).tolist(),
+            orientation="h", name=group, y=years, x=[round(value, 2) if pd.notna(value) else None for value in values],
             marker=dict(color=GROUP_COLORS[group]),
             text=[f"{value:.1f}%" if value >= 20 else "" for value in values],
             textposition="inside", insidetextanchor="middle", textfont=dict(color="#FFFFFF", size=12),
-            customdata=totals[group].astype(int).tolist(),
+            customdata=[int(value) if pd.notna(value) else None for value in totals[group]],
             hovertemplate="%{y} · " + group + "<br>%{x:.1f}% · %{customdata:,}대<extra></extra>",
         )
     # 작은 조각은 막대 오른쪽에 수치로 적어 줘요.
     for year_label, (_, row) in zip(years, shares.iterrows()):
         small = [f"{group} {value:.1f}%" for group, value in row.items() if 0 < value < 20]
-        total = int(totals.loc[int(year_label[:4])].sum())
+        total = annual_totals.at[int(year_label[:4])]
+        summary = f"합계 {int(total):,}대" if pd.notna(total) else "등록대수 미확인"
         fig.add_annotation(x=1.01, xref="paper", y=year_label, xanchor="left", showarrow=False, align="left",
-                           text=("<br>".join(small) + "<br>" if small else "") + f"<span style='color:{MUTED}'>합계 {total:,}대</span>",
+                           text=("<br>".join(small) + "<br>" if small else "") + f"<span style='color:{MUTED}'>{summary}</span>",
                            font=dict(size=12, color=INK))
     fig.update_layout(barmode="stack", bargap=0.35)
     fig.update_xaxes(range=[0, 100], ticksuffix="%", title="세그먼트 비중", fixedrange=True)
@@ -413,7 +418,10 @@ def brand_trend_chart(rows, styles, log_scale):
                                                           line=dict(color="#FFFFFF", width=1)),
             customdata=[tuple(None if pd.isna(value) else value for value in row)
                         for row in brand_rows[BRAND_HOVER_COLUMNS].itertuples(index=False, name=None)],
-            hovertemplate=BRAND_HOVER,
+            hovertemplate=[
+                BRAND_HOVER.replace("<extra>", "<br>2022년 국내 출시<extra>") if year == 2022 else BRAND_HOVER
+                for year in brand_rows["연도"]
+            ] if brand == "폴스타" else BRAND_HOVER,
         )
         last = brand_rows.dropna(subset=["신규등록대수"]).iloc[-1]
         labels.append((brand, int(last["연도"]), to_fraction(float(last["신규등록대수"])), color))
@@ -473,7 +481,7 @@ def show_brand_trends(filtered, groups, picked):
         title = f"{mode} · 2025년 등록 상위 {len(chosen)}개 브랜드"
     else:
         title = f"{mode} · 선택한 {len(chosen)}개 브랜드"
-    st.markdown(f"**{title}** — 신규등록대수 추이, 2023–2025년" + (" (로그 축)" if log_scale else ""))
+    st.markdown(f"**{title}** — 신규등록대수 추이, 2021–2025년" + (" (로그 축)" if log_scale else ""))
     single = [brand for brand in chosen
               if filtered[filtered["브랜드"].eq(brand)]["신규등록대수"].notna().sum() == 1]
     basis("KAIDA 수입 승용차 · 점은 실제 관측값, 끊긴 곳은 미확인" +
@@ -486,20 +494,22 @@ def show_brand_explorer(groups, brand_filter, picked):
     data = load_brand_data()
     filtered = data[data["세그먼트"].isin(groups) & data["브랜드"].isin(brand_filter)]
     if filtered.empty:
-        st.info("왼쪽 필터에서 고른 브랜드 중 2023–2025년 비교 대상이 없어요.")
+        st.info("왼쪽 필터에서 고른 브랜드 중 2021–2025년 비교 대상이 없어요.")
         return
 
     ranking_tab, share_tab, trend_tab = st.tabs(["순위·연도 비교", "세그먼트 비중", "브랜드별 추이"])
     with ranking_tab:
         year_col, toggle_col = st.columns([3, 1], vertical_alignment="bottom")
-        compare_label = "3개년 비교"
+        compare_label = "5개년 비교"
         year = year_col.radio(
-            "등록 연도 · 이 순위 차트에만 적용", [*BRAND_YEARS, compare_label], index=2, horizontal=True,
+            "등록 연도 · 이 순위 차트에만 적용", [*BRAND_YEARS, compare_label], index=len(BRAND_YEARS) - 1, horizontal=True,
             format_func=lambda value: f"{value}년" if isinstance(value, int) else value,
         )
         show_all = toggle_col.toggle("전체 브랜드 보기", help="끄면 상위 10개만 보여 줘요.")
         compare = year == compare_label
         period = filtered if compare else filtered[filtered["연도"].eq(year)]
+        if year == 2021 and "폴스타" in brand_filter:
+            st.caption("폴스타 2021년 · 미출시 (2022년 국내 출시)")
         available = period.dropna(subset=["신규등록대수"])
         if available.empty:
             st.info("선택한 조건에서 확인된 등록대수가 없어요.")
@@ -508,17 +518,22 @@ def show_brand_explorer(groups, brand_filter, picked):
             order = (ranking if show_all else ranking.head(10)).index.tolist()
             shown = period[period["브랜드"].isin(order)]
             scope = "상위 10개" if not show_all and len(ranking) > 10 else f"{len(order)}개 전체"
-            basis(("2023–2025년 · 3개년 확인분 합계 순으로 정렬 · 연한 빗금 ’23 → 점 ’24 → 진한 ’25"
+            basis(("2021–2025년 · 5개년 확인분 합계 순으로 정렬 · 연도는 막대 무늬와 레이블로 구분"
                    if compare else f"{year}년") + f" · 브랜드 {scope} · KAIDA 수입 승용차")
             missing = shown.loc[shown["신규등록대수"].isna(), ["브랜드", "연도"]]
+            not_launched = missing["브랜드"].eq("폴스타") & missing["연도"].eq(2021)
+            if not_launched.any():
+                st.caption("폴스타 2021년 · 미출시 (2022년 국내 출시)")
+                missing = missing.loc[~not_launched]
             if not missing.empty:
                 st.caption("등록대수 미확인(빈 칸) · " + ", ".join(
                     f"{brand} {missing_year}년" for brand, missing_year in missing.itertuples(index=False, name=None)))
             show(ranking_chart(shown, order, compare, float(data["신규등록대수"].max())), "imports_brands")
 
     with share_tab:
-        basis("2023–2025년 · 왼쪽 필터의 브랜드 중 확인된 등록대수 합계 · 20% 미만 조각은 막대 오른쪽에 수치로 표시")
+        basis("2021–2025년 · 왼쪽 필터의 브랜드 중 확인된 등록대수 합계 · 20% 미만 조각은 막대 오른쪽에 수치로 표시")
         show(share_chart(filtered), "imports_share")
+        footnote("연도별 확인된 브랜드 기준이라 ①~③과 집계 대상이 다를 수 있음")
 
     with trend_tab:
         show_brand_trends(filtered, groups, picked)
@@ -531,7 +546,7 @@ def sidebar_filters():
     with st.sidebar:
         st.header("필터")
         st.caption("선택 즉시 적용돼요. 기간은 차트 ①②③에, 세그먼트·브랜드는 상단 지표와 차트 ①–④에 적용돼요.")
-        start, end = st.select_slider("비교 기간 (①②③)", options=YEARS, value=(2022, 2025),
+        start, end = st.select_slider("비교 기간 (①②③)", options=YEARS, value=(YEARS[0], YEARS[-1]),
                                       format_func=lambda year: f"{year}년", key="filter_period")
         groups = st.multiselect("세그먼트 (①–④)", list(GROUPS), default=list(GROUPS), key="filter_groups")
         options = [brand for group in groups for brand in GROUPS[group]]
@@ -667,9 +682,9 @@ def main():
     points = years[1:]
     selected = COUNTS[brands]
     comparable = selected.columns[selected.notna().all()].tolist()
-    excluded = [brand for brand in brands if brand not in comparable]
+    excluded = [brand for brand in COUNTS.columns if brand in brands and brand not in comparable]
     totals = selected[comparable].sum(axis=1).astype(float) if comparable else None
-    brand_scope = f"4년치가 모두 확인된 {len(comparable)}개 브랜드 합계" + (f"(제외: {', '.join(excluded)})" if excluded else "")
+    brand_scope = f"5년치가 모두 확인된 {len(comparable)}개 브랜드 합계" + (f"(제외: {', '.join(excluded)})" if excluded else "")
 
     # 결과 문장: 기존 계산(yoy_result)을 그대로 써서 필터에 맞춰 바뀌어요.
     headline, details = yoy_summary(points, totals)
@@ -687,7 +702,7 @@ def main():
         cards.append(kpi_card("고급 수입차 등록", scope, f"{int(totals.at[end]):,}", "대", totals, start, end))
     else:
         cards.append("<div class='kpi'><div class='kpi-label'>고급 수입차 등록</div>"
-                     "<div class='kpi-scope'>4년치가 모두 확인된 브랜드 없음</div><div class='kpi-value'>미확인</div></div>")
+                     "<div class='kpi-scope'>5년치가 모두 확인된 브랜드 없음</div><div class='kpi-value'>미확인</div></div>")
     st.markdown(f"<div class='kpi-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
 
     section("① 소득과 신규등록 추이", f"선택 기간의 첫해({start}년) = 100 · 선 끝 숫자는 {end}년 지수")
@@ -705,7 +720,7 @@ def main():
     section(f"③ 세그먼트별 등록 변화 ({start}→{end}년)",
             f"{start}년 대비 {end}년 변화율, 괄호는 대수 · 빗금 막대는 세그먼트 전체")
     if start == end or not comparable:
-        st.info("두 연도와 4년치가 확인된 브랜드를 선택하면 세그먼트별 변화가 표시돼요.")
+        st.info("두 연도와 5년치가 확인된 브랜드를 선택하면 세그먼트별 변화가 표시돼요.")
     else:
         show(segment_change_chart(comparable, start, end), "imports_segments")
         footnote(f"{brand_scope}")
@@ -717,7 +732,7 @@ def main():
     section("출처와 집계 기준")
     st.caption("브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요. "
                "세그먼트 분류는 이 프로젝트의 기준이고, 2025년 국민총소득은 잠정치예요. "
-               "고급 수입차 합계와 ①–③은 2022–2025년 4년치가 모두 확인된 브랜드만 집계해요.")
+               "고급 수입차 합계와 ①–③은 2021–2025년 5년치가 모두 확인된 브랜드만 집계해요.")
     st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
     with st.expander("연도별 데이터 · 참고 통계"):
         table = selected.loc[years].T
