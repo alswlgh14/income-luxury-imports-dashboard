@@ -665,6 +665,19 @@ REVEAL_CSS = "<style>\n" + "\n".join([
     # Plotly가 주석에 인라인 opacity를 넣어서 !important로 덮어써요.
     f"html.rv-armed {box} .js-plotly-plot:not(.rv-done) {_REVEAL_LABELS} {{ opacity: 0 !important; }}"
     for box in _REVEAL_BOXES
+] + [
+    # 상단 카드 숫자 슬롯 릴: 원래 숫자 위에 같은 글자 폭으로 겹쳐요.
+    ".kpi-num { display: inline-block; position: relative; }",
+    ".kpi-num.slot-on { -webkit-text-fill-color: transparent; }",
+    ".slot-reels { position: absolute; left: 0; top: 0; white-space: nowrap; -webkit-text-fill-color: currentColor; }",
+    ".slot-col { display: inline-block; position: relative; }",
+    # 잘라 보이는 창은 절대 위치라 기준선에 영향이 없어요(애니메이션 중에도 확실히 잘리도록 overflow 사용).
+    ".slot-window { position: absolute; inset: 0; overflow: hidden; "
+    "-webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); "
+    "mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }",
+    ".slot-ghost { visibility: hidden; }",
+    ".slot-strip { position: absolute; left: 0; right: 0; top: 0; text-align: center; will-change: transform; }",
+    ".slot-strip > span { display: block; }",
 ]) + "\n</style>"
 
 _REVEAL_SCRIPT = """
@@ -725,13 +738,89 @@ _REVEAL_SCRIPT = """
       else inView.delete(e.target);
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+  // ── 상단 카드 숫자: 슬롯머신 릴 ─────────────────────────────────────
+  // 원래 숫자(React가 관리)는 그대로 두고 투명하게만 만든 뒤, 그 위에 릴을 겹쳐 굴리고 끝나면 치워요.
+  // 카드별로 마지막 값을 기억해서, 처음 볼 때와 값이 바뀔 때만 굴려요.
+  var lastValue = {}, pending = new WeakSet(), kpiSeen = new WeakSet();
+  var kpiIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && pending.has(e.target)) { pending.delete(e.target); spin(e.target); }
+    });
+  }, { threshold: 0.6 });
+  function slotKey(el) {
+    var card = el.closest('.kpi'), label = card && card.querySelector('.kpi-label');
+    return (label ? label.textContent : '?') + (el.closest('.kpi-delta') ? '|delta' : '|value');
+  }
+  function inViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  }
+  function spin(el) {
+    var text = el.dataset.v || '';
+    if (el.__slot) { el.__slot.remove(); el.__slot = null; }
+    var reel = document.createElement('span');
+    reel.className = 'slot-reels';
+    reel.setAttribute('aria-hidden', 'true');
+    var cols = [];
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      var col = document.createElement('span');
+      if (!/[0-9]/.test(ch)) { col.className = 'slot-char'; col.textContent = ch; reel.appendChild(col); continue; }
+      col.className = 'slot-col';
+      var ghost = document.createElement('span');   // 너비와 기준선을 원래 글자와 똑같이 맞추는 자리 표시
+      ghost.className = 'slot-ghost'; ghost.textContent = ch;
+      var strip = document.createElement('span');
+      strip.className = 'slot-strip';
+      var d = +ch, steps = 12 + cols.length * 3;     // 뒤쪽 자리일수록 더 오래 돌아 순서대로 멈춰요
+      // 맨 위는 목표+1(살짝 넘쳤다 돌아올 때 보이는 숫자), 그다음 목표, 그 아래로 역순 숫자
+      for (var k = -1; k <= steps; k++) {
+        var s = document.createElement('span');
+        s.textContent = String(((d - k) % 10 + 10) % 10);
+        strip.appendChild(s);
+      }
+      var win = document.createElement('span');     // 한 칸만 보이게 자르는 창
+      win.className = 'slot-window';
+      win.appendChild(strip);
+      col.appendChild(ghost); col.appendChild(win); reel.appendChild(col);
+      cols.push({ strip: strip, steps: steps, col: col });
+    }
+    el.appendChild(reel);
+    el.__slot = reel;
+    el.classList.add('slot-on');
+    var longest = 0;
+    cols.forEach(function (c, idx) {
+      var h = c.col.getBoundingClientRect().height;
+      var dur = 800 + idx * 100;               // 첫 자리 0.8초, 자리마다 0.1초씩 늦게 멈춤
+      longest = Math.max(longest, dur);
+      c.strip.animate(
+        [{ transform: 'translateY(' + (-(c.steps + 1) * h) + 'px)' }, { transform: 'translateY(' + (-h) + 'px)' }],
+        { duration: dur, easing: 'cubic-bezier(.3,.6,.2,1.04)', fill: 'both' });
+    });
+    setTimeout(function () {
+      if (el.__slot === reel) { reel.remove(); el.__slot = null; el.classList.remove('slot-on'); }
+    }, longest + 60);
+  }
+  function scanKpi() {
+    document.querySelectorAll('.kpi-num').forEach(function (el) {
+      var key = slotKey(el), v = el.dataset.v;
+      if (lastValue[key] === v && kpiSeen.has(el)) return;
+      var changed = lastValue[key] !== v;
+      lastValue[key] = v;
+      kpiSeen.add(el);
+      if (!changed) return;                       // 같은 값을 다시 그린 것뿐이면 굴리지 않아요
+      if (inViewport(el)) spin(el);
+      else { pending.add(el); kpiIO.observe(el); } // 화면 밖이면 보일 때까지 기다려요
+    });
+  }
   function scan() {
     document.querySelectorAll('.js-plotly-plot').forEach(function (plot) {
       if (!watched.has(plot) && kindOf(plot)) { watched.add(plot); io.observe(plot); }
       else if (watched.has(plot) && !played.has(plot)) play(plot);  // 화면 안에서 그려지기를 기다리던 차트
     });
+    scanKpi();
   }
-  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(scan).observe(document.body, {
+    childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-v'] });
   scan();
 })();
 """
@@ -760,10 +849,15 @@ def kpi_card(label, scope, value, unit, series_or_none, start, end):
     else:
         change = 100 * (series_or_none.at[end] / series_or_none.at[start] - 1)
         direction, arrow = ("up", "▲") if change >= 0 else ("down", "▼")
-        delta = (f"<div class='kpi-delta'><b class='{direction}'>{arrow} {pct(change)}</b> "
+        delta = (f"<div class='kpi-delta'><b class='{direction}'>{arrow} {slot_number(pct(change))}</b> "
                  f"· {start}년 대비</div>")
     return (f"<div class='kpi'><div class='kpi-label'>{label}</div><div class='kpi-scope'>{scope}</div>"
-            f"<div class='kpi-value'>{value}<small>{unit}</small></div>{delta}</div>")
+            f"<div class='kpi-value'>{slot_number(value)}<small>{unit}</small></div>{delta}</div>")
+
+
+def slot_number(text):
+    """카드 숫자를 슬롯머신처럼 굴릴 수 있게 감싸요. 실제 숫자는 그대로 두고, 스크립트가 그 위에 릴을 겹쳐 돌려요."""
+    return f"<span class='kpi-num' data-v='{text}'>{text}</span>"
 
 
 def section(title, guide=None):
