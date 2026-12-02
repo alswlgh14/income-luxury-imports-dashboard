@@ -261,21 +261,53 @@ def legend_swatch(fig, name, color, pattern="", group=None):
                 hoverinfo="skip", showlegend=True)
 
 
-def ranking_chart(shown, order, compare, x_max):
+def biggest_drop_year(shown):
+    """선택한 브랜드 합계가 전년보다 가장 크게 줄어든 해(없으면 가장 최근 해)를 강조 기본값으로 써요."""
+    complete = shown.pivot(index="연도", columns="브랜드", values="신규등록대수").dropna(axis=1)
+    change = complete.sum(axis=1).diff().dropna()
+    if change.empty:
+        return BRAND_YEARS[-1]
+    return int(change.idxmin()) if change.min() < 0 else BRAND_YEARS[-1]
+
+
+def ranking_chart(shown, order, compare, x_max, highlight=None):
     fig = go.Figure()
     if compare:
+        values = shown.pivot(index="브랜드", columns="연도", values="신규등록대수")
         for year in BRAND_YEARS:
             rows = shown[shown["연도"].eq(year)].dropna(subset=["신규등록대수"])
             if rows.empty:
                 continue
+            counts = rows["신규등록대수"].astype(int).tolist()
+            labels = [f"’{year % 100} {value:,}대" for value in counts]
+            label_colors, line_colors, line_widths = [INK] * len(rows), ["rgba(0,0,0,0)"] * len(rows), [0] * len(rows)
+            opacity, label_size = BRAND_OPACITIES[year], 11
+            if highlight is not None:
+                if year == highlight:
+                    # 강조한 해: 진하게, 전년보다 줄면 빨간 테두리·▼, 늘면 초록 테두리·▲
+                    opacity, label_size = 1.0, 12
+                    previous = values.get(year - 1)
+                    for i, (brand, value) in enumerate(zip(rows["브랜드"], counts)):
+                        before = previous.get(brand) if previous is not None else None
+                        if before is None or pd.isna(before):
+                            labels[i] = f"<b>{labels[i]}</b>"
+                            continue
+                        diff = value - int(before)
+                        color = DOWN_COLOR if diff < 0 else UP_COLOR
+                        arrow = "▼" if diff < 0 else "▲"
+                        labels[i] = f"<b>{labels[i]}  {arrow}{abs(diff):,}</b>"
+                        label_colors[i], line_colors[i], line_widths[i] = color, color, 2.5
+                else:
+                    # 나머지 해는 흐리게 둬서 강조한 해가 먼저 보이게 해요.
+                    opacity, label_colors = 0.28, [MUTED] * len(rows)
             fig.add_bar(
                 orientation="h", name=f"{year}년", showlegend=False,
-                x=rows["신규등록대수"].astype(int).tolist(), y=rows["브랜드"].tolist(),
-                marker=dict(color=rows["세그먼트"].map(GROUP_COLORS).tolist(),
-                            opacity=BRAND_OPACITIES[year],
+                x=counts, y=rows["브랜드"].tolist(),
+                marker=dict(color=rows["세그먼트"].map(GROUP_COLORS).tolist(), opacity=opacity,
+                            line=dict(color=line_colors, width=line_widths),
                             pattern=dict(shape=BRAND_PATTERNS[year], fgcolor="#FFFFFF", solidity=0.35)),
-                text=[f"’{year % 100} {value:,}대" for value in rows["신규등록대수"].astype(int)],
-                textposition="outside", cliponaxis=False, textfont=dict(size=11, color=INK),
+                text=labels, textposition="outside", cliponaxis=False,
+                textfont=dict(size=label_size, color=label_colors),
                 customdata=rows[BRAND_HOVER_COLUMNS].to_numpy(), hovertemplate=BRAND_HOVER,
             )
         missing = shown[shown["신규등록대수"].isna()]
@@ -519,7 +551,19 @@ def show_brand_explorer(groups, brand_filter, picked):
             order = (ranking if show_all else ranking.head(10)).index.tolist()
             shown = period[period["브랜드"].isin(order)]
             scope = "상위 10개" if not show_all and len(ranking) > 10 else f"{len(order)}개 전체"
+            highlight = None
+            if compare:
+                # 5개년 막대는 무늬만으로 구분이 어려워서, 한 해를 골라 전년 대비 증감을 색으로 드러내요.
+                options = ["강조 안 함", *BRAND_YEARS[1:]]
+                default = biggest_drop_year(shown)
+                picked_year = st.segmented_control(
+                    "전년 대비 강조", options, default=default, key="brand_highlight",
+                    format_func=lambda value: f"{value}년" if isinstance(value, int) else value,
+                    help="고른 해의 막대만 진하게 보여 주고, 전년보다 줄면 빨간 테두리·▼, 늘면 초록 테두리·▲로 표시해요. "
+                         "기본값은 합계가 가장 크게 줄어든 해예요.")
+                highlight = picked_year if isinstance(picked_year, int) else None
             basis(("2021–2025년 · 5개년 확인분 합계 순으로 정렬 · 연도는 막대 무늬와 레이블로 구분"
+                   + (f" · {highlight}년 강조: 빨간 테두리 = 전년보다 감소" if highlight else "")
                    if compare else f"{year}년") + f" · 브랜드 {scope} · KAIDA 수입 승용차")
             missing = shown.loc[shown["신규등록대수"].isna(), ["브랜드", "연도"]]
             not_launched = missing["브랜드"].eq("폴스타") & missing["연도"].eq(2021)
@@ -529,7 +573,7 @@ def show_brand_explorer(groups, brand_filter, picked):
             if not missing.empty:
                 st.caption("등록대수 미확인(빈 칸) · " + ", ".join(
                     f"{brand} {missing_year}년" for brand, missing_year in missing.itertuples(index=False, name=None)))
-            show(ranking_chart(shown, order, compare, float(data["신규등록대수"].max())), "imports_brands")
+            show(ranking_chart(shown, order, compare, float(data["신규등록대수"].max()), highlight), "imports_brands")
 
     with share_tab:
         basis("2021–2025년 · 왼쪽 필터의 브랜드 중 확인된 등록대수 합계 · 20% 미만 조각은 막대 오른쪽에 수치로 표시")
