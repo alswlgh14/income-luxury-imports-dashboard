@@ -266,8 +266,8 @@ BRAND_HOVER = (
 BRAND_HOVER_COLUMNS = ["브랜드", "연도", "신규등록대수", "세그먼트", "증감률"]
 
 
-@st.cache_data
 def load_brand_data():
+    # 캐시하지 않아요: 데이터가 작고, 캐시하면 브랜드 구성을 바꿔 배포해도 이전 표가 남을 수 있어요.
     # 연도별 순위와 추이는 확인된 값만 표시해요.
     counts = COUNTS.loc[BRAND_YEARS]
     data = (
@@ -771,13 +771,15 @@ _REVEAL_SCRIPT = """
   window.__rvInstalled = true;
   // 동작 줄이기를 켠 경우: 숨기지도 재생하지도 않고 결과를 바로 보여요.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var KINDS = __KINDS__;
+  // 앱이 새 버전으로 바뀌어도 열린 페이지가 새 차트 목록을 쓰도록, 목록은 매 실행마다 갱신되는 전역에서 읽어요.
+  if (!window.__rvKinds) window.__rvKinds = __KINDS__;
   var DUR = 650, EASE = 'cubic-bezier(.2,.7,.3,1)';
   var played = new WeakSet(), watched = new WeakSet(), inView = new WeakSet();
   document.documentElement.classList.add('rv-armed');
 
   function kindOf(plot) {
-    for (var key in KINDS) { if (plot.closest('.st-key-chartbox_' + key)) return KINDS[key]; }
+    var kinds = window.__rvKinds || {};
+    for (var key in kinds) { if (plot.closest('.st-key-chartbox_' + key)) return kinds[key]; }
     return null;
   }
   // Plotly 막대 경로는 방향과 상관없이 "M x0,y0 V y1 H x1 ..." 형식이에요.
@@ -920,7 +922,7 @@ def install_reveal():
             "{ display: none; }</style>")
     with st.container(key="reveal_host"):
         components.html(
-            "<script>(function(){var d=window.parent.document;"
+            f"<script>(function(){{window.parent.__rvKinds={json.dumps(REVEAL_KINDS)};var d=window.parent.document;"
             "if(d.getElementById('rv-script'))return;var s=d.createElement('script');s.id='rv-script';"
             f"s.textContent={json.dumps(script)};d.head.appendChild(s);}})();</script>",
             height=0,
