@@ -13,7 +13,7 @@ GROUPS = {
     "플래그십·슈퍼카": ["롤스로이스", "벤틀리", "페라리", "람보르기니"],
     "전기차": ["테슬라", "폴스타", "BYD"],
 }
-# 고급 수입차 = 앞의 세 세그먼트. 전기차는 성장 요인이 달라 기본 합계에 넣지 않고 따로 골라 비교해요.
+# 고급 수입차 = 앞의 세 세그먼트. 전기차는 성장 요인이 달라 '전기차 비교' 탭에서 따로 봐요.
 LUXURY_GROUPS = ["프리미엄", "럭셔리", "플래그십·슈퍼카"]
 # 세그먼트 색은 이 네 가지로만 쓰고, 세그먼트가 아닌 지표에는 쓰지 않아요.
 GROUP_COLORS = {"프리미엄": "#2F6DB5", "럭셔리": "#E07B28", "플래그십·슈퍼카": "#7B52C1", "전기차": "#C2418F"}
@@ -121,24 +121,21 @@ def status_label(brand, year):
     return "미출시" if brand in LAUNCH and year < LAUNCH[brand] else "미확인"
 
 
-def scope_noun(groups):
-    """합계를 부르는 이름. 고급 세그먼트만이면 '고급 수입차', 전기차만이면 '전기차', 섞이면 '선택 브랜드'."""
-    if set(groups) <= set(LUXURY_GROUPS):
-        return "고급 수입차"
-    return "전기차" if groups == ["전기차"] else "선택 브랜드"
-
-
 # ① 흐름 ─────────────────────────────────────────────────────────────
 
 def trend_chart(years, totals, total_name):
-    fig = go.Figure()
     series = [
         (GNI_NAME, GNI, "만 원", GNI_COLOR, GNI_SYMBOL, "solid"),
         (MARKET_NAME, MARKET, "대", MARKET_COLOR, MARKET_SYMBOL, "dash"),
     ]
     if totals is not None:
         series.append((total_name, totals, "대", SELECTED_COLOR, SELECTED_SYMBOL, "solid"))
+    return index_chart(years, series)
 
+
+def index_chart(years, series):
+    """여러 지표를 첫해 = 100으로 맞춘 선 차트. series = (이름, 값, 단위, 색, 마커, 선 모양)."""
+    fig = go.Figure()
     for name, values, unit, color, symbol, dash in series:
         visible = values.loc[years].astype(float)
         index = (100 * visible / visible.iloc[0]).round(1)
@@ -161,14 +158,18 @@ def trend_chart(years, totals, total_name):
 # ② 같은 해의 전년 대비 변화 ─────────────────────────────────────────
 
 def yoy_chart(points, totals, total_name):
-    fig = go.Figure()
     series = [
         (f"{GNI_NAME} 증가율", GNI_GROWTH.loc[points], GNI_COLOR, ""),
         (f"{MARKET_NAME} 증감률", (100 * MARKET.pct_change()).loc[points], MARKET_COLOR, "/"),
     ]
     if totals is not None:
         series.append((f"{total_name} 증감률", (100 * totals.pct_change()).loc[points], SELECTED_COLOR, ""))
+    return change_bars(points, series)
 
+
+def change_bars(points, series):
+    """같은 해의 전년 대비 변화율 막대. series = (이름, 변화율, 색, 무늬)."""
+    fig = go.Figure()
     values = [0.0]
     for name, changes, color, pattern in series:
         values.extend(changes.tolist())
@@ -621,11 +622,11 @@ def sidebar_filters():
     """왼쪽 사이드바의 필터. 위젯 key로 값을 세션에 두어, 사이드바를 닫았다 열어도 선택이 유지돼요."""
     with st.sidebar:
         st.header("필터")
-        st.caption("선택 즉시 적용돼요. 기간은 차트 ①②③에, 세그먼트·브랜드는 상단 지표와 차트 ①–④에 적용돼요.")
+        st.caption("‘고급 수입차’ 탭에 선택 즉시 적용돼요. 기간은 차트 ①②③에, 세그먼트·브랜드는 상단 지표와 차트 ①–④에 적용돼요. "
+                   "‘전기차 비교’ 탭은 2021–2025년 전체를 보여 줘요.")
         start, end = st.select_slider("비교 기간 (①②③)", options=YEARS, value=(YEARS[0], YEARS[-1]),
                                       format_func=lambda year: f"{year}년", key="filter_period")
-        groups = st.multiselect("세그먼트 (①–④)", list(GROUPS), default=LUXURY_GROUPS, key="filter_groups",
-                                help="기본은 고급 수입차 세 세그먼트예요. 전기차를 고르면 테슬라·폴스타·BYD를 함께 볼 수 있어요.")
+        groups = st.multiselect("세그먼트 (①–④)", LUXURY_GROUPS, default=LUXURY_GROUPS, key="filter_groups")
         options = [brand for group in groups for brand in GROUPS[group]]
         # 세그먼트를 바꿔 목록에서 빠진 브랜드만 지우고, 여전히 고를 수 있는 브랜드는 그대로 둬요.
         # 값을 바꿀 필요가 있을 때만 써야, 막 고른 선택을 서버 값이 덮어쓰지 않아요.
@@ -640,12 +641,7 @@ def sidebar_filters():
 
 def filter_summary(start, end, groups, picked):
     period = f"{start}–{end}년" if start != end else f"{start}년"
-    if set(groups) == set(LUXURY_GROUPS):
-        segments = "고급 수입차 3개 세그먼트"
-    elif len(groups) == len(GROUPS):
-        segments = "전체 세그먼트(전기차 포함)"
-    else:
-        segments = ", ".join(groups) or "세그먼트 없음"
+    segments = "전체 세그먼트" if set(groups) == set(LUXURY_GROUPS) else (", ".join(groups) or "세그먼트 없음")
     if not picked:
         brands = "전체 브랜드"
     elif len(picked) <= 3:
@@ -735,6 +731,9 @@ REVEAL_KINDS = {
     "imports_brands": "grow-h",       # ④ 순위: 0에서 오른쪽으로
     "imports_share": "wipe",          # ④ 비중: 누적 막대를 왼쪽에서 오른쪽으로 펼침
     "imports_brand_trends": "line",   # ④ 추이: 오래된 연도에서 최신 연도로 선을 그림
+    "ev_trend": "line",               # 전기차 탭 추이
+    "ev_yoy": "grow-v",               # 전기차 탭 전년 대비
+    "ev_brands": "grow-h",            # 전기차 탭 브랜드별 5개년
 }
 _REVEAL_BOXES = [f".st-key-chartbox_{key}" for key in REVEAL_KINDS]
 _REVEAL_LABELS = ":is(.bartext, .textpoint, .infolayer .annotation)"
@@ -958,37 +957,76 @@ def footnote(text):
     st.markdown(f"<p class='footnote'>주: {text}</p>", unsafe_allow_html=True)
 
 
-def ev_comment(start, end):
-    """전기차를 고르면 카드 아래에 고급 수입차와 견준 짧은 해설을 붙여요(기간 필터를 따라 바뀌어요)."""
-    if start == end:
-        return
-    luxury = [brand for group in LUXURY_GROUPS for brand in GROUPS[group] if COUNTS[brand].notna().all()]
-    lux_before, lux_after = (float(COUNTS.loc[year, luxury].sum()) for year in (start, end))
-    tesla_before, tesla_after = (int(COUNTS.at[year, "테슬라"]) for year in (start, end))
-    gni_change = 100 * (GNI.at[end] / GNI.at[start] - 1)
-    tesla_change, lux_change = 100 * (tesla_after / tesla_before - 1), 100 * (lux_after / lux_before - 1)
-    contrast = "와 달리" if (tesla_change > 0) != (lux_change > 0) else "보다"
-    line = (f"테슬라는 {start}년 {tesla_before:,}대 → {end}년 {tesla_after:,}대(<b>{pct(tesla_change)}</b>)로, "
-            f"같은 기간 고급 수입차 {len(luxury)}개 브랜드({pct(lux_change)}){contrast} 크게 늘었어요(소득 {pct(gni_change)}). "
-            "전기차는 신차 출시·가격 인하·보조금 영향이 커서, 소득과 같이 늘었다고 바로 해석하기는 어려워요.")
-    extras = [f"{brand} {int(COUNTS.at[end, brand]):,}대" for brand in ("BYD", "폴스타") if pd.notna(COUNTS.at[end, brand])]
-    if extras:
-        line += f" {end}년 {', '.join(extras)} · 전기차 중 합계에는 5년치가 있는 테슬라만 들어가요."
-    st.markdown(f"<div class='ev-note'><strong>전기차 따로 보기</strong><span>{line}</span></div>",
+def luxury_brands():
+    """5년치가 모두 확인된 고급 수입차 브랜드(13개)."""
+    return [brand for group in LUXURY_GROUPS for brand in GROUPS[group] if COUNTS[brand].notna().all()]
+
+
+def ev_view():
+    """전기차 비교 탭: 테슬라·BYD·폴스타를 고급 수입차 합계, 소득과 나란히 둬요. 왼쪽 필터와는 따로 움직여요."""
+    first, last = YEARS[0], YEARS[-1]
+    points = YEARS[1:]
+    luxury = luxury_brands()
+    lux = COUNTS[luxury].sum(axis=1).astype(float)
+    tesla = COUNTS["테슬라"].astype(float)
+    ev_brands = GROUPS["전기차"]
+    ev_color = GROUP_COLORS["전기차"]
+
+    st.markdown(f"<div class='filter-line'><span class='filter-chip'>{first}–{last}년 · 테슬라·BYD·폴스타</span>"
+                "<span class='filter-hint'>왼쪽 필터는 ‘고급 수입차’ 탭에만 적용돼요</span></div>", unsafe_allow_html=True)
+
+    ev_total = int(COUNTS.loc[last, ev_brands].sum())
+    launch = ", ".join(f"{brand} {year}년" for brand, year in LAUNCH.items())
+    cards = [
+        kpi_card("테슬라 등록", f"{last}년", f"{int(tesla.at[last]):,}", "대", tesla, first, last),
+        (f"<div class='kpi'><div class='kpi-label'>전기차 3개 브랜드</div>"
+         f"<div class='kpi-scope'>{last}년 · 테슬라·BYD·폴스타 합계</div>"
+         f"<div class='kpi-value'>{slot_number(f'{ev_total:,}')}<small>대</small></div>"
+         f"<div class='kpi-delta'>국내 출시 {launch} · {first}년과 합계 비교 불가</div></div>"),
+        kpi_card("비교 · 고급 수입차", f"{last}년 · {len(luxury)}개 브랜드 합계", f"{int(lux.at[last]):,}", "대", lux, first, last),
+    ]
+    st.markdown(f"<div class='kpi-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
+
+    tesla_change = 100 * (tesla.at[last] / tesla.at[first] - 1)
+    lux_change = 100 * (lux.at[last] / lux.at[first] - 1)
+    income_up = [year for year in points if GNI_GROWTH.at[year] > 0]
+    tesla_growth = 100 * tesla.pct_change()
+    contrast = "와 반대로" if (tesla_change > 0) != (lux_change > 0) else "보다 훨씬 크게"
+    line = (f"테슬라는 {first}년보다 <b>{pct(tesla_change)}</b> 늘어, 같은 기간 고급 수입차 {len(luxury)}개 브랜드"
+            f"({pct(lux_change)}){contrast} 움직였어요. 소득이 늘어난 {', '.join(f'{y}년' for y in income_up)}에 테슬라도 늘었지만, "
+            f"증가 폭({', '.join(pct(tesla_growth.at[y]) for y in income_up)})이 소득"
+            f"({', '.join(pct(GNI_GROWTH.at[y]) for y in income_up)})과 비교할 수 없을 만큼 커요. "
+            "신차 출시·가격 인하·보조금 같은 전기차만의 사정이 크게 작용해서, 고급 수입차 합계와 따로 봐요.")
+    st.markdown(f"<div class='ev-note'><strong>전기차는 왜 따로 볼까</strong><span>{line}</span></div>",
                 unsafe_allow_html=True)
 
+    section("소득·고급 수입차·테슬라 추이", f"{first}년 = 100 · 선 끝 숫자는 {last}년 지수")
+    show(index_chart(YEARS, [
+        (GNI_NAME, GNI, "만 원", GNI_COLOR, GNI_SYMBOL, "solid"),
+        ("고급 수입 브랜드 합계", lux, "대", SELECTED_COLOR, SELECTED_SYMBOL, "solid"),
+        ("테슬라", tesla, "대", ev_color, "triangle-up", "solid"),
+    ]), "ev_trend")
+    footnote(f"고급 수입 = 5년치가 모두 확인된 {len(luxury)}개 브랜드 합계 · 테슬라만 5년치가 있어 선으로 비교")
 
-def main():
-    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
-                       initial_sidebar_state="collapsed")
-    st.html(PAGE_CSS)
-    st.html(REVEAL_CSS)
-    install_reveal()
-    start, end, groups, options, picked = sidebar_filters()
+    section("연도별 전년 대비 변화", f"{points[0]}–{last}년 각 해의 전년 대비 변화율(%)")
+    show(change_bars(points, [
+        (f"{GNI_NAME} 증가율", GNI_GROWTH.loc[points], GNI_COLOR, ""),
+        ("고급 수입 브랜드 합계 증감률", (100 * lux.pct_change()).loc[points], SELECTED_COLOR, ""),
+        ("테슬라 증감률", (100 * tesla.pct_change()).loc[points], ev_color, ""),
+    ]), "ev_yoy")
 
-    st.title("국민소득과 고급 수입차")
-    st.markdown("<p class='subtitle'>소득이 늘어난 해, 고급 수입차 등록도 늘었을까?</p>"
-                f"<div class='filter-line'><span class='filter-chip'>{filter_summary(start, end, groups, picked)}</span>"
+    section("전기차 브랜드별 등록 (5개년)", f"{first}–{last}년 · 연도는 막대 무늬와 레이블로 구분 · KAIDA 수입 승용차")
+    data = load_brand_data()
+    shown = data[data["브랜드"].isin(ev_brands)]
+    order = brand_rank(shown).index.tolist()
+    st.caption("미출시(빈 칸) · " + ", ".join(f"{brand} {year}년 국내 출시" for brand, year in LAUNCH.items()))
+    show(ranking_chart(shown, order, True, float(shown["신규등록대수"].max())), "ev_brands")
+    footnote("테슬라 수치는 KAIDA·카이즈유 집계를 보도로 인용해, 해마다 출처가 조금 달라요(아래 출처 참고).")
+
+
+def luxury_view(start, end, groups, options, picked):
+    """고급 수입차 탭: 왼쪽 필터에 따라 결론 문장, 지표 카드, 차트 ①–④가 바뀌어요."""
+    st.markdown(f"<div class='filter-line'><span class='filter-chip'>{filter_summary(start, end, groups, picked)}</span>"
                 "<span class='filter-hint'>왼쪽 위 » 버튼에서 필터 변경</span></div>", unsafe_allow_html=True)
     if not groups:
         st.info("왼쪽 필터에서 비교할 세그먼트를 하나 이상 선택해 주세요.")
@@ -1002,13 +1040,9 @@ def main():
     excluded = [brand for brand in COUNTS.columns if brand in brands and brand not in comparable]
     totals = selected[comparable].sum(axis=1).astype(float) if comparable else None
     brand_scope = f"5년치가 모두 확인된 {len(comparable)}개 브랜드 합계" + (f"(제외: {', '.join(excluded)})" if excluded else "")
-    noun = scope_noun(groups)
-    total_name = "고급 수입 브랜드 합계" if noun == "고급 수입차" else f"{noun} 합계"
-    if len(comparable) == 1:
-        total_name = f"{noun} 합계({comparable[0]})"
 
     # 결과 문장: 기존 계산(yoy_result)을 그대로 써서 필터에 맞춰 바뀌어요.
-    headline, details = yoy_summary(points, totals, noun)
+    headline, details = yoy_summary(points, totals)
     if headline:
         st.markdown(f"<div class='result'><strong>{headline}</strong>"
                     + (f"<span>{details}</span>" if details else "") + "</div>", unsafe_allow_html=True)
@@ -1020,25 +1054,23 @@ def main():
     ]
     if totals is not None:
         scope = f"{end}년 · {len(comparable)}개 브랜드 합계" + (f" (제외 {len(excluded)}개)" if excluded else "")
-        cards.append(kpi_card(f"{noun} 등록", scope, f"{int(totals.at[end]):,}", "대", totals, start, end))
+        cards.append(kpi_card("고급 수입차 등록", scope, f"{int(totals.at[end]):,}", "대", totals, start, end))
     else:
-        cards.append(f"<div class='kpi'><div class='kpi-label'>{noun} 등록</div>"
+        cards.append("<div class='kpi'><div class='kpi-label'>고급 수입차 등록</div>"
                      "<div class='kpi-scope'>5년치가 모두 확인된 브랜드 없음</div><div class='kpi-value'>미확인</div></div>")
     st.markdown(f"<div class='kpi-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
-    if "전기차" in groups:
-        ev_comment(start, end)
 
     section("① 소득과 신규등록 추이", f"선택 기간의 첫해({start}년) = 100 · 선 끝 숫자는 {end}년 지수")
-    show(trend_chart(years, totals, total_name), "imports_trend")
-    footnote(f"전국 = 승용·승합·화물·특수차 전체 신규등록 · {noun} = {brand_scope}")
+    show(trend_chart(years, totals, "고급 수입 브랜드 합계"), "imports_trend")
+    footnote(f"전국 = 승용·승합·화물·특수차 전체 신규등록 · 고급 수입 = {brand_scope}")
 
     section("② 연도별 전년 대비 변화",
             f"{points[0]}–{end}년 각 해의 전년 대비 변화율(%) · 비교 연도 {len(points)}개" if points else None)
     if not points:
         st.info("비교 기간을 2개 연도 이상으로 넓히면 전년 대비 변화를 볼 수 있어요.")
     else:
-        show(yoy_chart(points, totals, total_name), "imports_yoy")
-        footnote(f"{noun} = {brand_scope}")
+        show(yoy_chart(points, totals, "고급 수입 브랜드 합계"), "imports_yoy")
+        footnote(f"고급 수입 = {brand_scope}")
 
     section(f"③ 세그먼트별 등록 변화 ({start}→{end}년)",
             f"{start}년 대비 {end}년 변화율, 괄호는 대수 · 빗금 막대는 세그먼트 전체")
@@ -1051,14 +1083,6 @@ def main():
     section("④ 브랜드별 등록")
     show_brand_explorer(groups, brands, picked)
 
-    # 하단: 출처는 항상 보이게, 상세 데이터와 참고 통계는 펼쳐서 확인해요.
-    section("출처와 집계 기준")
-    st.caption("브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요. "
-               "세그먼트 분류는 이 프로젝트의 기준이고, 2025년 국민총소득은 잠정치예요. "
-               "고급 수입차 합계와 ①–③은 2021–2025년 5년치가 모두 확인된 브랜드만 집계해요. "
-               "전기차(테슬라·폴스타·BYD)는 기본 합계에서 빼고, 세그먼트 필터에서 고를 때만 더해요. "
-               "테슬라 2021–2022년 값은 카이즈유 집계를 인용해 다른 해와 출처가 조금 달라요.")
-    st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
     with st.expander("연도별 데이터 · 참고 통계"):
         table = selected.loc[years].T
         table.columns = [f"{year}년" for year in years]
@@ -1069,9 +1093,34 @@ def main():
             market_growth = (100 * MARKET.pct_change()).loc[points]
             income = GNI_GROWTH.loc[points]
             st.caption(
-                f"참고 · 소득 증가율과 등록 증감률의 피어슨 상관계수: {noun} r = {income.corr(brand_growth):+.2f}, "
+                f"참고 · 소득 증가율과 등록 증감률의 피어슨 상관계수: 고급 수입 r = {income.corr(brand_growth):+.2f}, "
                 f"전국 r = {income.corr(market_growth):+.2f}. 관측 연도가 {len(points)}개뿐이라 결론으로 쓰기 어려워요."
             )
 
+
+def main():
+    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
+                       initial_sidebar_state="collapsed")
+    st.html(PAGE_CSS)
+    st.html(REVEAL_CSS)
+    install_reveal()
+    start, end, groups, options, picked = sidebar_filters()
+
+    st.title("국민소득과 고급 수입차")
+    st.markdown("<p class='subtitle'>소득이 늘어난 해, 고급 수입차 등록도 늘었을까?</p>", unsafe_allow_html=True)
+    luxury_tab, ev_tab = st.tabs(["고급 수입차", "전기차 비교"])
+    with luxury_tab:
+        luxury_view(start, end, groups, options, picked)
+    with ev_tab:
+        ev_view()
+
+    # 하단: 출처는 두 탭 공통으로 항상 보여요.
+    section("출처와 집계 기준")
+    st.caption("브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요. "
+               "세그먼트 분류는 이 프로젝트의 기준이고, 2025년 국민총소득은 잠정치예요. "
+               "고급 수입차 합계와 ①–③은 2021–2025년 5년치가 모두 확인된 브랜드만 집계해요. "
+               "전기차(테슬라·BYD·폴스타)는 ‘전기차 비교’ 탭에서 따로 보여 주고, 고급 수입차 합계에는 넣지 않아요. "
+               "테슬라 2021–2022년 값은 카이즈유 집계를 인용해 다른 해와 출처가 조금 달라요.")
+    st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
 
 main()
