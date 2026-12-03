@@ -8,14 +8,19 @@ import streamlit.components.v1 as components
 
 YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
-    "프리미엄": ["메르세데스-벤츠", "BMW", "아우디", "렉서스", "볼보", "캐딜락", "링컨", "폴스타"],
+    "프리미엄": ["메르세데스-벤츠", "BMW", "아우디", "렉서스", "볼보", "캐딜락", "링컨"],
     "럭셔리": ["포르쉐", "랜드로버", "재규어", "마세라티"],
     "플래그십·슈퍼카": ["롤스로이스", "벤틀리", "페라리", "람보르기니"],
+    "전기차": ["테슬라", "폴스타", "BYD"],
 }
-# 세그먼트 색은 이 세 가지로만 쓰고, 세그먼트가 아닌 지표에는 쓰지 않아요.
-GROUP_COLORS = {"프리미엄": "#2F6DB5", "럭셔리": "#E07B28", "플래그십·슈퍼카": "#7B52C1"}
+# 고급 수입차 = 앞의 세 세그먼트. 전기차는 성장 요인이 달라 기본 합계에 넣지 않고 따로 골라 비교해요.
+LUXURY_GROUPS = ["프리미엄", "럭셔리", "플래그십·슈퍼카"]
+# 세그먼트 색은 이 네 가지로만 쓰고, 세그먼트가 아닌 지표에는 쓰지 않아요.
+GROUP_COLORS = {"프리미엄": "#2F6DB5", "럭셔리": "#E07B28", "플래그십·슈퍼카": "#7B52C1", "전기차": "#C2418F"}
+# 국내 출시 연도: 그 전 해는 '미확인'이 아니라 '미출시'로 적어요.
+LAUNCH = {"폴스타": 2022, "BYD": 2025}
 BRAND_GROUP = {brand: group for group, brands in GROUPS.items() for brand in brands}
-# KAIDA annual releases. None means that the release did not report a value.
+# KAIDA annual releases (테슬라 2021–2022년은 카이즈유 집계 인용). None means that the release did not report a value.
 REGISTRATIONS = {
     "메르세데스-벤츠": [76152, 80976, 76697, 66400, 68467],
     "BMW": [65669, 78545, 77395, 73754, 77127],
@@ -32,7 +37,9 @@ REGISTRATIONS = {
     "벤틀리": [506, 775, 810, 400, 393],
     "페라리": [None, None, None, None, 354],
     "람보르기니": [353, 403, 431, 487, 478],
+    "테슬라": [17828, 14571, 16461, 29750, 59916],
     "폴스타": [None, 2794, 1654, 800, 2957],
+    "BYD": [None, None, None, None, 6107],
 }
 COUNTS = pd.DataFrame(REGISTRATIONS, index=YEARS, dtype="Int64")
 GNI = pd.Series([4164, 4151, 4219, 4399, 4496], index=YEARS)
@@ -42,7 +49,7 @@ MARKET = pd.Series([1743212, 1692145, 1759561, 1645998, 1695353], index=YEARS)
 # 세그먼트와 무관한 세 지표: 무채색 계열 + 청록, 모양(마커·패턴)으로도 구분해요.
 GNI_NAME, GNI_COLOR, GNI_SYMBOL = "1인당 실질 GNI", "#192638", "square"
 MARKET_NAME, MARKET_COLOR, MARKET_SYMBOL = "전국 신규등록(전 차종)", "#98A4B3", "diamond"
-SELECTED_NAME, SELECTED_COLOR, SELECTED_SYMBOL = "고급 수입 브랜드 합계", "#0F8A7E", "circle"
+SELECTED_COLOR, SELECTED_SYMBOL = "#0F8A7E", "circle"
 
 FONT = "Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif"
 # 리포트 테마(.streamlit/config.toml)와 같은 값: 짙은 남색 글자, 회청색 보조 글자, 옅은 격자선.
@@ -56,6 +63,11 @@ SOURCES = {
     "KAIDA 2023년 발표 인용": "https://view.mk.co.kr/car-tech/article/47545/",
     "KAIDA 2024년 발표 인용": "https://www.globalepic.co.kr/view.php?ud=20250106120128296648439a4874_29",
     "KAIDA 2025년 발표 인용": "https://www.autoview.co.kr/ko-kr/articles/98637",
+    "테슬라 2021년 · 아주경제(KAIDA·카이즈유)": "https://www.ajunews.com/view/20220119155528898",
+    "테슬라 2022년 · KED Global(카이즈유)": "http://www.kedglobal.com/newsAmp/ked202304120025",
+    "테슬라 2023년 · 시사저널e(카이즈유)": "https://www.sisajournal-e.com/news/articleView.html?idxno=424425",
+    "테슬라 2024년 · CEO스코어데일리(KAIDA)": "https://ceoscoredaily.com/page/view/2025010810585864695",
+    "테슬라·BYD 2025년 · OSEN(KAIDA)": "https://www.osen.co.kr/article/G1112723724",
     "1인당 실질 국민총소득 · 국가지표체계": "https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?freq=Y&idx_cd=8086&period=N&stts_cd=422101",
     "전국 자동차 신규등록 · 국회예산정책처, 국토교통부": "https://www.nabo.go.kr/board/file/down.do?fid=33319731",
 }
@@ -104,16 +116,28 @@ def signed_count(value):
     return f"{value:+,}대".replace("-", "−")
 
 
+def status_label(brand, year):
+    """값이 없는 해: 국내 출시 전이면 '미출시', 아니면 '미확인'."""
+    return "미출시" if brand in LAUNCH and year < LAUNCH[brand] else "미확인"
+
+
+def scope_noun(groups):
+    """합계를 부르는 이름. 고급 세그먼트만이면 '고급 수입차', 전기차만이면 '전기차', 섞이면 '선택 브랜드'."""
+    if set(groups) <= set(LUXURY_GROUPS):
+        return "고급 수입차"
+    return "전기차" if groups == ["전기차"] else "선택 브랜드"
+
+
 # ① 흐름 ─────────────────────────────────────────────────────────────
 
-def trend_chart(years, totals):
+def trend_chart(years, totals, total_name):
     fig = go.Figure()
     series = [
         (GNI_NAME, GNI, "만 원", GNI_COLOR, GNI_SYMBOL, "solid"),
         (MARKET_NAME, MARKET, "대", MARKET_COLOR, MARKET_SYMBOL, "dash"),
     ]
     if totals is not None:
-        series.append((SELECTED_NAME, totals, "대", SELECTED_COLOR, SELECTED_SYMBOL, "solid"))
+        series.append((total_name, totals, "대", SELECTED_COLOR, SELECTED_SYMBOL, "solid"))
 
     for name, values, unit, color, symbol, dash in series:
         visible = values.loc[years].astype(float)
@@ -136,14 +160,14 @@ def trend_chart(years, totals):
 
 # ② 같은 해의 전년 대비 변화 ─────────────────────────────────────────
 
-def yoy_chart(points, totals):
+def yoy_chart(points, totals, total_name):
     fig = go.Figure()
     series = [
         (f"{GNI_NAME} 증가율", GNI_GROWTH.loc[points], GNI_COLOR, ""),
         (f"{MARKET_NAME} 증감률", (100 * MARKET.pct_change()).loc[points], MARKET_COLOR, "/"),
     ]
     if totals is not None:
-        series.append((f"{SELECTED_NAME} 증감률", (100 * totals.pct_change()).loc[points], SELECTED_COLOR, ""))
+        series.append((f"{total_name} 증감률", (100 * totals.pct_change()).loc[points], SELECTED_COLOR, ""))
 
     values = [0.0]
     for name, changes, color, pattern in series:
@@ -172,19 +196,19 @@ def yoy_result(points, totals):
     return brand_growth, income_up, both_up, against
 
 
-def yoy_summary(points, totals):
+def yoy_summary(points, totals, noun="고급 수입차"):
     """제목 아래 결과 문장: (한 줄 결론, 근거 문장)을 돌려줘요. 화면의 막대 수치만으로 설명할 수 있어요."""
     if totals is None or not points:
         return None, None
     brand_growth, income_up, both_up, against = yoy_result(points, totals)
     if not income_up:
         return "선택 기간에는 1인당 실질 GNI가 늘어난 해가 없어요.", None
-    headline = f"소득이 늘어난 {len(income_up)}개 해 중 {len(both_up)}개 해에 고급 수입차 등록도 늘었어요."
+    headline = f"소득이 늘어난 {len(income_up)}개 해 중 {len(both_up)}개 해에 {noun} 등록도 늘었어요."
     details = []
     if both_up:
         details.append(f"함께 늘어난 해: {', '.join(f'{y}년' for y in both_up)}.")
     for year in against:
-        details.append(f"{year}년은 소득이 {pct(GNI_GROWTH.at[year])} 늘었지만 고급 수입차 등록은 "
+        details.append(f"{year}년은 소득이 {pct(GNI_GROWTH.at[year])} 늘었지만 {noun} 등록은 "
                        f"{pct(brand_growth.at[year])}, 전국 신규등록은 {pct(100 * MARKET.pct_change().at[year])}였어요.")
     return headline, " ".join(details) or None
 
@@ -220,9 +244,11 @@ def segment_change_chart(comparable, start, end):
             text=f"<b>{pct(change)}</b><br>{signed_count(row[2] - row[1])}", showarrow=False,
             align="right" if change >= 0 else "left", font=dict(size=12, color=INK),
         )
+    # 0 양쪽에 막대 반대편 수치가 들어갈 자리를 남기되, 한쪽으로만 큰 변화(전기차 등)는 그쪽으로 넓혀요.
     reach = max(abs(change) for change in changes)
+    room = 0.3 * reach if reach > 100 and max(changes) > 3 * max(-min(changes), 0) else reach * 1.15
     fig.update_xaxes(title=f"{start}년 대비 {end}년 신규등록 변화율", ticksuffix="%",
-                     range=[-reach * 1.15, reach * 1.15], zeroline=True, zerolinewidth=2)
+                     range=[min(min(changes) * 1.15, -room), max(max(changes) * 1.15, room)], zeroline=True, zerolinewidth=2)
     fig.update_yaxes(autorange="reversed", automargin=True, showgrid=False)
     return style(fig, 70 + 52 * len(rows), legend=False)
 
@@ -312,7 +338,7 @@ def ranking_chart(shown, order, compare, x_max, highlight=None):
             )
         missing = shown[shown["신규등록대수"].isna()]
         for brand, year in missing[["브랜드", "연도"]].itertuples(index=False, name=None):
-            status = "미출시" if (brand, year) == ("폴스타", 2021) else "미확인"
+            status = status_label(brand, year)
             fig.add_annotation(x=0, y=brand, text=f"’{year % 100} {status}", showarrow=False,
                                xanchor="left", font=dict(size=11, color=MUTED), yshift=(len(BRAND_YEARS) // 2 - BRAND_YEARS.index(year)) * 14)
         for year in BRAND_YEARS:
@@ -361,7 +387,8 @@ def share_chart(filtered):
             customdata=[int(value) if pd.notna(value) else None for value in totals[group]],
             hovertemplate="%{y} · " + group + "<br>%{x:.1f}% · %{customdata:,}대<extra></extra>",
         )
-    # 작은 조각은 막대 오른쪽에 수치로 적어 줘요.
+    # 작은 조각은 막대 오른쪽에 수치로 적어 줘요. 줄 수가 많으면 차트를 키워 연도끼리 겹치지 않게 해요.
+    lines = 1 + max(sum(0 < value < 20 for value in row) for _, row in shares.iterrows())
     for year_label, (_, row) in zip(years, shares.iterrows()):
         small = [f"{group} {value:.1f}%" for group, value in row.items() if 0 < value < 20]
         total = annual_totals.at[int(year_label[:4])]
@@ -372,7 +399,7 @@ def share_chart(filtered):
     fig.update_layout(barmode="stack", bargap=0.35)
     fig.update_xaxes(range=[0, 100], ticksuffix="%", title="세그먼트 비중", fixedrange=True)
     fig.update_yaxes(autorange="reversed", showgrid=False)
-    fig = style(fig, 340)
+    fig = style(fig, 340 if lines <= 3 else 110 + len(years) * (17 * lines + 22))
     fig.update_layout(margin=dict(r=150), legend=dict(traceorder="normal"))
     return fig
 
@@ -383,6 +410,7 @@ SEGMENT_SHADES = {
     "프리미엄": ["#163E73", "#3A78C2", "#7AA7DE", "#0A2342", "#5584C4"],
     "럭셔리": ["#8A4510", "#E07B28", "#5C2D08", "#F0A766"],
     "플래그십·슈퍼카": ["#432778", "#8E68D4", "#2A1650", "#B9A1E6"],
+    "전기차": ["#8A1F5E", "#D86AAE", "#C2418F"],
 }
 TREND_SYMBOLS = ["circle", "square", "diamond", "triangle-up", "triangle-down", "star", "hexagon", "x"]
 TREND_HEIGHT, TREND_MARGIN = 440, dict(l=8, r=118, t=16, b=36)
@@ -452,9 +480,9 @@ def brand_trend_chart(rows, styles, log_scale):
             customdata=[tuple(None if pd.isna(value) else value for value in row)
                         for row in brand_rows[BRAND_HOVER_COLUMNS].itertuples(index=False, name=None)],
             hovertemplate=[
-                BRAND_HOVER.replace("<extra>", "<br>2022년 국내 출시<extra>") if year == 2022 else BRAND_HOVER
+                BRAND_HOVER.replace("<extra>", f"<br>{year}년 국내 출시<extra>") if year == LAUNCH[brand] else BRAND_HOVER
                 for year in brand_rows["연도"]
-            ] if brand == "폴스타" else BRAND_HOVER,
+            ] if brand in LAUNCH else BRAND_HOVER,
         )
         last = brand_rows.dropna(subset=["신규등록대수"]).iloc[-1]
         labels.append((brand, int(last["연도"]), to_fraction(float(last["신규등록대수"])), color))
@@ -541,8 +569,9 @@ def show_brand_explorer(groups, brand_filter, picked):
         show_all = toggle_col.toggle("전체 브랜드 보기", help="끄면 상위 10개만 보여 줘요.")
         compare = year == compare_label
         period = filtered if compare else filtered[filtered["연도"].eq(year)]
-        if year == 2021 and "폴스타" in brand_filter:
-            st.caption("폴스타 2021년 · 미출시 (2022년 국내 출시)")
+        unlaunched = [brand for brand in brand_filter if not compare and status_label(brand, year) == "미출시"]
+        if unlaunched:
+            st.caption(" · ".join(f"{brand} {year}년 미출시 ({LAUNCH[brand]}년 국내 출시)" for brand in unlaunched))
         available = period.dropna(subset=["신규등록대수"])
         if available.empty:
             st.info("선택한 조건에서 확인된 등록대수가 없어요.")
@@ -566,10 +595,12 @@ def show_brand_explorer(groups, brand_filter, picked):
                    + (f" · {highlight}년 강조: 빨간 테두리 = 전년보다 감소" if highlight else "")
                    if compare else f"{year}년") + f" · 브랜드 {scope} · KAIDA 수입 승용차")
             missing = shown.loc[shown["신규등록대수"].isna(), ["브랜드", "연도"]]
-            not_launched = missing["브랜드"].eq("폴스타") & missing["연도"].eq(2021)
-            if not_launched.any():
-                st.caption("폴스타 2021년 · 미출시 (2022년 국내 출시)")
-                missing = missing.loc[~not_launched]
+            not_launched = [status_label(brand, y) == "미출시" for brand, y in missing.itertuples(index=False, name=None)]
+            if any(not_launched):
+                launched = sorted({brand for brand, flag in zip(missing["브랜드"], not_launched) if flag},
+                                  key=lambda brand: LAUNCH[brand])
+                st.caption("미출시(빈 칸) · " + ", ".join(f"{brand} {LAUNCH[brand]}년 국내 출시" for brand in launched))
+                missing = missing.loc[[not flag for flag in not_launched]]
             if not missing.empty:
                 st.caption("등록대수 미확인(빈 칸) · " + ", ".join(
                     f"{brand} {missing_year}년" for brand, missing_year in missing.itertuples(index=False, name=None)))
@@ -593,7 +624,8 @@ def sidebar_filters():
         st.caption("선택 즉시 적용돼요. 기간은 차트 ①②③에, 세그먼트·브랜드는 상단 지표와 차트 ①–④에 적용돼요.")
         start, end = st.select_slider("비교 기간 (①②③)", options=YEARS, value=(YEARS[0], YEARS[-1]),
                                       format_func=lambda year: f"{year}년", key="filter_period")
-        groups = st.multiselect("세그먼트 (①–④)", list(GROUPS), default=list(GROUPS), key="filter_groups")
+        groups = st.multiselect("세그먼트 (①–④)", list(GROUPS), default=LUXURY_GROUPS, key="filter_groups",
+                                help="기본은 고급 수입차 세 세그먼트예요. 전기차를 고르면 테슬라·폴스타·BYD를 함께 볼 수 있어요.")
         options = [brand for group in groups for brand in GROUPS[group]]
         # 세그먼트를 바꿔 목록에서 빠진 브랜드만 지우고, 여전히 고를 수 있는 브랜드는 그대로 둬요.
         # 값을 바꿀 필요가 있을 때만 써야, 막 고른 선택을 서버 값이 덮어쓰지 않아요.
@@ -608,7 +640,12 @@ def sidebar_filters():
 
 def filter_summary(start, end, groups, picked):
     period = f"{start}–{end}년" if start != end else f"{start}년"
-    segments = "전체 세그먼트" if len(groups) == len(GROUPS) else (", ".join(groups) or "세그먼트 없음")
+    if set(groups) == set(LUXURY_GROUPS):
+        segments = "고급 수입차 3개 세그먼트"
+    elif len(groups) == len(GROUPS):
+        segments = "전체 세그먼트(전기차 포함)"
+    else:
+        segments = ", ".join(groups) or "세그먼트 없음"
     if not picked:
         brands = "전체 브랜드"
     elif len(picked) <= 3:
@@ -638,6 +675,11 @@ hr {{ margin: 1.6rem 0 1rem !important; border-color: {LINE} !important; }}
           padding: .7rem 1rem; margin-bottom: .9rem; }}
 .result strong {{ display: block; font-size: 1.08rem; color: {INK}; }}
 .result span {{ display: block; margin-top: .2rem; color: {MUTED}; font-size: .9rem; }}
+.ev-note {{ background: #FFFFFF; border: 1px solid {LINE}; border-left: 4px solid #C2418F; border-radius: 10px;
+  padding: .7rem 1rem; margin: .2rem 0 .6rem; word-break: keep-all; }}
+.ev-note strong {{ display: block; font-size: .98rem; color: {INK}; }}
+.ev-note span {{ display: block; margin-top: .2rem; color: {MUTED}; font-size: .9rem; line-height: 1.55; }}
+.ev-note b {{ color: {INK}; }}
 .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin-bottom: .2rem; }}
 .kpi {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 10px; padding: .75rem 1rem;
        display: flex; flex-direction: column; gap: .15rem; }}
@@ -916,6 +958,26 @@ def footnote(text):
     st.markdown(f"<p class='footnote'>주: {text}</p>", unsafe_allow_html=True)
 
 
+def ev_comment(start, end):
+    """전기차를 고르면 카드 아래에 고급 수입차와 견준 짧은 해설을 붙여요(기간 필터를 따라 바뀌어요)."""
+    if start == end:
+        return
+    luxury = [brand for group in LUXURY_GROUPS for brand in GROUPS[group] if COUNTS[brand].notna().all()]
+    lux_before, lux_after = (float(COUNTS.loc[year, luxury].sum()) for year in (start, end))
+    tesla_before, tesla_after = (int(COUNTS.at[year, "테슬라"]) for year in (start, end))
+    gni_change = 100 * (GNI.at[end] / GNI.at[start] - 1)
+    tesla_change, lux_change = 100 * (tesla_after / tesla_before - 1), 100 * (lux_after / lux_before - 1)
+    contrast = "와 달리" if (tesla_change > 0) != (lux_change > 0) else "보다"
+    line = (f"테슬라는 {start}년 {tesla_before:,}대 → {end}년 {tesla_after:,}대(<b>{pct(tesla_change)}</b>)로, "
+            f"같은 기간 고급 수입차 {len(luxury)}개 브랜드({pct(lux_change)}){contrast} 크게 늘었어요(소득 {pct(gni_change)}). "
+            "전기차는 신차 출시·가격 인하·보조금 영향이 커서, 소득과 같이 늘었다고 바로 해석하기는 어려워요.")
+    extras = [f"{brand} {int(COUNTS.at[end, brand]):,}대" for brand in ("BYD", "폴스타") if pd.notna(COUNTS.at[end, brand])]
+    if extras:
+        line += f" {end}년 {', '.join(extras)} · 전기차 중 합계에는 5년치가 있는 테슬라만 들어가요."
+    st.markdown(f"<div class='ev-note'><strong>전기차 따로 보기</strong><span>{line}</span></div>",
+                unsafe_allow_html=True)
+
+
 def main():
     st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
                        initial_sidebar_state="collapsed")
@@ -940,9 +1002,13 @@ def main():
     excluded = [brand for brand in COUNTS.columns if brand in brands and brand not in comparable]
     totals = selected[comparable].sum(axis=1).astype(float) if comparable else None
     brand_scope = f"5년치가 모두 확인된 {len(comparable)}개 브랜드 합계" + (f"(제외: {', '.join(excluded)})" if excluded else "")
+    noun = scope_noun(groups)
+    total_name = "고급 수입 브랜드 합계" if noun == "고급 수입차" else f"{noun} 합계"
+    if len(comparable) == 1:
+        total_name = f"{noun} 합계({comparable[0]})"
 
     # 결과 문장: 기존 계산(yoy_result)을 그대로 써서 필터에 맞춰 바뀌어요.
-    headline, details = yoy_summary(points, totals)
+    headline, details = yoy_summary(points, totals, noun)
     if headline:
         st.markdown(f"<div class='result'><strong>{headline}</strong>"
                     + (f"<span>{details}</span>" if details else "") + "</div>", unsafe_allow_html=True)
@@ -954,23 +1020,25 @@ def main():
     ]
     if totals is not None:
         scope = f"{end}년 · {len(comparable)}개 브랜드 합계" + (f" (제외 {len(excluded)}개)" if excluded else "")
-        cards.append(kpi_card("고급 수입차 등록", scope, f"{int(totals.at[end]):,}", "대", totals, start, end))
+        cards.append(kpi_card(f"{noun} 등록", scope, f"{int(totals.at[end]):,}", "대", totals, start, end))
     else:
-        cards.append("<div class='kpi'><div class='kpi-label'>고급 수입차 등록</div>"
+        cards.append(f"<div class='kpi'><div class='kpi-label'>{noun} 등록</div>"
                      "<div class='kpi-scope'>5년치가 모두 확인된 브랜드 없음</div><div class='kpi-value'>미확인</div></div>")
     st.markdown(f"<div class='kpi-grid'>{''.join(cards)}</div>", unsafe_allow_html=True)
+    if "전기차" in groups:
+        ev_comment(start, end)
 
     section("① 소득과 신규등록 추이", f"선택 기간의 첫해({start}년) = 100 · 선 끝 숫자는 {end}년 지수")
-    show(trend_chart(years, totals), "imports_trend")
-    footnote(f"전국 = 승용·승합·화물·특수차 전체 신규등록 · 고급 수입 = {brand_scope}")
+    show(trend_chart(years, totals, total_name), "imports_trend")
+    footnote(f"전국 = 승용·승합·화물·특수차 전체 신규등록 · {noun} = {brand_scope}")
 
     section("② 연도별 전년 대비 변화",
             f"{points[0]}–{end}년 각 해의 전년 대비 변화율(%) · 비교 연도 {len(points)}개" if points else None)
     if not points:
         st.info("비교 기간을 2개 연도 이상으로 넓히면 전년 대비 변화를 볼 수 있어요.")
     else:
-        show(yoy_chart(points, totals), "imports_yoy")
-        footnote(f"고급 수입 = {brand_scope}")
+        show(yoy_chart(points, totals, total_name), "imports_yoy")
+        footnote(f"{noun} = {brand_scope}")
 
     section(f"③ 세그먼트별 등록 변화 ({start}→{end}년)",
             f"{start}년 대비 {end}년 변화율, 괄호는 대수 · 빗금 막대는 세그먼트 전체")
@@ -987,7 +1055,9 @@ def main():
     section("출처와 집계 기준")
     st.caption("브랜드 수치는 KAIDA 회원사 수입 승용차, 전국 수치는 국토교통부 전 차종 신규등록이에요. "
                "세그먼트 분류는 이 프로젝트의 기준이고, 2025년 국민총소득은 잠정치예요. "
-               "고급 수입차 합계와 ①–③은 2021–2025년 5년치가 모두 확인된 브랜드만 집계해요.")
+               "고급 수입차 합계와 ①–③은 2021–2025년 5년치가 모두 확인된 브랜드만 집계해요. "
+               "전기차(테슬라·폴스타·BYD)는 기본 합계에서 빼고, 세그먼트 필터에서 고를 때만 더해요. "
+               "테슬라 2021–2022년 값은 카이즈유 집계를 인용해 다른 해와 출처가 조금 달라요.")
     st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
     with st.expander("연도별 데이터 · 참고 통계"):
         table = selected.loc[years].T
@@ -999,7 +1069,7 @@ def main():
             market_growth = (100 * MARKET.pct_change()).loc[points]
             income = GNI_GROWTH.loc[points]
             st.caption(
-                f"참고 · 소득 증가율과 등록 증감률의 피어슨 상관계수: 고급 수입 r = {income.corr(brand_growth):+.2f}, "
+                f"참고 · 소득 증가율과 등록 증감률의 피어슨 상관계수: {noun} r = {income.corr(brand_growth):+.2f}, "
                 f"전국 r = {income.corr(market_growth):+.2f}. 관측 연도가 {len(points)}개뿐이라 결론으로 쓰기 어려워요."
             )
 
