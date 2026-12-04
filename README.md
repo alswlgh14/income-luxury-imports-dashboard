@@ -7,7 +7,7 @@
 - 앱: https://income-luxury-imports.streamlit.app
 - 페이지(사이드바 맨 위 메뉴)
   - **기존 대시보드**: 처음 화면
-  - **소득과 수입차 (2000–2025)**: 소득이 늘면 수입차도 늘까?
+  - **기존 대시보드 개선본** (`/income`): 소득이 늘면 수입차도 늘까? 수입 승용차 전체 · 2000–2025년
   - **전기차 대시보드**: 수입 BEV 신규등록
 - 데이터: `data/ev_registrations.csv`, `data/income_imports_annual.csv` · 출처·분류 기준·검증은 [`data/EV_DATA.md`](data/EV_DATA.md)
 - 출처: KAIDA(한국수입자동차협회), 국가지표체계, 국토교통부·국회예산정책처

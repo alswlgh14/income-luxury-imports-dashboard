@@ -1164,7 +1164,7 @@ def main():
     # 사이드바 맨 위 메뉴로 두 페이지를 오가요. 기본(첫 접속)은 기존 대시보드예요.
     page = st.navigation([
         st.Page(legacy_page, title="기존 대시보드", icon=":material/bar_chart:", default=True),
-        st.Page(income_dashboard_page, title="소득과 수입차 (2000–2025)", icon=":material/query_stats:",
+        st.Page(income_dashboard_page, title="기존 대시보드 개선본", icon=":material/query_stats:",
                 url_path="income"),
         st.Page(ev_dashboard_page, title="전기차 대시보드", icon=":material/electric_car:", url_path="ev"),
     ], position="sidebar")
