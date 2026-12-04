@@ -96,12 +96,15 @@ def ev_sorted_bars(full, style):
                 customdata=points["연도"],
                 hovertemplate="%{customdata}년<br>수입 전기차 %{y:+.1f}%<extra></extra>")
     fig.add_hline(y=0, line=dict(color="#A9B4C2", width=1))
-    fig.add_annotation(xref="paper", yref="paper", x=1, y=-0.2, showarrow=False, xanchor="right",
+    fig.add_annotation(xref="paper", yref="paper", x=1, y=1.1, showarrow=False, xanchor="right",
                        text="소득 증가율 낮음 → 높음", font=dict(size=12, color="#6B7A90"))
     fig.update_xaxes(title=None)
-    fig.update_yaxes(title="수입 승용차 신규등록 전년 대비(%)", ticksuffix="%", zeroline=False)
+    low = min(points["내연증가율"].min(), points["전기증가율"].min())
+    high = max(points["내연증가율"].max(), points["전기증가율"].max())
+    fig.update_yaxes(title="수입 승용차 신규등록 전년 대비(%)", ticksuffix="%", zeroline=False,
+                     range=[min(low, 0) - 15, high + 12])
     fig = style(fig, 440)
-    fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.08, margin=dict(b=80), uniformtext_minsize=10)
+    fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.08, uniformtext_minsize=10)
     fig.update_traces(cliponaxis=False)
     return fig
 
