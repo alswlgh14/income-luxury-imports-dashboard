@@ -82,23 +82,28 @@ def fuel_share(fuel, style):
     return style(fig, 380)
 
 
-def ev_scatter(full, style):
-    """④ 소득 증가율 vs 전기차 등록 증가율(테슬라 포함)."""
-    points = full.dropna(subset=["전기증가율", "GNI증가율"])
+def ev_sorted_bars(full, style):
+    """④ 소득 증가율이 낮은 해 → 높은 해 순으로 놓고, 그 해 전기차·내연기관 증가율을 막대로 보여 줌."""
+    points = full.dropna(subset=["전기증가율", "GNI증가율"]).sort_values("GNI증가율")
+    labels = [f"’{str(y)[2:]}<br>소득 {g:+.1f}%".replace("-", "−") for y, g in zip(points["연도"], points["GNI증가율"])]
     fig = go.Figure()
-    fig.add_scatter(x=points["GNI증가율"], y=points["전기증가율"], mode="markers+text", name="전기차(테슬라 포함)",
-                    text=[f"’{str(year)[2:]}" for year in points["연도"]], textposition="top center",
-                    marker=dict(size=13, color=FUEL_COLORS["전기"]), customdata=points["연도"],
-                    hovertemplate="%{customdata}년<br>소득 %{x:+.1f}%<br>수입 전기차 %{y:+.1f}%<extra></extra>")
-    fig.add_scatter(x=points["GNI증가율"], y=points["내연증가율"], mode="markers+text", name="내연기관(가솔린+디젤)",
-                    text=[f"’{str(year)[2:]}" for year in points["연도"]], textposition="bottom center",
-                    marker=dict(size=11, color="#6B7A90", symbol="square"), customdata=points["연도"],
-                    hovertemplate="%{customdata}년<br>소득 %{x:+.1f}%<br>수입 내연기관 %{y:+.1f}%<extra></extra>")
+    fig.add_bar(x=labels, y=points["내연증가율"], name="내연기관(가솔린+디젤)", marker_color="#CBD3DD",
+                text=[f"{v:+.0f}%".replace("-", "−") for v in points["내연증가율"]], textposition="outside",
+                textfont=dict(color="#8A96A6"), customdata=points["연도"],
+                hovertemplate="%{customdata}년<br>수입 내연기관 %{y:+.1f}%<extra></extra>")
+    fig.add_bar(x=labels, y=points["전기증가율"], name="전기차(테슬라 포함)", marker_color=FUEL_COLORS["전기"],
+                text=[f"{v:+.0f}%" for v in points["전기증가율"]], textposition="outside",
+                customdata=points["연도"],
+                hovertemplate="%{customdata}년<br>수입 전기차 %{y:+.1f}%<extra></extra>")
     fig.add_hline(y=0, line=dict(color="#A9B4C2", width=1))
-    fig.add_vline(x=0, line=dict(color="#A9B4C2", width=1))
-    fig.update_xaxes(title="1인당 실질 국민총소득 전년 대비 증가율(%)", ticksuffix="%", zeroline=False)
+    fig.add_annotation(xref="paper", yref="paper", x=1, y=-0.2, showarrow=False, xanchor="right",
+                       text="소득 증가율 낮음 → 높음", font=dict(size=12, color="#6B7A90"))
+    fig.update_xaxes(title=None)
     fig.update_yaxes(title="수입 승용차 신규등록 전년 대비(%)", ticksuffix="%", zeroline=False)
-    return style(fig, 440)
+    fig = style(fig, 440)
+    fig.update_layout(barmode="group", bargap=0.3, bargroupgap=0.08, margin=dict(b=80), uniformtext_minsize=10)
+    fig.update_traces(cliponaxis=False)
+    return fig
 
 
 def corr_text(frame):
@@ -270,14 +275,14 @@ def render(h):
     points_ev = full.dropna(subset=["전기증가율", "GNI증가율"])
     r_ev = points_ev["GNI증가율"].corr(points_ev["전기증가율"])
     h["section"]("④ 소득과 전기차 등록",
-                 f"{points_ev['연도'].min()}–{points_ev['연도'].max()}년 · 점 하나 = 한 해 · 전기차는 테슬라 포함")
+                 f"{points_ev['연도'].min()}–{points_ev['연도'].max()}년 · 왼쪽부터 소득 증가율이 낮은 해 순 · 소득과 관계가 있다면 오른쪽으로 갈수록 막대가 높아져야 함 · 전기차는 테슬라 포함")
     st.markdown(
         f"<div class='result'><strong>소득 증가율과 수입 전기차 증가율의 상관계수는 r = {r_ev:+.2f}로, 관계가 보이지 않아요."
         .replace("-", "−") +
         "</strong><span>소득이 줄어든 2022년(−0.3%)에도 전기차는 56% 늘었고, 소득 증가가 가장 컸던 2024년(+4.3%)엔 15%로 "
         "오히려 작게 늘었어요(가장 작았던 해는 2023년 14%). 점이 5개뿐이라 통계적으로 판단하기엔 이르고, 전기차는 신차·가격 인하·보조금 같은 "
         "전기차만의 사정에 더 크게 움직여요.</span></div>", unsafe_allow_html=True)
-    h["show"](ev_scatter(full, h["style"]), "inc_ev_scatter")
+    h["show"](ev_sorted_bars(full, h["style"]), "inc_ev_bars")
     h["footnote"]("연간 소득은 해마다 값이 하나라 비교할 수 있는 해가 적어요. 지역별 소득과 지역별 전기차 등록을 비교하면 "
                   "관측치를 늘릴 수 있어요.")
 
