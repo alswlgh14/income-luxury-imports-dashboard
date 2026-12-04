@@ -1141,6 +1141,9 @@ def legacy_page():
 def ev_dashboard_page():
     """전기차 대시보드: 수입 BEV 신규등록(ev_page.py). 카드·차트 모양은 기존 대시보드 함수를 그대로 써요."""
     st.html(PAGE_CSS)
+    # 카드 숫자 슬롯 릴은 페이지를 옮겨도 스크립트가 남아 있어서, 릴 스타일도 같이 넣어야 소수점 띠가 안 보여요.
+    st.html(REVEAL_CSS)
+    install_reveal()
     ev_page.render({"style": style, "show": show, "section": section, "footnote": footnote,
                     "slot_number": slot_number, "pct": pct})
 
@@ -1148,6 +1151,9 @@ def ev_dashboard_page():
 def income_dashboard_page():
     """핵심 질문: 소득이 늘면 수입차 등록도 늘까?(2000~2025년, income_page.py)"""
     st.html(PAGE_CSS)
+    # 카드 숫자 슬롯 릴은 페이지를 옮겨도 스크립트가 남아 있어서, 릴 스타일도 같이 넣어야 소수점 띠가 안 보여요.
+    st.html(REVEAL_CSS)
+    install_reveal()
     income_page.render({"style": style, "show": show, "section": section, "footnote": footnote,
                         "slot_number": slot_number, "pct": pct})
 
