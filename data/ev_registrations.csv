@@ -295,8 +295,901 @@
 2025-01,2025-11,1~11월 누적,테슬라,Tesla,전기차 전용 브랜드,(브랜드 BEV 합계),BEV,55594,확인,파이낸셜뉴스 2025-12-11 ‘국내 수입 전기차 판매량 추이’ 표(KAIDA 인용),https://www.fnnews.com/news/202512111438421876
 2025-01,2025-11,1~11월 누적,폴스타,Polestar,전기차 전용 브랜드,(브랜드 BEV 합계),BEV,2884,확인,파이낸셜뉴스 2025-12-11 ‘국내 수입 전기차 판매량 추이’ 표(KAIDA 인용),https://www.fnnews.com/news/202512111438421876
 2025-01,2025-11,1~11월 누적,BYD,BYD,전기차 전용 브랜드,(브랜드 BEV 합계),BEV,4955,확인,파이낸셜뉴스 2025-12-11 ‘국내 수입 전기차 판매량 추이’ 표(KAIDA 인용),https://www.fnnews.com/news/202512111438421876
-2025-01,2025-12,연간,BYD,BYD,전기차 전용 브랜드,아토 3,BEV,3076,확인,오토뷰(다음 게재) 2025년 수입차 결산(KAIDA 모델별 수치 인용),https://v.daum.net/v/06hHM4Kp0t
-2025-01,2025-12,연간,BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,2662,확인,오토뷰(다음 게재) 2025년 수입차 결산(KAIDA 모델별 수치 인용),https://v.daum.net/v/06hHM4Kp0t
-2025-01,2025-12,연간,BYD,BYD,전기차 전용 브랜드,모델 미확인(브랜드 합계 − 확인 모델),BEV,369,계산값,"KAIDA 통계센터 승용 신규등록(브랜드 월별요약, 공개)",https://www.kaida.co.kr/ko/statistics/NewRegistList.do
-2025-01,2025-12,연간,폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,2611,확인,오토뷰(다음 게재) 2025년 수입차 결산(KAIDA 모델별 수치 인용),https://v.daum.net/v/06hHM4Kp0t
-2025-01,2025-12,연간,폴스타,Polestar,전기차 전용 브랜드,모델 미확인(브랜드 합계 − 확인 모델),BEV,346,계산값,"KAIDA 통계센터 승용 신규등록(브랜드 월별요약, 공개)",https://www.kaida.co.kr/ko/statistics/NewRegistList.do
+2024-01,2024-01,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,190,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,98,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,93,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,73,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,55,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,42,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,34,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,27,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,16,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-01,2024-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-01/rank
+2024-02,2024-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,206,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,137,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,125,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,87,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,83,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,80,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,78,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,77,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,30,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,23,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,11,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-02,2024-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-02/rank
+2024-03,2024-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,5934,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,396,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,238,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,219,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,195,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,164,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,111,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,104,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,67,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,65,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,56,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,55,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,44,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,32,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,28,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,24,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,19,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,18,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,16,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-03,2024-03,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-03/rank
+2024-04,2024-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1717,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,325,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,199,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,192,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,111,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,110,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,96,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,95,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,83,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,75,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,70,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,68,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,55,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,45,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,42,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,15,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-04,2024-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-04/rank
+2024-05,2024-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,3542,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,621,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,288,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,172,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,167,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,107,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,98,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,93,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,93,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,88,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,83,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,72,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,62,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,32,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,30,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,19,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,11,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-05,2024-05,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-05/rank
+2024-06,2024-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,3405,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1753,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,355,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,205,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,195,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,166,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,152,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,129,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,115,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,109,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,106,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,102,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,96,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,74,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,57,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,30,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,30,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,27,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-06,2024-06,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-06/rank
+2024-07,2024-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,1623,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1056,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,401,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,194,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,170,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,105,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,105,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,90,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,86,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,64,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,63,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,53,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,39,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,25,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-07,2024-07,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-07/rank
+2024-08,2024-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,1216,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,927,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,313,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,154,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,120,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,63,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,52,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,48,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,39,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,34,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,31,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,28,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,22,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,19,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-08,2024-08,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-08/rank
+2024-09,2024-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,797,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,535,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,338,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,167,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,138,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,115,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,56,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,51,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,35,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,34,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-09,2024-09,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-09/rank
+2024-10,2024-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,952,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,328,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,327,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,302,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,263,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,180,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,168,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,137,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,123,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,59,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,56,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,26,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,18,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,15,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-10,2024-10,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-10/rank
+2024-11,2024-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,3050,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,482,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,184,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,182,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,175,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,123,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,100,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,74,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),볼보,Volvo,기존 수입차 브랜드,EC40,BEV,67,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,64,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,62,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,54,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,50,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,41,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,31,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,27,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,26,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,11,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-11,2024-11,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-11/rank
+2024-12,2024-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,1047,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,320,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,260,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,183,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,98,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,78,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,76,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,64,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,37,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,36,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2024-12,2024-12,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2024-12/rank
+2025-01,2025-01,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,122,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,103,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,92,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,62,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,41,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,37,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,30,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,26,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,16,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-01,2025-01,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-01/rank
+2025-02,2025-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,2042,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,258,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,120,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,114,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,109,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,104,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,86,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,65,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,39,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,28,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,15,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-02,2025-02,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-02/rank
+2025-03,2025-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,2344,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,485,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,478,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,307,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,245,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,189,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,169,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,138,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,77,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,59,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,53,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,33,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,23,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,18,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,15,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-03,2025-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-03/rank
+2025-04,2025-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,806,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,638,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,543,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,179,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,156,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,149,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,137,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,116,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,114,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,114,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,92,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,77,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,72,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,50,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,25,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-04,2025-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-04/rank
+2025-05,2025-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,6238,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,513,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,332,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,303,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,292,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,163,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,149,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,139,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,124,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,88,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,47,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,46,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,45,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,24,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,16,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,11,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),아우디,Audi,기존 수입차 브랜드,e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-05,2025-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-05/rank
+2025-06,2025-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,6162,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,347,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,214,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,211,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,168,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,143,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,137,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,105,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,75,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,63,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,37,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,32,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,27,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,25,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,19,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-06,2025-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-06/rank
+2025-07,2025-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,6560,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,800,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,430,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,254,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,245,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,198,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,174,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,116,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,75,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,68,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,67,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,61,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,48,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,36,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,25,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,23,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,12,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-07,2025-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-07/rank
+2025-08,2025-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,6683,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1292,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,444,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,282,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,252,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,230,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,160,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,136,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,121,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,101,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,78,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,76,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,70,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,62,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,56,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,32,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,28,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,24,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 2,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-08,2025-08,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-08/rank
+2025-09,2025-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,8363,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,825,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,709,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,582,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,361,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,307,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,145,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,135,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,121,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,111,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,96,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,82,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,78,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,73,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,64,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,55,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,53,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,50,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),아우디,Audi,기존 수입차 브랜드,SQ6 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),볼보,Volvo,기존 수입차 브랜드,EX40,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-09,2025-09,월(모델),아우디,Audi,기존 수입차 브랜드,S6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-09/rank
+2025-10,2025-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,3715,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,637,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,513,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,286,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,264,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,233,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,171,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,82,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,81,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,68,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,66,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,63,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,56,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,51,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,48,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,47,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,27,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,25,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,19,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-10,2025-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-10/rank
+2025-11,2025-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,6181,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1413,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,680,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,444,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,371,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,298,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,117,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,88,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,78,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,51,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,41,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,40,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,37,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,36,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,33,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,12,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-11,2025-11,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-11/rank
+2025-12,2025-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,3479,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,641,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,459,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,350,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,320,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,313,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,303,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,138,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,125,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,84,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,83,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,73,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,67,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,63,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,52,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,38,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,37,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,22,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,22,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,18,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2025-12,2025-12,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2025-12/rank
+2026-01,2026-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,1561,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,656,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,634,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,218,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,210,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,173,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,140,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,93,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,66,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,51,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,51,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,41,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,39,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,37,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,27,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,22,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,12,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),아우디,Audi,기존 수입차 브랜드,RS e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),아우디,Audi,기존 수입차 브랜드,SQ8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-01,2026-01,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-01/rank
+2026-02,2026-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,7015,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,827,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,621,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,300,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,241,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,161,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,142,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,119,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,115,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,111,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,100,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,75,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,72,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,64,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,54,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,33,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,16,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,12,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-02,2026-02,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-02/rank
+2026-03,2026-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,6753,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,3702,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,807,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,684,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,652,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,462,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,458,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,355,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,340,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,293,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,220,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,174,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,150,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,84,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,63,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,31,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,13,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-03,2026-03,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-03/rank
+2026-04,2026-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,10089,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,2598,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,800,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,675,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,621,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,427,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,395,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,368,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,319,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,246,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,207,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,155,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,136,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,133,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,115,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,112,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,89,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,85,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,76,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,73,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,28,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,18,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,12,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-04,2026-04,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-04/rank
+2026-05,2026-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,8764,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1301,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,655,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,508,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,361,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,350,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,341,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,234,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,170,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,150,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,134,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,128,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,125,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,125,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,120,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,107,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,99,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,70,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,52,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,42,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-05,2026-05,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-05/rank
+2026-06,2026-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,9189,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,2828,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,1118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,1028,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,946,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,503,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,438,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,433,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,414,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,394,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,300,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,204,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,196,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,111,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,111,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,96,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,85,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,80,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,43,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,36,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,26,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),아우디,Audi,기존 수입차 브랜드,Q8 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-06,2026-06,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-06/rank
+2026-07,2026-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,8709,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,1532,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,1264,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,1060,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,333,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,266,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,248,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,247,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,164,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,141,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,140,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,134,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,132,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,97,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,73,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,71,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,67,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,62,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,60,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,52,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,22,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,16,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,11,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,10,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 S,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 X,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-07,2026-07,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-07/rank
+2026-08,2026-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,9646,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,1202,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,819,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,696,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,328,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,262,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,217,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,185,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,154,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,137,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,128,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,91,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),볼보,Volvo,기존 수입차 브랜드,EX90,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,74,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,68,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,68,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,45,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,35,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,33,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 3,BEV,28,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),아우디,Audi,기존 수입차 브랜드,Q4,BEV,22,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,20,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,19,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-08,2026-08,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-08/rank
+2026-09,2026-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,11429,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,1221,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,821,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,753,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,688,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,552,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),볼보,Volvo,기존 수입차 브랜드,EX90,BEV,273,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,227,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,218,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,198,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,146,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,141,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,130,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,102,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,86,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 3,BEV,81,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,74,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,66,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,55,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),지커,Zeekr,전기차 전용 브랜드,7X,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,47,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),볼보,Volvo,기존 수입차 브랜드,ES90,BEV,42,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,9,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,5,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),아우디,Audi,기존 수입차 브랜드,Q6 e-트론,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-09,2026-09,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-09/rank
+2026-10,2026-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 Y,BEV,5511,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,모델 3,BEV,3553,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BYD,BYD,전기차 전용 브랜드,돌핀,BEV,740,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),볼보,Volvo,기존 수입차 브랜드,EX30,BEV,461,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),볼보,Volvo,기존 수입차 브랜드,ES90,BEV,431,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BYD,BYD,전기차 전용 브랜드,씨라이언 7,BEV,304,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,i5,BEV,253,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX3,BEV,232,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX1,BEV,165,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),포르쉐,Porsche,기존 수입차 브랜드,타이칸,BEV,165,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 4,BEV,145,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),볼보,Volvo,기존 수입차 브랜드,EX90,BEV,133,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),지커,Zeekr,전기차 전용 브랜드,7X,BEV,129,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BYD,BYD,전기차 전용 브랜드,아토 3,BEV,118,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),테슬라,Tesla,전기차 전용 브랜드,사이버트럭,BEV,104,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),폴스타,Polestar,전기차 전용 브랜드,폴스타 3,BEV,99,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX,BEV,79,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,iX2,BEV,70,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BYD,BYD,전기차 전용 브랜드,씰,BEV,69,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS SUV,BEV,58,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,i4,BEV,49,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),BMW,BMW,기존 수입차 브랜드,i7,BEV,29,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQA,BEV,17,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE SUV,BEV,14,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQE,BEV,8,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),아우디,Audi,기존 수입차 브랜드,A6 e-트론,BEV,7,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,마이바흐 EQS,BEV,6,확인,DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQB,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),메르세데스-벤츠,Mercedes-Benz,기존 수입차 브랜드,EQS,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank
+2026-10,2026-10,월(모델),아우디,Audi,기존 수입차 브랜드,S e-트론 GT,BEV,,비공개(5대 미만),DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료),https://datafact.org/release/2026-10/rank

@@ -11,6 +11,7 @@ import streamlit.components.v1 as components
 # 같은 폴더의 ev_page.py를 실행 위치와 상관없이 불러와요.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ev_page  # noqa: E402
+import income_page  # noqa: E402
 
 YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
@@ -1138,12 +1139,21 @@ def ev_dashboard_page():
                     "slot_number": slot_number, "pct": pct})
 
 
+def income_dashboard_page():
+    """핵심 질문: 소득이 늘면 수입차 등록도 늘까?(2000~2025년, income_page.py)"""
+    st.html(PAGE_CSS)
+    income_page.render({"style": style, "show": show, "section": section, "footnote": footnote,
+                        "slot_number": slot_number, "pct": pct})
+
+
 def main():
     st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
                        initial_sidebar_state="collapsed")
     # 사이드바 맨 위 메뉴로 두 페이지를 오가요. 기본(첫 접속)은 기존 대시보드예요.
     page = st.navigation([
         st.Page(legacy_page, title="기존 대시보드", icon=":material/bar_chart:", default=True),
+        st.Page(income_dashboard_page, title="소득과 수입차 (2000–2025)", icon=":material/query_stats:",
+                url_path="income"),
         st.Page(ev_dashboard_page, title="전기차 대시보드", icon=":material/electric_car:", url_path="ev"),
     ], position="sidebar")
     page.run()

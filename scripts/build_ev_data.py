@@ -4,7 +4,11 @@
 - data/raw/kaida_brand_monthly_2021-01_2026-10.json
   KAIDA 통계센터 '승용 신규등록 > 브랜드 > 월별요약'(비회원 공개 화면)을 2021-01~2026-10 매월 조회해 그대로 옮긴 값.
   {"YYYY-M": {"hdr": "연도|월", "v": {브랜드: [해당 월, 1월~해당 월 누적]}}}
-- 아래 PRESS_* 상수: KAIDA 수치를 인용한 보도(출처 URL 포함). 공개 원자료에 없는 범위만 보충해요.
+- data/raw/datafact_import_rank_2024-01_2026-11.json
+  DataFact 월별 신규등록 순위(https://datafact.org/release/YYYY-MM/rank)의 '수입 브랜드'·'수입 모델' 표.
+  국토교통부·한국교통안전공단 등록 자료 기준, 새 승용·픽업, 병행수입 포함, 5대 미만 '비공개'.
+  같은 차의 연료·트림은 한 모델로 합쳐져 있어, 이름만으로 BEV가 확정되는 모델만 BEV로 써요(BEV_MODELS).
+- 아래 PRESS_* 상수: KAIDA 수치를 인용한 보도(출처 URL 포함). DataFact 값을 KAIDA와 대조하는 데 써요.
 
 규칙
 - 전기차 전용 브랜드(국내 판매 라인업 전부 BEV인 기간)만 브랜드 합계를 BEV로 써요.
@@ -24,7 +28,23 @@ KAIDA_PUBLIC = ("KAIDA 통계센터 승용 신규등록(브랜드 월별요약, 
                 "https://www.kaida.co.kr/ko/statistics/NewRegistList.do")
 FN_2025 = ("파이낸셜뉴스 2025-12-11 ‘국내 수입 전기차 판매량 추이’ 표(KAIDA 인용)",
            "https://www.fnnews.com/news/202512111438421876")
-DAUM_2025 = ("오토뷰(다음 게재) 2025년 수입차 결산(KAIDA 모델별 수치 인용)", "https://v.daum.net/v/06hHM4Kp0t")
+DF_RAW = ROOT / "data/raw/datafact_import_rank_2024-01_2026-11.json"
+DF_LAST = "2026-10"  # 2026-11은 모델 표가 아직 없어요
+# 이름만으로 BEV가 확정되는 모델. 연료가 섞인 이름(마칸, XC40, CLA, G클래스, GLC 등)과 PHEV(BYD 씨라이언 6)는 넣지 않아요.
+BEV_MODELS = {
+    "테슬라": ["모델 3", "모델 S", "모델 X", "모델 Y", "사이버트럭"],
+    "폴스타": ["폴스타 2", "폴스타 3", "폴스타 4"],
+    "BYD": ["돌핀", "씰", "씨라이언 7", "아토 3"],
+    "지커": ["7X"],
+    "BMW": ["i4", "i5", "i7", "iX", "iX1", "iX2", "iX3"],
+    "메르세데스-벤츠": ["EQA", "EQB", "EQE", "EQE SUV", "EQS", "EQS SUV", "마이바흐 EQS"],
+    "아우디": ["Q4", "Q6 e-트론", "SQ6 e-트론", "Q8 e-트론", "SQ8 e-트론", "A6 e-트론", "S6 e-트론",
+             "e-트론 GT", "S e-트론 GT", "RS e-트론 GT"],
+    "포르쉐": ["타이칸"],
+    "볼보": ["EX30", "EX40", "EC40", "EX90", "ES90"],
+}
+KR_TO_EN = {"테슬라": "Tesla", "폴스타": "Polestar", "BYD": "BYD", "지커": "Zeekr", "BMW": "BMW", "아우디": "Audi",
+            "포르쉐": "Porsche", "메르세데스-벤츠": "Mercedes-Benz", "볼보": "Volvo"}
 
 EV_ONLY = {"Tesla": "테슬라", "Polestar": "폴스타", "BYD": "BYD", "Zeekr": "지커"}
 LEGACY = {"BMW": "BMW", "Audi": "아우디", "Porsche": "포르쉐", "Mercedes-Benz": "메르세데스-벤츠", "Volvo": "볼보"}
@@ -38,8 +58,6 @@ PRESS_JAN_NOV = {
     2025: {"BMW": 5316, "Audi": 4352, "Porsche": 3116, "Mercedes-Benz": 1890, "Volvo": 1344,
            "Tesla": 55594, "Polestar": 2884, "BYD": 4955},
 }
-# 2025년 연간 모델별(보도에 나온 모델만). 나머지는 '모델 미확인'으로 브랜드 합계에서 뺀 값.
-PRESS_MODELS_2025 = {"BYD": {"아토 3": 3076, "씨라이언 7": 2662}, "Polestar": {"폴스타 4": 2611}}
 
 
 def num(text):
@@ -81,13 +99,23 @@ def main():
             group = "전기차 전용 브랜드" if en in EV_ONLY else "기존 수입차 브랜드"
             add(f"{year}-01", f"{year}-11", "1~11월 누적", en, group, "(브랜드 BEV 합계)", "BEV", value, "확인", FN_2025)
 
-    # 3) 2025년 연간 모델별(일부 모델만 공개) + 모델 미확인 나머지
-    for en, models in PRESS_MODELS_2025.items():
-        total = num(raw["2025-12"]["v"][en][1])
-        for model, value in models.items():
-            add("2025-01", "2025-12", "연간", en, "전기차 전용 브랜드", model, "BEV", value, "확인", DAUM_2025)
-        add("2025-01", "2025-12", "연간", en, "전기차 전용 브랜드", "모델 미확인(브랜드 합계 − 확인 모델)", "BEV",
-            total - sum(models.values()), "계산값", KAIDA_PUBLIC)
+    # 3) DataFact · 월별 · BEV 모델(등록 자료 기준, 병행수입 포함). '비공개'(5대 미만)는 빈 값.
+    df = json.loads(DF_RAW.read_text(encoding="utf-8"))
+    for ym in sorted(df):
+        if ym > DF_LAST or not df[ym]["models"]:
+            continue
+        source = ("DataFact 월별 신규등록 순위 · 수입 모델(국토교통부·한국교통안전공단 등록 자료)",
+                  f"https://datafact.org/release/{ym}/rank")
+        for model, brand, count, _ in df[ym]["models"]:
+            if model.endswith(" " + brand):  # '폴스타 4'처럼 모델명에 브랜드가 들어간 행
+                model = f"{brand} {model[:-len(brand) - 1]}"
+            if model not in BEV_MODELS.get(brand, []):
+                continue
+            en = KR_TO_EN[brand]
+            group = "전기차 전용 브랜드" if en in EV_ONLY else "기존 수입차 브랜드"
+            hidden = count == "비공개"
+            add(ym, ym, "월(모델)", en, group, model, "BEV", None if hidden else num(count),
+                "비공개(5대 미만)" if hidden else "확인", source)
 
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
