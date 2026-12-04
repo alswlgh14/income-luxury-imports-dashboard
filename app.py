@@ -1,10 +1,16 @@
 import hashlib
 import math
+import sys
+from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
+
+# 같은 폴더의 ev_page.py를 실행 위치와 상관없이 불러와요.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ev_page  # noqa: E402
 
 YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
@@ -1100,9 +1106,8 @@ def luxury_view(start, end, groups, options, picked):
             )
 
 
-def main():
-    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
-                       initial_sidebar_state="collapsed")
+def legacy_page():
+    """기존 대시보드: 국민소득과 고급 수입차(처음 접속하면 보이는 페이지)."""
     st.html(PAGE_CSS)
     st.html(REVEAL_CSS)
     install_reveal()
@@ -1124,5 +1129,24 @@ def main():
                "전기차(테슬라·BYD·폴스타)는 ‘전기차 비교’ 탭에서 따로 보여 주고, 고급 수입차 합계에는 넣지 않아요. "
                "테슬라 2021–2022년 값은 카이즈유 집계를 인용해 다른 해와 출처가 조금 달라요.")
     st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES.items()))
+
+
+def ev_dashboard_page():
+    """전기차 대시보드: 수입 BEV 신규등록(ev_page.py). 카드·차트 모양은 기존 대시보드 함수를 그대로 써요."""
+    st.html(PAGE_CSS)
+    ev_page.render({"style": style, "show": show, "section": section, "footnote": footnote,
+                    "slot_number": slot_number, "pct": pct})
+
+
+def main():
+    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
+                       initial_sidebar_state="collapsed")
+    # 사이드바 맨 위 메뉴로 두 페이지를 오가요. 기본(첫 접속)은 기존 대시보드예요.
+    page = st.navigation([
+        st.Page(legacy_page, title="기존 대시보드", icon=":material/bar_chart:", default=True),
+        st.Page(ev_dashboard_page, title="전기차 대시보드", icon=":material/electric_car:", url_path="ev"),
+    ], position="sidebar")
+    page.run()
+
 
 main()
