@@ -12,6 +12,9 @@ import plotly.graph_objects as go
 import streamlit as st
 
 DATA = Path(__file__).resolve().parent / "data" / "income_imports_annual.csv"
+FUEL = Path(__file__).resolve().parent / "data" / "imports_by_fuel.csv"
+FUEL_COLORS = {"가솔린": "#6B7A90", "디젤": "#A9B4C2", "하이브리드(PHEV 포함)": "#E0B25B", "전기": "#C2418F"}
+TESLA_SOURCE = ("테슬라 2020년(카이즈유) · 뉴데일리", "https://biz.newdaily.co.kr/site/data/html/2021/09/07/2021090700054.amp.html")
 EARLY, LATE = "확산기", "성숙기"
 SPLIT = 2016  # 수입차 점유율이 15%대에 올라선 뒤(2015년 15.5%)부터를 성숙기로 봐요
 PERIOD_COLORS = {EARLY: "#9DB7DC", LATE: "#0F8A7E"}
@@ -29,6 +32,72 @@ def load():
     data["수입점유율"] = 100 * data["수입승용차_등록"] / (data["수입승용차_등록"] + data["국산_내수"])
     data["구간"] = np.where(data["연도"] >= SPLIT, LATE, EARLY)
     return data
+
+
+def load_fuel(gni):
+    """수입 승용차 연료별 연간 등록(KAIDA). 테슬라는 2023년까지 협회 집계 밖이라 따로 더해요."""
+    fuel = pd.read_csv(FUEL, encoding="utf-8-sig")
+    fuel["하이브리드(PHEV 포함)"] = fuel["하이브리드"] + fuel["플러그인하이브리드"].fillna(0)
+    fuel["내연기관"] = fuel["가솔린"] + fuel["디젤"]
+    fuel["전기_테슬라포함"] = fuel["전기"] + fuel["테슬라_협회집계밖"].fillna(0)
+    full = fuel[fuel["연도"] <= gni["연도"].max()].copy()
+    full["전기증가율"] = 100 * full["전기_테슬라포함"].pct_change()
+    full["내연증가율"] = 100 * full["내연기관"].pct_change()
+    full = full.merge(gni[["연도", "GNI증가율"]], on="연도", how="left")
+    return fuel, full
+
+
+def fuel_lines(fuel, style):
+    """③ 내연기관(가솔린+디젤) vs 전기차 등록 대수."""
+    fig = go.Figure()
+    fig.add_scatter(x=fuel["기간"], y=fuel["내연기관"], name="내연기관(가솔린+디젤)", mode="lines+markers+text",
+                    line=dict(color="#6B7A90", width=3), marker=dict(size=8),
+                    text=[f"{value / 1000:.0f}천" for value in fuel["내연기관"]], textposition="top center",
+                    hovertemplate="%{x}<br>내연기관 %{y:,}대<extra></extra>")
+    fig.add_scatter(x=fuel["기간"], y=fuel["전기_테슬라포함"], name="전기(테슬라 포함)", mode="lines+markers+text",
+                    line=dict(color=FUEL_COLORS["전기"], width=3), marker=dict(size=8),
+                    text=[f"{value / 1000:.0f}천" for value in fuel["전기_테슬라포함"]], textposition="bottom center",
+                    hovertemplate="%{x}<br>전기(테슬라 포함) %{y:,}대<extra></extra>")
+    fig.add_scatter(x=fuel["기간"], y=fuel["전기"], name="전기(KAIDA 집계만)", mode="lines",
+                    line=dict(color=FUEL_COLORS["전기"], width=1.5, dash="dot"),
+                    hovertemplate="%{x}<br>전기(KAIDA 집계) %{y:,}대<extra></extra>")
+    fig.update_yaxes(title="수입 승용차 신규등록(대)", tickformat=",", rangemode="tozero")
+    fig.update_xaxes(type="category")
+    return style(fig, 400)
+
+
+def fuel_share(fuel, style):
+    """③ 연료별 비중(100% 누적). KAIDA 집계 기준."""
+    fig = go.Figure()
+    total = fuel[["가솔린", "디젤", "하이브리드(PHEV 포함)", "전기"]].sum(axis=1)
+    for name in ["가솔린", "디젤", "하이브리드(PHEV 포함)", "전기"]:
+        share = 100 * fuel[name] / total
+        fig.add_bar(x=fuel["기간"], y=share, name=name, marker_color=FUEL_COLORS[name],
+                    text=[f"{value:.0f}%" if value >= 4 else "" for value in share], textposition="inside",
+                    customdata=fuel[name], hovertemplate="%{x}<br>" + name + " %{customdata:,}대 (%{y:.1f}%)<extra></extra>")
+    fig.update_layout(barmode="stack", bargap=0.3, legend=dict(traceorder="normal"))
+    fig.update_yaxes(title="연료별 비중(%)", ticksuffix="%", range=[0, 100])
+    fig.update_xaxes(type="category")
+    return style(fig, 380)
+
+
+def ev_scatter(full, style):
+    """④ 소득 증가율 vs 전기차 등록 증가율(테슬라 포함)."""
+    points = full.dropna(subset=["전기증가율", "GNI증가율"])
+    fig = go.Figure()
+    fig.add_scatter(x=points["GNI증가율"], y=points["전기증가율"], mode="markers+text", name="전기차(테슬라 포함)",
+                    text=[f"’{str(year)[2:]}" for year in points["연도"]], textposition="top center",
+                    marker=dict(size=13, color=FUEL_COLORS["전기"]), customdata=points["연도"],
+                    hovertemplate="%{customdata}년<br>소득 %{x:+.1f}%<br>수입 전기차 %{y:+.1f}%<extra></extra>")
+    fig.add_scatter(x=points["GNI증가율"], y=points["내연증가율"], mode="markers+text", name="내연기관(가솔린+디젤)",
+                    text=[f"’{str(year)[2:]}" for year in points["연도"]], textposition="bottom center",
+                    marker=dict(size=11, color="#6B7A90", symbol="square"), customdata=points["연도"],
+                    hovertemplate="%{customdata}년<br>소득 %{x:+.1f}%<br>수입 내연기관 %{y:+.1f}%<extra></extra>")
+    fig.add_hline(y=0, line=dict(color="#A9B4C2", width=1))
+    fig.add_vline(x=0, line=dict(color="#A9B4C2", width=1))
+    fig.update_xaxes(title="1인당 실질 국민총소득 전년 대비 증가율(%)", ticksuffix="%", zeroline=False)
+    fig.update_yaxes(title="수입 승용차 신규등록 전년 대비(%)", ticksuffix="%", zeroline=False)
+    return style(fig, 440)
 
 
 def corr_text(frame):
@@ -154,6 +223,32 @@ def render(h):
     h["show"](long_run(data, start, end, h["style"]), "inc_long")
     h["footnote"]("두 값 모두 오른쪽으로 갈수록 커져서, 수준끼리 비교하면 관계가 실제보다 강해 보여요. 그래서 ①은 증가율끼리 비교해요.")
 
+    fuel, full = load_fuel(data)
+    first_f, last_f = fuel.iloc[0], fuel.iloc[-1]
+    h["section"]("③ 내연기관 대비 전기차 (수입 승용차)",
+                 f"{first_f['기간']}–{last_f['기간']} · KAIDA 연료별 · 2023년까지 협회 밖이던 테슬라를 더한 선(실선)과 협회 집계만(점선)")
+    h["show"](fuel_lines(fuel, h["style"]), "inc_fuel_lines")
+    h["show"](fuel_share(fuel, h["style"]), "inc_fuel_share")
+    h["footnote"](f"내연기관(가솔린+디젤)은 {first_f['내연기관']:,}대 → {last_f['내연기관']:,}대, "
+                  f"전기(테슬라 포함)는 {first_f['전기_테슬라포함']:,}대 → {last_f['전기_테슬라포함']:,}대. "
+                  "KAIDA ‘하이브리드’에는 마일드 하이브리드(엔진 중심)가 들어 있어, 가솔린·디젤 감소의 일부는 "
+                  "분류가 하이브리드로 옮겨 간 영향이에요(2025년 마일드 하이브리드 13만 6,839대). 2025년부터 PHEV는 하이브리드에 합쳐 발표돼요. "
+                  "비중 막대는 KAIDA 집계만이라 2023년까지 테슬라가 빠져 있어요.")
+
+    points_ev = full.dropna(subset=["전기증가율", "GNI증가율"])
+    r_ev = points_ev["GNI증가율"].corr(points_ev["전기증가율"])
+    h["section"]("④ 소득과 전기차 등록",
+                 f"{points_ev['연도'].min()}–{points_ev['연도'].max()}년 · 점 하나 = 한 해 · 전기차는 테슬라 포함")
+    st.markdown(
+        f"<div class='result'><strong>소득 증가율과 수입 전기차 증가율의 상관계수는 r = {r_ev:+.2f}로, 관계가 보이지 않아요."
+        .replace("-", "−") +
+        "</strong><span>소득이 줄어든 2022년(−0.3%)에도 전기차는 56% 늘었고, 소득 증가가 가장 컸던 2024년(+4.3%)엔 15%로 "
+        "오히려 작게 늘었어요(가장 작았던 해는 2023년 14%). 점이 5개뿐이라 통계적으로 판단하기엔 이르고, 전기차는 신차·가격 인하·보조금 같은 "
+        "전기차만의 사정에 더 크게 움직여요.</span></div>", unsafe_allow_html=True)
+    h["show"](ev_scatter(full, h["style"]), "inc_ev_scatter")
+    h["footnote"]("연간 소득은 해마다 값이 하나라 비교할 수 있는 해가 적어요. 지역별 소득과 지역별 전기차 등록을 비교하면 "
+                  "관측치를 늘릴 수 있어요.")
+
     h["section"]("읽을 때 주의할 점")
     st.markdown(
         "- **같이 오른다고 원인은 아니에요.** 2000년대 수입차 증가는 소득뿐 아니라 수입차가 처음 퍼지는 과정(점유율 0.4% → 15%)이 컸어요.\n"
@@ -163,7 +258,13 @@ def render(h):
         "- 2025년 소득은 잠정치예요.")
 
     h["section"]("출처")
-    st.markdown("\n".join(f"- [{label}]({url})" for label, url in SOURCES))
+    fuel_sources = dict(zip(fuel["출처"], fuel["출처_URL"]))
+    links = SOURCES + [(f"수입 승용차 연료별 · {label}", url) for label, url in fuel_sources.items()] + [TESLA_SOURCE,
+        ("테슬라 2021년(KAIDA·카이즈유) · 아주경제", "https://www.ajunews.com/view/20220119155528898"),
+        ("테슬라 2022년(협회 미집계 14,571대) · Korea JoongAng Daily", "https://v.daum.net/v/fIJ5bZdYPJ"),
+        ("테슬라 2023년(카이즈유) · 시사저널e", "https://www.sisajournal-e.com/news/articleView.html?idxno=424425"),
+        ("2025년 마일드 하이브리드 · 스타뉴스(KAIDA)", "https://www.starnewskorea.com/business-life/2026/03/26/2026032609463468472")]
+    st.markdown("\n".join(f"- [{label}]({url})" for label, url in links))
     with st.expander("연도별 데이터"):
         view = data.copy()
         view["수입증감률"] = view["수입증감률"].round(1)
