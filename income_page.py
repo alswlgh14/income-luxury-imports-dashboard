@@ -7,6 +7,7 @@
 from pathlib import Path
 
 import numpy as np
+from scipy import stats
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -217,6 +218,14 @@ def render(h):
                  f"점 하나 = 한 해({points['연도'].min()}–{points['연도'].max()}) · 오른쪽 위일수록 둘 다 늘어난 해 · 점선은 구간별 추세")
     h["show"](scatter(points, h["style"]), "inc_scatter")
 
+    def fit_text(sub):
+        """단순 선형회귀(최소제곱) 요약: 기울기·R²·p값."""
+        if len(sub) < 3:
+            return "점이 3개 미만이라 계산 안 함"
+        fit = stats.linregress(sub["GNI증가율"], sub["수입증감률"])
+        verdict = "유의함" if fit.pvalue < 0.05 else "유의하지 않음"
+        return (f"기울기 {fit.slope:+.1f} · R² {fit.rvalue ** 2:.2f} · p = {fit.pvalue:.3f} ({verdict})").replace("-", "−")
+
     def share(year):
         row = data.loc[data["연도"] == year, "수입점유율"]
         return f"{row.iloc[0]:.1f}%" if len(row) else "—"
@@ -233,12 +242,15 @@ def render(h):
 <span>수입차가 퍼져 나가던 시기<br>수입차 비중 {share(2000)} → {share(SPLIT - 1)}</span></div>
 <div class='def-card'><b>성숙기 {SPLIT}–{data['연도'].max()}년</b>
 <span>수입차 시장이 자리 잡은 시기<br>수입차 비중 {share(SPLIT)}–{share(data['연도'].max())} 유지 · 비중 15%를 넘은 다음 해부터</span></div>
-<div class='def-card'><b>상관계수 r</b>
-<span>구간별로 소득 증가율과 수입차 등록 증감률의 피어슨 상관계수<br>(확산기 {len(early)}개 해, 성숙기 {len(late)}개 해)
-· +1 같이 움직임, 0 관계 없음, − 반대로 움직임</span></div>
+<div class='def-card'><b>상관계수 r · 점선(단순 선형회귀)</b>
+<span>구간별로 소득 증가율(x)과 수입차 등록 증감률(y)의 피어슨 상관계수 · +1 같이 움직임, 0 관계 없음, − 반대로 움직임<br>
+확산기({len(early)}개 해): {fit_text(early)}<br>
+성숙기({len(late)}개 해): {fit_text(late)}<br>
+기울기 = 소득 증가율 1%p 차이당 등록 증감률 차이(%p) · p &lt; 0.05면 유의</span></div>
 </div>""", unsafe_allow_html=True)
     h["footnote"](f"한 해 = 점 하나라 관측치가 적음(구간당 {min(len(early), len(late))}~{max(len(early), len(late))}개) · "
-                  "상관이 있어도 소득이 원인이라는 뜻은 아님 · 전체 기간에서 경계를 2011년으로 옮겨도 뒤 구간 r = +0.14로 결론 같음")
+                  "상관이 있어도 소득이 원인이라는 뜻은 아님 · 확산기 결과는 2002년(소득 +8.1%, 등록 +108%)에 크게 기댐 "
+                  "(빼면 기울기 +3.7, p = 0.16) · 전체 기간에서 경계를 2011년으로 옮겨도 뒤 구간 r = +0.14로 결론 같음")
 
     h["section"]("② 장기 추이", f"{start}–{end}년 · 막대 = 수입 승용차 등록(색은 구간), 선 = 1인당 실질 GNI(오른쪽 축)")
     h["show"](long_run(data, start, end, h["style"]), "inc_long")
