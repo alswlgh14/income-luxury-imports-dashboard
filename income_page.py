@@ -243,8 +243,7 @@ def render(h):
 <div class='def-card'><b>성숙기 {SPLIT}–{data['연도'].max()}년</b>
 <span>수입차 시장이 자리 잡은 시기<br>수입차 비중 {share(SPLIT)}–{share(data['연도'].max())} 유지 · 비중 15%를 넘은 다음 해부터</span></div>
 <div class='def-card'><b>상관계수 r · 점선(단순 선형회귀)</b>
-<span>구간별로 소득 증가율(x)과 수입차 등록 증감률(y)의 피어슨 상관계수 · +1 같이 움직임, 0 관계 없음, − 반대로 움직임<br>
-확산기({len(early)}개 해): {fit_text(early)}<br>
+<span>확산기({len(early)}개 해): {fit_text(early)}<br>
 성숙기({len(late)}개 해): {fit_text(late)}<br>
 기울기 = 소득 증가율 1%p 차이당 등록 증감률 차이(%p) · p &lt; 0.05면 유의</span></div>
 </div>""", unsafe_allow_html=True)
