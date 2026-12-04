@@ -10,8 +10,14 @@ import streamlit.components.v1 as components
 
 # 같은 폴더의 ev_page.py를 실행 위치와 상관없이 불러와요.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import importlib  # noqa: E402
+
 import ev_page  # noqa: E402
 import income_page  # noqa: E402
+
+# 실행 중인 서버에서도 페이지 파일을 고치면 바로 반영되도록, 매 실행마다 다시 읽어요(파일이 작아 부담 없어요).
+ev_page = importlib.reload(ev_page)
+income_page = importlib.reload(income_page)
 
 YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
