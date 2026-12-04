@@ -216,8 +216,31 @@ def render(h):
     h["section"]("① 소득 증가율과 수입차 등록 증감률",
                  f"점 하나 = 한 해({points['연도'].min()}–{points['연도'].max()}) · 오른쪽 위일수록 둘 다 늘어난 해 · 점선은 구간별 추세")
     h["show"](scatter(points, h["style"]), "inc_scatter")
-    h["footnote"](f"r은 두 증가율의 피어슨 상관계수예요. 해마다 점이 하나라 관측치가 적고(구간당 10~15개), "
-                  "상관이 있어도 소득이 원인이라는 뜻은 아니에요.")
+
+    def share(year):
+        row = data.loc[data["연도"] == year, "수입점유율"]
+        return f"{row.iloc[0]:.1f}%" if len(row) else "—"
+
+    st.markdown(
+        """<style>
+.def-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: .4rem 0 .5rem; }
+.def-card { background: #FFFFFF; border: 1px solid #DCE3EC; border-radius: 10px; padding: .7rem .9rem; word-break: keep-all; }
+.def-card b { display: block; color: #1B2A41; font-size: .95rem; margin-bottom: .25rem; }
+.def-card span { color: #5B6B82; font-size: .86rem; line-height: 1.55; }
+@media (max-width: 900px) { .def-grid { grid-template-columns: 1fr; } }
+</style>""" + f"""<div class='def-grid'>
+<div class='def-card'><b>확산기 {data['연도'].min() + 1}–{SPLIT - 1}년</b>
+<span>수입차가 퍼져 나가던 시기. 승용 내수 중 수입차 비중이 {share(2000)}(2000년) → {share(SPLIT - 1)}({SPLIT - 1}년)로 빠르게 올랐고,
+등록은 2009년 한 해만 빼고 매년 늘었어요.</span></div>
+<div class='def-card'><b>성숙기 {SPLIT}–{data['연도'].max()}년</b>
+<span>시장이 자리 잡은 시기. 비중이 {share(SPLIT)}–{share(data['연도'].max())} 사이에 머물고, 등록은 해마다 늘었다 줄었다 해요.
+비중이 처음 15%를 넘은 다음 해({SPLIT}년)에 등록이 처음 줄어서, 그해부터로 나눴어요(이 대시보드의 기준).</span></div>
+<div class='def-card'><b>상관계수 r 구하는 법</b>
+<span>① 해마다 전년 대비 증가율을 두 개 구해요: 1인당 실질 GNI 증가율(가로), 수입 승용차 등록 증감률(세로).<br>② 구간별로 그 해들의 두 증가율 사이 피어슨 상관계수를 계산해요(확산기 {len(early)}개 해, 성숙기 {len(late)}개 해).<br>+1에 가까우면 같이 움직이고, 0이면 관계 없음, −면 반대로 움직여요. 점선은 같은 점들로 그은 직선 추세(최소제곱)예요.</span></div>
+</div>""", unsafe_allow_html=True)
+    h["footnote"](f"해마다 점이 하나라 관측치가 적고(구간당 {min(len(early), len(late))}~{max(len(early), len(late))}개), "
+                  "상관이 있어도 소득이 원인이라는 뜻은 아니에요. 전체 기간에서 경계를 2011년으로 옮기면 뒤 구간 r은 +0.14로, "
+                  "‘뒤로 갈수록 관계가 약해진다’는 결론은 같아요.")
 
     h["section"]("② 장기 추이", f"{start}–{end}년 · 막대 = 수입 승용차 등록(색은 구간), 선 = 1인당 실질 GNI(오른쪽 축)")
     h["show"](long_run(data, start, end, h["style"]), "inc_long")
