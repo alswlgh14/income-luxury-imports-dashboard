@@ -194,7 +194,10 @@ def render(h):
     if len(early) >= 3 and len(late) >= 3:
         detail += (" 수입차가 퍼지던 시기에는 소득과 함께 움직였지만, 점유율이 15%를 넘은 뒤로는 "
                    "소득 증가율로 설명되지 않아요.")
-    st.markdown(f"<div class='result'><strong>{headline}</strong><span>{detail}</span></div>", unsafe_allow_html=True)
+    limit = ("<span class='limit'><b>데이터 한계</b> · 한 해 = 점 하나라 구간당 10–15개뿐 · 확산기 결과는 2002년에 크게 기댐 · "
+             "상관이어도 소득이 원인이라는 뜻은 아님 · 1인당 평균 소득이라 구매층 소득과 다를 수 있음 · "
+             "KAIDA 회원사만(병행수입 제외) · 2025년 소득 잠정치</span>")
+    st.markdown(f"<div class='result'><strong>{headline}</strong><span>{detail}</span>{limit}</div>", unsafe_allow_html=True)
 
     first, last = data[data["연도"] == start].iloc[0], data[data["연도"] == end].iloc[0]
     slot, pct = h["slot_number"], h["pct"]
@@ -284,7 +287,9 @@ def render(h):
         .replace("-", "−") +
         "</strong><span>소득이 줄어든 2022년(−0.3%)에도 전기차는 56% 늘었고, 소득 증가가 가장 컸던 2024년(+4.3%)엔 15%로 "
         "오히려 작게 늘었어요(가장 작았던 해는 2023년 14%). 점이 5개뿐이라 통계적으로 판단하기엔 이르고, 전기차는 신차·가격 인하·보조금 같은 "
-        "전기차만의 사정에 더 크게 움직여요.</span></div>", unsafe_allow_html=True)
+        "전기차만의 사정에 더 크게 움직여요.</span>"
+        "<span class='limit'><b>데이터 한계</b> · 점 5개라 통계 판단 불가 · 테슬라 2021–2023년은 보도 수치로 보완 · "
+        "가격·보조금·신차 변수 미반영</span></div>", unsafe_allow_html=True)
     h["show"](ev_sorted_bars(full, h["style"]), "inc_ev_bars")
     h["footnote"]("연간 소득은 해마다 값이 하나라 비교할 수 있는 해가 적어요. 지역별 소득과 지역별 전기차 등록을 비교하면 "
                   "관측치를 늘릴 수 있어요.")

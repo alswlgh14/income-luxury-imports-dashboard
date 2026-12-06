@@ -684,6 +684,8 @@ hr {{ margin: 1.6rem 0 1rem !important; border-color: {LINE} !important; }}
           padding: .7rem 1rem; margin-bottom: .9rem; }}
 .result strong {{ display: block; font-size: 1.08rem; color: {INK}; }}
 .result span {{ display: block; margin-top: .2rem; color: {MUTED}; font-size: .9rem; }}
+.result .limit {{ margin-top: .45rem; padding-top: .4rem; border-top: 1px dashed {LINE}; font-size: .84rem; }}
+.result .limit b {{ color: #B3261E; font-weight: 700; }}
 .ev-note {{ background: #FFFFFF; border: 1px solid {LINE}; border-left: 4px solid #C2418F; border-radius: 10px;
   padding: .7rem 1rem; margin: .2rem 0 .6rem; word-break: keep-all; }}
 .ev-note strong {{ display: block; font-size: .98rem; color: {INK}; }}
@@ -1060,7 +1062,10 @@ def luxury_view(start, end, groups, options, picked):
     headline, details = yoy_summary(points, totals)
     if headline:
         st.markdown(f"<div class='result'><strong>{headline}</strong>"
-                    + (f"<span>{details}</span>" if details else "") + "</div>", unsafe_allow_html=True)
+                    + (f"<span>{details}</span>" if details else "")
+                    + f"<span class='limit'><b>데이터 한계</b> · 비교할 해가 {len(points)}개뿐이라 상관을 단정하기 어려움 · "
+                    "상관이어도 소득이 원인이라는 뜻은 아님 · 공식 수입사 신규등록만(병행수입 제외)</span></div>",
+                    unsafe_allow_html=True)
 
     # 같은 높이의 지표 3개. 고급 수입차는 집계 대상(브랜드 수)을 카드 안에 바로 적어요.
     cards = [
