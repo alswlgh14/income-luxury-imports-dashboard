@@ -18,6 +18,8 @@ import income_page  # noqa: E402
 # 실행 중인 서버에서도 페이지 파일을 고치면 바로 반영되도록, 매 실행마다 다시 읽어요(파일이 작아 부담 없어요).
 ev_page = importlib.reload(ev_page)
 income_page = importlib.reload(income_page)
+import unified_page  # noqa: E402
+unified_page = importlib.reload(unified_page)
 
 YEARS = [2021, 2022, 2023, 2024, 2025]
 GROUPS = {
@@ -749,6 +751,15 @@ REVEAL_KINDS = {
     "ev_trend": "line",               # 전기차 탭 추이
     "ev_yoy": "grow-v",               # 전기차 탭 전년 대비
     "ev_brands": "grow-h",            # 전기차 탭 브랜드별 5개년
+    # 통합 대시보드(unified_page.py): 막대는 0에서 자라나고, 선·점은 왼쪽에서 오른쪽으로 그려진다.
+    "u_yoy": "grow-v",
+    "u_long": "grow-v",
+    "u_scatter": "line",
+    "u_rank": "grow-h",
+    "u_ev_brands": "grow-h",
+    "u_ev_models": "grow-h",
+    "u_ev_pair": "grow-h",
+    "u_ev_monthly": "line",
 }
 _REVEAL_BOXES = [f".st-key-chartbox_{key}" for key in REVEAL_KINDS]
 _REVEAL_LABELS = ":is(.bartext, .textpoint, .infolayer .annotation)"
@@ -1163,17 +1174,33 @@ def income_dashboard_page():
                         "slot_number": slot_number, "pct": pct})
 
 
-def main():
-    st.set_page_config(page_title="국민소득과 고급 수입차", page_icon="🚗", layout="wide",
-                       initial_sidebar_state="collapsed")
-    # 사이드바 맨 위 메뉴로 두 페이지를 오가요. 기본(첫 접속)은 기존 대시보드예요.
-    page = st.navigation([
-        st.Page(legacy_page, title="기존 대시보드", icon=":material/bar_chart:", default=True),
-        st.Page(income_dashboard_page, title="기존 대시보드 개선본", icon=":material/query_stats:",
-                url_path="income"),
-        st.Page(ev_dashboard_page, title="전기차 대시보드", icon=":material/electric_car:", url_path="ev"),
-    ], position="sidebar")
-    page.run()
+def unified(focus=None):
+    """통합 대시보드 한 페이지(unified_page.py). 예전 /income · /ev 주소는 같은 화면의 해당 구역으로 이어져요."""
+    st.html(PAGE_CSS)
+    st.html(REVEAL_CSS)
+    install_reveal()
+    unified_page.render({"style": style, "show": show, "pct": pct, "footnote": footnote,
+                         "counts": COUNTS, "groups": GROUPS, "lux13": luxury_brands(), "launch": LAUNCH,
+                         "luxury_groups": LUXURY_GROUPS, "market": MARKET, "sources": SOURCES}, focus)
 
+
+def unified_income():
+    unified("income")
+
+
+def unified_ev():
+    unified("ev")
+
+
+def main():
+    st.set_page_config(page_title="소득과 수입차 등록", page_icon="🚗", layout="wide",
+                       initial_sidebar_state="expanded")
+    # 메뉴는 숨기고 한 페이지만 보여 줘요. 예전 링크(/income, /ev)도 같은 통합 화면으로 열려요.
+    page = st.navigation([
+        st.Page(unified, title="소득과 수입차 등록", default=True),
+        st.Page(unified_income, title="소득과 수입차 등록 · 장기 흐름", url_path="income"),
+        st.Page(unified_ev, title="소득과 수입차 등록 · 수입 전기차", url_path="ev"),
+    ], position="hidden")
+    page.run()
 
 main()
